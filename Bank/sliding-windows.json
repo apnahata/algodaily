@@ -1,0 +1,623 @@
+[
+  {
+    "id": 3,
+    "slug": "longest-substring-without-repeating-characters",
+    "title": "Longest Substring Without Repeating Characters",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Blind 75",
+      "Grind 169",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
+    "topic": "Sliding windows",
+    "subpattern": "Variable window",
+    "summary": "Find the longest substring with no repeated symbol.",
+    "decision": "Advance past repeats inside the active window",
+    "trap": "Reset the window on every repeat",
+    "why": "In abac the second a can still use b. Only the prefix through the old a must go.",
+    "practiceDecision": false,
+    "reviews": [
+      {
+        "id": "longest-substring-without-repeating-characters-3",
+        "level": 1,
+        "kind": "Space",
+        "preview": "How much history does a unique run need?",
+        "prompt": "A scanner reads n lowercase letters from the 26-letter English alphabet. Find the length of the longest contiguous stretch without repeats. If you store only the latest position of each letter plus a few indices, how does auxiliary storage grow in machine words?",
+        "answers": [
+          "It stays bounded by a constant",
+          "It grows linearly with n",
+          "It grows with the number of distinct valid stretches"
+        ],
+        "reasons": [
+          "There are at most 26 entries. Each position fits in one index word regardless of the stream length.",
+          "Repeated letters overwrite their positions. No copy of the stream is required.",
+          "The best length summarizes completed stretches. Their endpoints need no separate records."
+        ]
+      },
+      {
+        "id": "longest-substring-without-repeating-characters-2",
+        "level": 2,
+        "kind": "Debugging",
+        "preview": "Can a stale repeat move a window back?",
+        "prompt": "Find the longest consecutive run of distinct visitor IDs. Before index i the current valid run starts at L. The incoming ID last occurred at index p, possibly before L. Which update keeps the longest valid suffix ending at i?",
+        "answers": [
+          "L = max(L, p + 1)",
+          "L = p + 1",
+          "L = i"
+        ],
+        "reasons": [
+          "Any start at or before p includes both copies. A previous conflict may already require a later start, so keep the stronger bound.",
+          "In A B B A the old A would move the start back onto the first B, admitting both Bs.",
+          "Starting over discards useful IDs between the copies. In A B C A the suffix B C A is valid."
+        ]
+      }
+    ],
+    "preview": "How far should a repeat move the start?",
+    "follow": {
+      "question": "If the stream uses arbitrary IDs and reports only the best length, what should a last-position table retain?",
+      "correct": "One latest index per distinct ID",
+      "incorrect": "Every earlier occurrence of every ID",
+      "reason": "The latest conflicting position imposes the strongest lower bound. All older positions are dominated."
+    },
+    "code": "def solve(s):\n    left = best = 0\n    last = {}\n    for i, c in enumerate(s):\n        left = max(left, last.get(c, -1) + 1)\n        last[c] = i\n        best = max(best, i - left + 1)\n    return best",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(s):\n    left = best = 0\n    last = {}\n    for i, c in enumerate(s):\n        left = max(left, last.get(c, -1) + 1)\n        last[c] = i\n        best = max(best, ___)\n    return best",
+      "correct": "i - left + 1",
+      "incorrect": "i - left",
+      "reason": "Both endpoints belong to the current window. A singleton must contribute one."
+    },
+    "example": {
+      "input": [
+        "abba"
+      ],
+      "expected": 2
+    }
+  },
+  {
+    "id": 30,
+    "slug": "substring-with-concatenation-of-all-words",
+    "title": "Substring with Concatenation of All Words",
+    "difficulty": "Hard",
+    "sources": [
+      "Top Interview 150"
+    ],
+    "url": "https://leetcode.com/problems/substring-with-concatenation-of-all-words/",
+    "topic": "Sliding windows",
+    "subpattern": "Fixed window",
+    "summary": "Find starts of substrings made from every supplied equal-length nonempty word exactly once, including duplicates.",
+    "decision": "Scan word-sized windows from every offset modulo word length",
+    "trap": "Scan only word boundaries starting at index zero",
+    "why": "A match may begin after one stray character. Separate alignments cover every possible start while counts enforce multiplicity.",
+    "practiceDecision": true,
+    "preview": "Can a word block start off alignment?",
+    "follow": {
+      "question": "For n text characters and word width w, scanning all w alignments with expected constant map probes but copying each w-character token costs what time for n much larger than w?",
+      "correct": "Θ(nw)",
+      "incorrect": "Θ(n)",
+      "reason": "Across alignments there are about n token starts. Copying and hashing a fresh substring costs proportionally to its width."
+    }
+  },
+  {
+    "id": 76,
+    "slug": "minimum-window-substring",
+    "title": "Minimum Window Substring",
+    "difficulty": "Hard",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Blind 75",
+      "Grind 169",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/minimum-window-substring/",
+    "topic": "Sliding windows",
+    "subpattern": "Variable window",
+    "summary": "Find a shortest substring covering all required characters with repetitions.",
+    "decision": "Shrink while every required count is met, recording valid lengths",
+    "trap": "Shrink once every distinct character is present",
+    "why": "A requirement of AAB still needs two As. Track when a count crosses its quota.",
+    "practiceDecision": true,
+    "preview": "Does one of each letter cover duplicates?",
+    "follow": {
+      "question": "If a required character has quota three, when does removing one occurrence invalidate that quota?",
+      "correct": "When the count falls from three to two",
+      "incorrect": "Whenever any occurrence leaves",
+      "reason": "Surplus copies do not affect coverage. Only the threshold crossing changes whether a requirement is met."
+    }
+  },
+  {
+    "id": 209,
+    "slug": "minimum-size-subarray-sum",
+    "title": "Minimum Size Subarray Sum",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "Top Interview 150"
+    ],
+    "url": "https://leetcode.com/problems/minimum-size-subarray-sum/",
+    "topic": "Sliding windows",
+    "subpattern": "Variable window",
+    "summary": "Find the shortest contiguous block of positive integers totaling at least a positive threshold.",
+    "decision": "Shrink while valid and measure before each removal",
+    "trap": "Reset the entire window after each success",
+    "why": "Overlapping solutions may be shorter. Positivity makes removing a left value monotone until validity fails.",
+    "practiceDecision": true,
+    "preview": "Can a shorter valid range overlap?",
+    "follow": {
+      "question": "Would a left-shrinking threshold scan remain reliable with signed values?",
+      "correct": "No, dropping a negative can uncover a shorter qualifying range even when the current total is too small",
+      "incorrect": "Yes, length is still monotone",
+      "reason": "For threshold five, −4 followed by five never reaches five as a whole. The final singleton qualifies."
+    },
+    "code": "def solve(a, target):\n    l = total = 0\n    best = len(a)+1\n    for r,x in enumerate(a):\n        total += x\n        while total >= target:\n            best = min(best,r-l+1)\n            total -= a[l]\n            l += 1\n    return best if best <= len(a) else 0",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(a, target):\n    l = total = 0\n    best = len(a)+1\n    for r,x in enumerate(a):\n        total += x\n        while ___:\n            best = min(best,r-l+1)\n            total -= a[l]\n            l += 1\n    return best if best <= len(a) else 0",
+      "correct": "total >= target",
+      "incorrect": "total > target",
+      "reason": "Equality satisfies the threshold. The shortest qualifying range may meet it exactly."
+    },
+    "example": {
+      "input": [
+        [
+          1,
+          4
+        ],
+        4
+      ],
+      "expected": 1
+    }
+  },
+  {
+    "id": 239,
+    "slug": "sliding-window-maximum",
+    "title": "Sliding Window Maximum",
+    "difficulty": "Hard",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Grind 169",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/sliding-window-maximum/",
+    "topic": "Sliding windows",
+    "subpattern": "Monotone deque",
+    "summary": "Report the maximum in each consecutive window of k values.",
+    "decision": "Store indices in decreasing value order and expire them from the front",
+    "trap": "Keep just the latest maximum and its index",
+    "why": "When it expires a weaker surviving candidate may win. A newer larger value dominates an older smaller one until expiration.",
+    "practiceDecision": true,
+    "preview": "Which equal maximum should stay?",
+    "follow": {
+      "question": "For equal values, which index can a maximum-only deque safely discard?",
+      "correct": "The older index",
+      "incorrect": "The newer index",
+      "reason": "The newer occurrence survives longer and supplies the same maximum. The older one may expire while the newer is still needed."
+    },
+    "code": "def solve(a, k):\n    from collections import deque\n    q = deque()\n    out = []\n    for i,x in enumerate(a):\n        if q and q[0] <= i-k: q.popleft()\n        while q and a[q[-1]] <= x: q.pop()\n        q.append(i)\n        if i >= k-1: out.append(a[q[0]])\n    return out",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(a, k):\n    from collections import deque\n    q = deque()\n    out = []\n    for i,x in enumerate(a):\n        if q and ___: q.popleft()\n        while q and a[q[-1]] <= x: q.pop()\n        q.append(i)\n        if i >= k-1: out.append(a[q[0]])\n    return out",
+      "correct": "q[0] <= i-k",
+      "incorrect": "q[0] < i-k",
+      "reason": "The first legal index is i − k + 1. Index i − k has just expired."
+    },
+    "example": {
+      "input": [
+        [
+          9,
+          1,
+          2
+        ],
+        2
+      ],
+      "expected": [
+        9,
+        2
+      ]
+    }
+  },
+  {
+    "id": 424,
+    "slug": "longest-repeating-character-replacement",
+    "title": "Longest Repeating Character Replacement",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Blind 75",
+      "Grind 169",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/longest-repeating-character-replacement/",
+    "topic": "Sliding windows",
+    "subpattern": "Variable window",
+    "summary": "Find the longest uppercase substring convertible to one letter using at most k replacements.",
+    "decision": "Compare window length minus its largest letter count to k",
+    "trap": "Compare the number of distinct letters minus one to k",
+    "why": "Each minority occurrence costs a replacement. AABB needs two changes even with only two letters.",
+    "practiceDecision": true,
+    "preview": "How many letters really need changing?",
+    "follow": {
+      "question": "For uppercase English letters, does recomputing the maximum of all 26 counts on every slide change linear asymptotic time?",
+      "correct": "No, the alphabet is fixed",
+      "incorrect": "Yes, each scan adds a factor proportional to text length",
+      "reason": "Every boundary moves forward and each recount uses exactly 26 slots. The constant does not grow with the input."
+    }
+  },
+  {
+    "id": 438,
+    "slug": "find-all-anagrams-in-a-string",
+    "title": "Find All Anagrams in a String",
+    "difficulty": "Medium",
+    "sources": [
+      "Grind 169"
+    ],
+    "url": "https://leetcode.com/problems/find-all-anagrams-in-a-string/",
+    "topic": "Sliding windows",
+    "subpattern": "Fixed window",
+    "summary": "Find every starting index of a substring that rearranges a nonempty lowercase pattern.",
+    "decision": "Slide a pattern-length frequency window by one position even after a hit",
+    "trap": "Skip a full pattern length after a hit",
+    "why": "Matches may overlap. In aaa both length-two windows match aa.",
+    "practiceDecision": true,
+    "preview": "Can matching letter windows overlap?",
+    "follow": {
+      "question": "For lowercase English input, what is the cost of comparing all 26 counts at each of n window positions?",
+      "correct": "Θ(n)",
+      "incorrect": "Θ(n²)",
+      "reason": "The alphabet size is independent of text length. Each comparison checks a fixed number of counters."
+    }
+  },
+  {
+    "id": 567,
+    "slug": "permutation-in-string",
+    "title": "Permutation in String",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150"
+    ],
+    "url": "https://leetcode.com/problems/permutation-in-string/",
+    "topic": "Sliding windows",
+    "subpattern": "Fixed window",
+    "summary": "Does a lowercase text contain a permutation of a given nonempty pattern as a substring?",
+    "decision": "Compare frequencies over windows of the pattern length",
+    "trap": "Test whether all needed letters occur somewhere in the text",
+    "why": "Contiguity limits the span. A length-m window with the required counts is exactly a permutation.",
+    "practiceDecision": true,
+    "preview": "Can distant letters form one matching block?",
+    "follow": {
+      "question": "If a window and pattern have equal lengths, is meeting every pattern quota sufficient for equal frequencies?",
+      "correct": "Yes",
+      "incorrect": "No, extra letters could still fit",
+      "reason": "The quotas sum to the entire window length. A surplus would force a deficit elsewhere."
+    }
+  },
+  {
+    "id": 643,
+    "slug": "maximum-average-subarray-i",
+    "title": "Maximum Average Subarray I",
+    "difficulty": "Easy",
+    "sources": [
+      "LeetCode 75"
+    ],
+    "url": "https://leetcode.com/problems/maximum-average-subarray-i/",
+    "topic": "Sliding windows",
+    "subpattern": "Fixed window",
+    "summary": "Find the largest average among all contiguous windows of a fixed valid length k.",
+    "decision": "Maintain a rolling sum and divide the maximum by k",
+    "trap": "Reset the sum whenever it becomes negative",
+    "why": "Negative entries cannot be dropped freely because length is fixed. Every shift exchanges exactly one pair of entries.",
+    "practiceDecision": true,
+    "preview": "Can a negative window be the best?",
+    "follow": {
+      "question": "If every entry is negative, how should the best sum be initialized?",
+      "correct": "From the first complete window",
+      "incorrect": "From zero",
+      "reason": "A zero baseline would represent no window and could exceed every attainable sum."
+    }
+  },
+  {
+    "id": 904,
+    "slug": "fruit-into-baskets",
+    "title": "Fruit Into Baskets",
+    "difficulty": "Medium",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/fruit-into-baskets/",
+    "topic": "Sliding windows",
+    "subpattern": "Variable window",
+    "summary": "Find the longest consecutive fruit run containing at most two types.",
+    "decision": "Shrink the left edge until only two positive frequencies remain",
+    "trap": "Restart at each third type",
+    "why": "The final run of the previous type can join the newcomer. Shrinking retains the longest feasible suffix.",
+    "practiceDecision": true,
+    "preview": "When is a fruit type really gone?",
+    "follow": {
+      "question": "When a leftmost fruit leaves, when does its type stop using one of the two available slots?",
+      "correct": "When its remaining count reaches zero",
+      "incorrect": "Whenever the outgoing fruit has that type",
+      "reason": "Other occurrences may still be inside. Decrementing membership prematurely admits a third type."
+    },
+    "code": "def solve(a):\n    counts = {}\n    l = best = 0\n    for r,x in enumerate(a):\n        counts[x] = counts.get(x,0)+1\n        while len(counts)>2:\n            y = a[l]\n            counts[y] -= 1\n            if counts[y]==0: del counts[y]\n            l += 1\n        best = max(best,r-l+1)\n    return best",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(a):\n    counts = {}\n    l = best = 0\n    for r,x in enumerate(a):\n        counts[x] = counts.get(x,0)+1\n        while len(counts)>2:\n            y = a[l]\n            counts[y] -= 1\n            if counts[y]==0: del counts[y]\n            l += 1\n        best = max(best,___)\n    return best",
+      "correct": "r-l+1",
+      "incorrect": "sum(1 for x in counts)",
+      "reason": "The answer measures fruit positions, not the number of active types. Multiple fruits may share a type."
+    },
+    "example": {
+      "input": [
+        [
+          1,
+          2,
+          1,
+          3
+        ]
+      ],
+      "expected": 3
+    }
+  },
+  {
+    "id": 933,
+    "slug": "number-of-recent-calls",
+    "title": "Number of Recent Calls",
+    "difficulty": "Easy",
+    "sources": [
+      "LeetCode 75"
+    ],
+    "url": "https://leetcode.com/problems/number-of-recent-calls/",
+    "topic": "Sliding windows",
+    "subpattern": "Fixed window",
+    "summary": "Count strictly increasing request timestamps within the last 3000 milliseconds including both endpoints.",
+    "decision": "Evict timestamps strictly earlier than current time minus 3000",
+    "trap": "Evict timestamps equal to the lower boundary too",
+    "why": "The interval is closed. A request exactly 3000 milliseconds old still qualifies.",
+    "practiceDecision": true,
+    "preview": "Does the oldest boundary request count?",
+    "follow": {
+      "question": "Why is a simple FIFO expiration rule valid for strictly increasing timestamps?",
+      "correct": "Expired requests can never return to a future window",
+      "incorrect": "All gaps between arrivals are equal",
+      "reason": "The lower cutoff moves only forward. A removed request remains older than every future cutoff."
+    }
+  },
+  {
+    "id": 992,
+    "slug": "subarrays-with-k-different-integers",
+    "title": "Subarrays with K Different Integers",
+    "difficulty": "Hard",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/subarrays-with-k-different-integers/",
+    "topic": "Sliding windows",
+    "subpattern": "Variable window",
+    "summary": "Count contiguous ranges with exactly k distinct values for positive k.",
+    "decision": "Subtract counts with at most k − 1 from those with at most k",
+    "trap": "Add the full valid window length whenever it has k distinct values",
+    "why": "Some suffixes lose a distinct value. Subtraction removes exactly those smaller sets.",
+    "practiceDecision": false,
+    "reviews": [
+      {
+        "id": "longest-substring-without-repeating-characters-quota",
+        "level": 3,
+        "kind": "Construction",
+        "preview": "How do you count exactly k suppliers?",
+        "prompt": "A shipment log contains supplier IDs in time order. Count contiguous nonempty ranges containing exactly k distinct suppliers in expected linear time, for k ≥ 1. Let F(t) count ranges with at most t distinct IDs. Which construction works?",
+        "answers": [
+          "Compute F(k) − F(k − 1)",
+          "Count one range whenever the longest valid window contains k IDs",
+          "Add the whole window length whenever it contains k IDs"
+        ],
+        "reasons": [
+          "For each right edge, shrink until valid. Every later start is valid too, so add the window length. Subtraction removes all ranges below k.",
+          "In A A B with k = 2, both A A B and A B end at B.",
+          "Some suffixes drop a supplier. For A B with k = 2, B alone fails."
+        ]
+      }
+    ],
+    "preview": "How can two upper bounds count exact types?",
+    "follow": {
+      "question": "How many valid suffixes end at index r if l is the earliest valid start for at most k distinct values?",
+      "correct": "r − l + 1",
+      "incorrect": "Only one",
+      "reason": "Removing any prefix cannot introduce a new type. Every start from l through r remains feasible."
+    }
+  },
+  {
+    "id": 1004,
+    "slug": "max-consecutive-ones-iii",
+    "title": "Max Consecutive Ones III",
+    "difficulty": "Medium",
+    "sources": [
+      "LeetCode 75",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/max-consecutive-ones-iii/",
+    "topic": "Sliding windows",
+    "subpattern": "Variable window",
+    "summary": "Find the longest binary span convertible to all ones by flipping at most k zeros.",
+    "decision": "Shrink only while zero count exceeds k",
+    "trap": "Discard the entire span at the first excess zero",
+    "why": "Dropping through the oldest zero restores feasibility while preserving the longest usable suffix.",
+    "practiceDecision": true,
+    "preview": "How many zeros may stay in a run?",
+    "follow": {
+      "question": "Does increasing k ever decrease the longest achievable run?",
+      "correct": "No, all previous choices remain legal",
+      "incorrect": "Yes, it forces more flips",
+      "reason": "The budget is an upper limit. This monotonicity also provides a useful property test."
+    },
+    "code": "def solve(a, k):\n    l = best = zeros = 0\n    for r,x in enumerate(a):\n        zeros += x == 0\n        while zeros > k:\n            zeros -= a[l] == 0\n            l += 1\n        best = max(best,r-l+1)\n    return best",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(a, k):\n    l = best = zeros = 0\n    for r,x in enumerate(a):\n        zeros += x == 0\n        while zeros > k:\n            zeros -= ___\n            l += 1\n        best = max(best,r-l+1)\n    return best",
+      "correct": "a[l] == 0",
+      "incorrect": "1",
+      "reason": "Moving past a one does not refund a flip. The window becomes legal only after an actual zero leaves."
+    },
+    "example": {
+      "input": [
+        [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        1
+      ],
+      "expected": 3
+    }
+  },
+  {
+    "id": 1358,
+    "slug": "number-of-substrings-containing-all-three-characters",
+    "title": "Number of Substrings Containing All Three Characters",
+    "difficulty": "Medium",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/number-of-substrings-containing-all-three-characters/",
+    "topic": "Sliding windows",
+    "subpattern": "Variable window",
+    "summary": "Count substrings containing each of a, b and c in a string made from those letters.",
+    "decision": "For each end add one plus the minimum last-seen index, initializing unseen indices to −1",
+    "trap": "Use one plus the maximum last-seen index",
+    "why": "A start must precede or equal all three witnesses. The earliest latest occurrence is the limiting position.",
+    "practiceDecision": true,
+    "preview": "Which last occurrence limits valid starts?",
+    "follow": {
+      "question": "Why does a substring ending before any c has appeared contribute zero?",
+      "correct": "The missing symbol has no legal witness at any start",
+      "incorrect": "An unseen letter may be borrowed from the next position",
+      "reason": "The end is fixed. Using the next character changes the substring being counted."
+    }
+  },
+  {
+    "id": 1423,
+    "slug": "maximum-points-you-can-obtain-from-cards",
+    "title": "Maximum Points You Can Obtain from Cards",
+    "difficulty": "Medium",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/maximum-points-you-can-obtain-from-cards/",
+    "topic": "Sliding windows",
+    "subpattern": "Fixed window",
+    "summary": "Take exactly k cards from either end to maximize total points.",
+    "decision": "Subtract the cheapest contiguous untouched block of length n − k from the total",
+    "trap": "Repeatedly choose the larger exposed endpoint",
+    "why": "A smaller endpoint may unlock a much larger card. Every legal choice leaves exactly one middle block.",
+    "practiceDecision": true,
+    "preview": "Which middle cards remain untouched?",
+    "follow": {
+      "question": "How many distinct splits of k picks between left and right need scoring, including all-left and all-right?",
+      "correct": "k + 1",
+      "incorrect": "2ᵏ distinct totals must be checked",
+      "reason": "Selection order does not matter within a fixed split. Left counts range from zero through k."
+    }
+  },
+  {
+    "id": 1456,
+    "slug": "maximum-number-of-vowels-in-a-substring-of-given-length",
+    "title": "Maximum Number of Vowels in a Substring of Given Length",
+    "difficulty": "Medium",
+    "sources": [
+      "LeetCode 75"
+    ],
+    "url": "https://leetcode.com/problems/maximum-number-of-vowels-in-a-substring-of-given-length/",
+    "topic": "Sliding windows",
+    "subpattern": "Fixed window",
+    "summary": "Find the most vowels in any substring of exactly k characters.",
+    "decision": "Subtract the leaving vowel indicator and add the entering one",
+    "trap": "Reset the count whenever a consonant appears",
+    "why": "Consonants are permitted inside the block. Only the fixed boundaries decide membership.",
+    "practiceDecision": true,
+    "preview": "When is a vowel count unbeatable?",
+    "follow": {
+      "question": "When can the search stop with a certified global optimum?",
+      "correct": "A window contains k vowels",
+      "incorrect": "Two successive windows tie",
+      "reason": "A length-k block cannot hold more than k vowels. Local ties do not exclude improvement later."
+    }
+  },
+  {
+    "id": 1493,
+    "slug": "longest-subarray-of-1s-after-deleting-one-element",
+    "title": "Longest Subarray of 1's After Deleting One Element",
+    "difficulty": "Medium",
+    "sources": [
+      "LeetCode 75"
+    ],
+    "url": "https://leetcode.com/problems/longest-subarray-of-1s-after-deleting-one-element/",
+    "topic": "Sliding windows",
+    "subpattern": "Variable window",
+    "summary": "Delete exactly one element of a nonempty binary array and maximize the resulting consecutive ones.",
+    "decision": "Use the longest window with at most one zero minus one position",
+    "trap": "Return the full length when the input has no zeros",
+    "why": "A deletion is mandatory even for all ones. A window with a zero spends that deletion on the zero.",
+    "practiceDecision": true,
+    "preview": "What if deleting one bit is mandatory?",
+    "follow": {
+      "question": "If the goal changed to deleting at most one element, when does the original mandatory-deletion formula fail?",
+      "correct": "On an all-one input",
+      "incorrect": "Only on an all-zero input",
+      "reason": "Keeping every one is now legal. With any zero present a deletion can be spent on a zero."
+    }
+  },
+  {
+    "id": 1838,
+    "slug": "frequency-of-the-most-frequent-element",
+    "title": "Frequency of the Most Frequent Element",
+    "difficulty": "Medium",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/frequency-of-the-most-frequent-element/",
+    "topic": "Sliding windows",
+    "subpattern": "Variable window",
+    "summary": "With at most k unit increments, maximize equal-value frequency in an integer array.",
+    "decision": "Sort and maintain a window whose cost is rightmost value times length minus window sum",
+    "trap": "Target the median of the window using absolute differences",
+    "why": "Decreases are forbidden. Raising the closest smaller values to the maximum is cheapest for that target.",
+    "practiceDecision": true,
+    "preview": "Which value can increments reach?",
+    "follow": {
+      "question": "For a sorted window ending at value v with length w and sum S, how many increments are needed to equalize upward to v?",
+      "correct": "wv − S",
+      "incorrect": "S − wv",
+      "reason": "The final total must be wv. Each increment supplies one missing unit, so subtract the original total."
+    }
+  },
+  {
+    "id": 1871,
+    "slug": "jump-game-vii",
+    "title": "Jump Game VII",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250"
+    ],
+    "url": "https://leetcode.com/problems/jump-game-vii/",
+    "topic": "Sliding windows",
+    "subpattern": "Variable window",
+    "summary": "From zero in a binary string jump forward by any distance in an inclusive positive range, landing only on zeros. Can the last index be reached?",
+    "decision": "Maintain the number of reachable predecessors in the permitted distance window",
+    "trap": "Track only the farthest reachable position",
+    "why": "A reachable position can be too near for the minimum jump. Both ends of the allowed window matter.",
+    "practiceDecision": true,
+    "preview": "Which landing sites are now too far away?",
+    "follow": {
+      "question": "For a landing at i with jump lengths a through b inclusive, which earlier index leaves the predecessor window as i advances to i + 1?",
+      "correct": "i − b",
+      "incorrect": "i − a",
+      "reason": "The oldest permissible start becomes too distant. The newest one usually stays eligible."
+    }
+  }
+]

@@ -1,0 +1,681 @@
+[
+  {
+    "id": 2,
+    "slug": "add-two-numbers",
+    "title": "Add Two Numbers",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Grind 169",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/add-two-numbers/",
+    "topic": "Linked lists",
+    "subpattern": "Pointer rewiring",
+    "summary": "Add two nonnegative numbers stored least-significant digit first in separate lists.",
+    "decision": "Continue while either list or carry remains",
+    "trap": "Stop when both lists end",
+    "why": "The final carry can create another digit, as in 99 plus 1.",
+    "practiceDecision": true,
+    "preview": "When does a final carry need a node?",
+    "follow": {
+      "question": "What upper bound holds for the carry when adding two decimal digits and an incoming carry starting at zero?",
+      "correct": "One",
+      "incorrect": "Nine",
+      "reason": "The largest column total is 9 + 9 + 1. Its tens place is never above one."
+    }
+  },
+  {
+    "id": 19,
+    "slug": "remove-nth-node-from-end-of-list",
+    "title": "Remove Nth Node From End of List",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Blind 75",
+      "Grind 169",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/",
+    "topic": "Linked lists",
+    "subpattern": "Offset pointers",
+    "summary": "Remove the kth node from the end of a singly linked list in one pass for valid k.",
+    "decision": "Use a dummy predecessor and maintain a k-link gap until the leader reaches the tail",
+    "trap": "Start both pointers at the head and always delete the follower’s successor",
+    "why": "Removing the head requires a predecessor outside the list. From the dummy, the gap positions the follower just before the victim.",
+    "practiceDecision": true,
+    "preview": "How do you remove the head from the end?",
+    "follow": {
+      "question": "For k equal to the length, which reference must change in the returned list?",
+      "correct": "The head",
+      "incorrect": "Only the old tail’s next link",
+      "reason": "The kth node from the end is the first. Returning the dummy’s successor exposes the new head."
+    }
+  },
+  {
+    "id": 21,
+    "slug": "merge-two-sorted-lists",
+    "title": "Merge Two Sorted Lists",
+    "difficulty": "Easy",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Blind 75",
+      "Grind 169",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/merge-two-sorted-lists/",
+    "topic": "Linked lists",
+    "subpattern": "Pointer rewiring",
+    "summary": "Merge two ascending linked lists by reusing their nodes.",
+    "decision": "Append the smaller head then attach the leftover chain",
+    "trap": "Alternate heads after choosing the smaller first",
+    "why": "One list may supply several consecutive minima. Each current head bounds everything behind it.",
+    "practiceDecision": true,
+    "preview": "How should two sorted chains merge?",
+    "follow": {
+      "question": "To preserve input-list priority for equal keys, which node wins a tie if the first list must come first?",
+      "correct": "The first list’s current head",
+      "incorrect": "Whichever list has fewer nodes left",
+      "reason": "Choosing from the first list throughout an equal run preserves the specified tie order without counting lengths."
+    }
+  },
+  {
+    "id": 24,
+    "slug": "swap-nodes-in-pairs",
+    "title": "Swap Nodes in Pairs",
+    "difficulty": "Medium",
+    "sources": [
+      "Grind 169"
+    ],
+    "url": "https://leetcode.com/problems/swap-nodes-in-pairs/",
+    "topic": "Linked lists",
+    "subpattern": "Pointer rewiring",
+    "summary": "Swap adjacent node pairs of a singly linked list without changing values. Leave an odd tail alone.",
+    "decision": "Reconnect the old first node to the untouched suffix and use it as the new predecessor",
+    "trap": "Use the old second node as the next predecessor",
+    "why": "After swapping A and B the chain is B,A. The processed tail is A, so continuing from B revisits A.",
+    "practiceDecision": true,
+    "preview": "Who becomes the tail of a swapped pair?",
+    "follow": {
+      "question": "For an odd number of nodes, what stopping test protects the final singleton?",
+      "correct": "Require both a first and second unprocessed node",
+      "incorrect": "Require only a first unprocessed node",
+      "reason": "One node cannot form a pair. Its existing successor link should stay untouched."
+    }
+  },
+  {
+    "id": 25,
+    "slug": "reverse-nodes-in-k-group",
+    "title": "Reverse Nodes in k-Group",
+    "difficulty": "Hard",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Grind 169",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/reverse-nodes-in-k-group/",
+    "topic": "Linked lists",
+    "subpattern": "Pointer rewiring",
+    "summary": "Reverse complete groups of k nodes in a singly linked chain, preserving a short last group.",
+    "decision": "Verify k nodes remain before changing any links",
+    "trap": "Reverse until reaching k or null and keep the resulting group",
+    "why": "A partial last group must retain its original order. Looking ahead avoids needing a rollback.",
+    "practiceDecision": true,
+    "preview": "What if the final group is too short?",
+    "follow": {
+      "question": "What is the auxiliary cost of recursively reversing one group per call over n nodes with group size k?",
+      "correct": "O(n/k + 1) call frames",
+      "incorrect": "Always constant space because links change in place",
+      "reason": "Each suspended caller must reconnect to the processed suffix. An iterative implementation avoids that stack."
+    }
+  },
+  {
+    "id": 61,
+    "slug": "rotate-list",
+    "title": "Rotate List",
+    "difficulty": "Medium",
+    "sources": [
+      "Top Interview 150",
+      "Striver A2Z",
+      "Grind 169"
+    ],
+    "url": "https://leetcode.com/problems/rotate-list/",
+    "topic": "Linked lists",
+    "subpattern": "Offset pointers",
+    "summary": "Rotate a nonempty singly linked list of length n right by k nonnegative places.",
+    "decision": "Cut a temporary ring after n − (k mod n) nodes from the original head",
+    "trap": "Cut after k mod n nodes",
+    "why": "A right rotation promotes the last k positions. Cutting after k generally rotates left instead.",
+    "practiceDecision": true,
+    "preview": "Which node becomes the new tail?",
+    "follow": {
+      "question": "After a right rotation, which link must be cleared to restore an acyclic list?",
+      "correct": "The new tail’s successor",
+      "incorrect": "The old tail’s successor for every rotation",
+      "reason": "The old tail typically connects to the old head. Breaking at the new tail fixes the chosen starting point."
+    }
+  },
+  {
+    "id": 82,
+    "slug": "remove-duplicates-from-sorted-list-ii",
+    "title": "Remove Duplicates from Sorted List II",
+    "difficulty": "Medium",
+    "sources": [
+      "Top Interview 150"
+    ],
+    "url": "https://leetcode.com/problems/remove-duplicates-from-sorted-list-ii/",
+    "topic": "Linked lists",
+    "subpattern": "Pointer rewiring",
+    "summary": "From a sorted linked list remove every value occurring more than once, including its first copy.",
+    "decision": "Inspect each whole run before attaching a survivor",
+    "trap": "Remove later equal neighbors while retaining the first",
+    "why": "Only a singleton run qualifies. A dummy predecessor also handles a repeated head.",
+    "practiceDecision": true,
+    "preview": "Should any copy of a repeated node stay?",
+    "follow": {
+      "question": "If every sorted value occurs twice, what should a dummy predecessor point to after processing?",
+      "correct": "Null",
+      "incorrect": "One representative from each run",
+      "reason": "No singleton survives. The dummy remains outside the output and its successor becomes null."
+    }
+  },
+  {
+    "id": 86,
+    "slug": "partition-list",
+    "title": "Partition List",
+    "difficulty": "Medium",
+    "sources": [
+      "Top Interview 150"
+    ],
+    "url": "https://leetcode.com/problems/partition-list/",
+    "topic": "Linked lists",
+    "subpattern": "Pointer rewiring",
+    "summary": "Stably move all linked nodes below a threshold before the remaining nodes.",
+    "decision": "Append to two tails and terminate the second chain before joining",
+    "trap": "Prepend each item to its partition",
+    "why": "Prepending reverses arrival order. Tail insertion preserves it and clearing the last link prevents cycles.",
+    "practiceDecision": true,
+    "preview": "How can node order survive partitioning?",
+    "follow": {
+      "question": "Which side receives values equal to the partition threshold?",
+      "correct": "The second chain",
+      "incorrect": "The first chain",
+      "reason": "Only strictly smaller values belong before the boundary. Equal items retain order with the larger items."
+    }
+  },
+  {
+    "id": 92,
+    "slug": "reverse-linked-list-ii",
+    "title": "Reverse Linked List II",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "Top Interview 150"
+    ],
+    "url": "https://leetcode.com/problems/reverse-linked-list-ii/",
+    "topic": "Linked lists",
+    "subpattern": "Pointer rewiring",
+    "summary": "Reverse nodes from position l through r inclusive in an acyclic list, using constant extra space.",
+    "decision": "Save the predecessor and reconnect the segment’s old head to the suffix",
+    "trap": "Attach the suffix to the old segment tail after reversal",
+    "why": "The original tail becomes the new front. The original head becomes the only correct exit.",
+    "practiceDecision": true,
+    "preview": "Which links border a reversed segment?",
+    "follow": {
+      "question": "What is the correct action when l equals r?",
+      "correct": "Leave all links unchanged",
+      "incorrect": "Swap the chosen node with its successor",
+      "reason": "A one-node segment reverses to itself, even at the tail where no successor exists."
+    }
+  },
+  {
+    "id": 138,
+    "slug": "copy-list-with-random-pointer",
+    "title": "Copy List with Random Pointer",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/copy-list-with-random-pointer/",
+    "topic": "Linked lists",
+    "subpattern": "Pointer rewiring",
+    "summary": "Copy a linked chain with arbitrary extra pointers to nodes in the chain or null.",
+    "decision": "Create all clones first and translate both links through an identity map",
+    "trap": "Copy extra pointers directly from each original",
+    "why": "Direct links still reference the old chain. A complete mapping also handles forward references.",
+    "practiceDecision": true,
+    "preview": "Where should copied random links point?",
+    "follow": {
+      "question": "For constant auxiliary space excluding cloned nodes, where can temporary original-to-clone mappings live?",
+      "correct": "Insert each clone immediately after its original until pointers are copied",
+      "incorrect": "Replace each original random pointer without saving its old destination",
+      "reason": "Interleaving makes a target’s clone its successor while preserving random links. Splitting later restores the input."
+    }
+  },
+  {
+    "id": 141,
+    "slug": "linked-list-cycle",
+    "title": "Linked List Cycle",
+    "difficulty": "Easy",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Blind 75",
+      "Grind 169",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/linked-list-cycle/",
+    "topic": "Linked lists",
+    "subpattern": "Cycle detection",
+    "summary": "Detect whether a singly linked chain cycles using constant extra space.",
+    "decision": "Move one pointer twice as fast and compare node identity after moving",
+    "trap": "Compare equal node values at different positions",
+    "why": "Values may repeat on a finite chain. Inside a cycle the faster pointer gains one position per round until identities coincide.",
+    "practiceDecision": false,
+    "reviews": [
+      {
+        "id": "linked-list-cycle-ii-identity",
+        "level": 1,
+        "kind": "Edge",
+        "preview": "Do matching station names prove a loop?",
+        "prompt": "A route is a singly linked chain of station objects. Each points to one successor or null. Different stations may have identical names. While walking from the head, which observation proves the route will loop forever?",
+        "answers": [
+          "Revisiting the same object",
+          "Seeing the same name twice",
+          "Seeing the same ordered pair of names twice"
+        ],
+        "reasons": [
+          "That object has a fixed successor. The entire sequence from its previous visit will repeat.",
+          "Two different objects named Central can occur on a finite route.",
+          "Four separate stations can spell A, B, A, B and then end."
+        ]
+      }
+    ],
+    "preview": "Do equal node values prove a cycle?",
+    "follow": {
+      "question": "Which condition proves a finite chain during a two-speed scan?",
+      "correct": "The fast pointer reaches null or has no successor",
+      "incorrect": "The pointers remain unequal after one step",
+      "reason": "A long stem may delay a meeting. Only reaching the end rules out a cycle."
+    }
+  },
+  {
+    "id": 142,
+    "slug": "linked-list-cycle-ii",
+    "title": "Linked List Cycle II",
+    "difficulty": "Medium",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/linked-list-cycle-ii/",
+    "topic": "Linked lists",
+    "subpattern": "Cycle detection",
+    "summary": "Locate the first cyclic node after one-speed and double-speed pointers meet in a linked cycle.",
+    "decision": "Restart one at the head and advance both at equal speed",
+    "trap": "Return the meeting node immediately",
+    "why": "The meeting distance is a multiple of cycle length, so the stem length takes both to the entry. The original meeting can lie elsewhere.",
+    "practiceDecision": false,
+    "reviews": [
+      {
+        "id": "linked-list-cycle-ii-entry",
+        "level": 3,
+        "kind": "Proof",
+        "preview": "Why restart one runner at the head?",
+        "prompt": "Two pointers start at a linked list’s head and meet inside a cycle after moving one and two links per round. Let d be the distance from head to cycle entry and c the cycle length. Why does resetting one to the head and moving both one link per round locate the entry?",
+        "answers": [
+          "The slower runner’s traveled distance is a multiple of c, so d more steps from the meeting point reach the entry",
+          "The meeting point is always exactly one full lap from the entry",
+          "The first meeting always happens after d + c rounds"
+        ],
+        "reasons": [
+          "The faster runner gained exactly the slower runner’s distance, a whole number of laps. From the meeting point the offset relative to entry is therefore −d modulo c.",
+          "That would make the meeting point the entry. A one-link stem and a three-node cycle meet elsewhere.",
+          "The first positive multiple of c reaching the cycle need not equal d + c. For d = 1 and c = 3 the meeting takes three rounds."
+        ]
+      }
+    ],
+    "preview": "Where should two runners restart?",
+    "follow": {
+      "question": "If the cycle begins at the head, what must be checked immediately after resetting one runner?",
+      "correct": "Whether both already coincide before moving",
+      "incorrect": "Move both at least once before comparing",
+      "reason": "The stem length can be zero. Moving first can return the next node instead of the entry."
+    }
+  },
+  {
+    "id": 143,
+    "slug": "reorder-list",
+    "title": "Reorder List",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Blind 75",
+      "Grind 169"
+    ],
+    "url": "https://leetcode.com/problems/reorder-list/",
+    "topic": "Linked lists",
+    "subpattern": "Pointer rewiring",
+    "summary": "Rewire a list into first, last, second, penultimate order in linear time and constant space.",
+    "decision": "Split the chain, reverse the second half and weave",
+    "trap": "Split the chain and weave both halves forward",
+    "why": "The second half must supply nodes in reverse order. Detaching it also prevents links back into processed nodes.",
+    "practiceDecision": true,
+    "preview": "How can the last node become second?",
+    "follow": {
+      "question": "When weaving halves of odd total length, where can the unpaired original middle node remain?",
+      "correct": "At the end of the first half",
+      "incorrect": "Before the first output node",
+      "reason": "After alternating outer pairs the middle is the final item. Keeping it in the longer first half gives that placement."
+    }
+  },
+  {
+    "id": 160,
+    "slug": "intersection-of-two-linked-lists",
+    "title": "Intersection of Two Linked Lists",
+    "difficulty": "Easy",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/intersection-of-two-linked-lists/",
+    "topic": "Linked lists",
+    "subpattern": "Offset pointers",
+    "summary": "Find the shared node of two acyclic linked lists by identity, or report none.",
+    "decision": "Switch each pointer to the opposite head once it reaches null",
+    "trap": "Walk in lockstep from both heads and stop at the shorter end",
+    "why": "Different stem lengths misalign a shared tail. Traversing both lengths compensates for the offset.",
+    "practiceDecision": true,
+    "preview": "Can shared chains have different tails?",
+    "follow": {
+      "question": "If two nonempty acyclic lists have different tail objects, can they intersect earlier?",
+      "correct": "No",
+      "incorrect": "Yes, if they split again after meeting",
+      "reason": "A shared node has one fixed successor. All subsequent nodes, including the tail, would be shared."
+    }
+  },
+  {
+    "id": 202,
+    "slug": "happy-number",
+    "title": "Happy Number",
+    "difficulty": "Easy",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Top Interview 150"
+    ],
+    "url": "https://leetcode.com/problems/happy-number/",
+    "topic": "Linked lists",
+    "subpattern": "Cycle detection",
+    "summary": "Repeatedly replace a positive integer by its decimal digit-square sum. Decide whether it reaches one.",
+    "decision": "Detect repeated states and distinguish a cycle containing one",
+    "trap": "Declare failure whenever the next value grows",
+    "why": "An increase can precede success, as 19 reaches 82 then eventually 1. Bounded deterministic states eventually repeat.",
+    "practiceDecision": true,
+    "preview": "Can a rising digit sum still reach one?",
+    "follow": {
+      "question": "Why does cycle detection apply even though the next digit-square sum can initially increase?",
+      "correct": "A d-digit input maps to at most 81d, eventually confining the walk to a finite range",
+      "incorrect": "Each application strictly decreases the number",
+      "reason": "Each decimal digit contributes at most 81. Large magnitudes collapse quickly and a finite deterministic walk must repeat."
+    }
+  },
+  {
+    "id": 206,
+    "slug": "reverse-linked-list",
+    "title": "Reverse Linked List",
+    "difficulty": "Easy",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Blind 75",
+      "Grind 169",
+      "LeetCode 75",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/reverse-linked-list/",
+    "topic": "Linked lists",
+    "subpattern": "Pointer rewiring",
+    "summary": "Reverse a finite singly linked list in place.",
+    "decision": "Save the original successor before pointing the current node backward",
+    "trap": "Advance through the new link after reversing it",
+    "why": "That link leads into processed nodes. The saved successor is the entrance to the remaining chain.",
+    "practiceDecision": false,
+    "reviews": [
+      {
+        "id": "linked-list-cycle-ii-reverse",
+        "level": 2,
+        "kind": "Construction",
+        "preview": "Reverse a chain without losing its tail",
+        "prompt": "Reverse a finite acyclic singly linked list in place with constant extra space. A pointer prev heads the reversed prefix and cur heads the untouched suffix. Before redirecting cur.next to prev, which reference must survive to continue in one pass?",
+        "answers": [
+          "The original successor of cur",
+          "The tail of the reversed prefix",
+          "The original head alone"
+        ],
+        "reasons": [
+          "Reversal destroys the only forward link to the remaining suffix. Save it, make cur the new prefix head, then advance to the saved node.",
+          "That tail points to null. It cannot recover the severed suffix.",
+          "It lies behind the changed links once the first node is reversed. It cannot reach the next untouched node."
+        ]
+      }
+    ],
+    "preview": "What must survive a reversed link?",
+    "follow": {
+      "question": "What initial reference should become the original head’s new successor?",
+      "correct": "Null",
+      "incorrect": "The original tail",
+      "reason": "The old head becomes the final node. Linking it to the tail would create a cycle."
+    }
+  },
+  {
+    "id": 234,
+    "slug": "palindrome-linked-list",
+    "title": "Palindrome Linked List",
+    "difficulty": "Easy",
+    "sources": [
+      "Grind 169",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/palindrome-linked-list/",
+    "topic": "Linked lists",
+    "subpattern": "Offset pointers",
+    "summary": "Check whether values in a singly linked list form a palindrome with constant extra storage.",
+    "decision": "Reverse the second half and compare corresponding nodes",
+    "trap": "Compare the two halves in their original order",
+    "why": "Mirror positions run in opposite directions. Skip the middle value for odd lengths.",
+    "practiceDecision": true,
+    "preview": "Can a list mirror test restore links?",
+    "follow": {
+      "question": "If the caller also requires the original chain unchanged, how can constant space be retained?",
+      "correct": "Reverse the modified half again and reconnect even on mismatch",
+      "incorrect": "Return immediately on the first unequal pair",
+      "reason": "A second reversal restores the original links. An early return can leave the input damaged."
+    }
+  },
+  {
+    "id": 237,
+    "slug": "delete-node-in-a-linked-list",
+    "title": "Delete Node in a Linked List",
+    "difficulty": "Medium",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/delete-node-in-a-linked-list/",
+    "topic": "Linked lists",
+    "subpattern": "Pointer rewiring",
+    "summary": "Delete a non-tail singly linked node given only its reference. Only the value sequence matters.",
+    "decision": "Copy the successor’s value and bypass that successor",
+    "trap": "Simply bypass the successor",
+    "why": "Skipping alone deletes the wrong value. Copying makes the surviving object represent the next item instead.",
+    "practiceDecision": true,
+    "preview": "Can a node disappear without its parent?",
+    "follow": {
+      "question": "Why does copying a successor fail for a tail node when the head is inaccessible?",
+      "correct": "There is no successor and no way to update the predecessor",
+      "incorrect": "The tail value cannot be read",
+      "reason": "Reading is allowed. Unlinking the final object requires changing the incoming link, which this interface cannot reach."
+    }
+  },
+  {
+    "id": 287,
+    "slug": "find-the-duplicate-number",
+    "title": "Find the Duplicate Number",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Grind 169"
+    ],
+    "url": "https://leetcode.com/problems/find-the-duplicate-number/",
+    "topic": "Linked lists",
+    "subpattern": "Cycle detection",
+    "summary": "An immutable array of n+1 entries uses values 1 through n with one repeated value. Find it in constant space.",
+    "decision": "Follow values as next indices from zero and locate the cycle entry",
+    "trap": "Return the first collision of slow and fast pointers",
+    "why": "Zero has no incoming edge. The entry has both a stem and cycle predecessor, whereas the collision may be elsewhere.",
+    "practiceDecision": true,
+    "preview": "Why can array entries form a cycle?",
+    "follow": {
+      "question": "Why is index zero a safe artificial start for the value-as-index walk?",
+      "correct": "No array value points back to zero",
+      "incorrect": "The duplicate must occur at index zero",
+      "reason": "Allowed values start at one. Zero provides an external stem even if the repeated value occurs elsewhere."
+    }
+  },
+  {
+    "id": 328,
+    "slug": "odd-even-linked-list",
+    "title": "Odd Even Linked List",
+    "difficulty": "Medium",
+    "sources": [
+      "Grind 169",
+      "LeetCode 75",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/odd-even-linked-list/",
+    "topic": "Linked lists",
+    "subpattern": "Pointer rewiring",
+    "summary": "Group nodes at odd one-based positions before even positions, preserving order within groups.",
+    "decision": "Keep separate odd and even tails and save the first even node",
+    "trap": "Partition according to odd and even stored values",
+    "why": "Position determines membership independently of value. The saved even head reconnects the chains.",
+    "practiceDecision": true,
+    "preview": "Do odd positions imply odd values?",
+    "follow": {
+      "question": "What must be remembered before changing the first odd node’s next link?",
+      "correct": "The first even node",
+      "incorrect": "Only the last even value",
+      "reason": "After rewiring, the even chain’s entry may no longer be reachable from the original head. Its identity is needed for concatenation."
+    }
+  },
+  {
+    "id": 876,
+    "slug": "middle-of-the-linked-list",
+    "title": "Middle of the Linked List",
+    "difficulty": "Easy",
+    "sources": [
+      "Grind 169",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/middle-of-the-linked-list/",
+    "topic": "Linked lists",
+    "subpattern": "Offset pointers",
+    "summary": "Return the second middle of an even-length singly linked list and the middle otherwise.",
+    "decision": "Start both pointers at the head and advance while the faster one has a successor",
+    "trap": "Start the faster pointer one step ahead and use the same rule",
+    "why": "The head start removes one slow advance on even lengths, selecting the earlier middle.",
+    "practiceDecision": true,
+    "preview": "Which middle wins an even split?",
+    "follow": {
+      "question": "If the contract changes to the first middle for even lengths, which initialization works on nonempty input?",
+      "correct": "Start the faster runner at the second node",
+      "incorrect": "Start the slower runner at the second node",
+      "reason": "A one-step head start for the faster pointer shortens the walk by one slow step on even lengths."
+    }
+  },
+  {
+    "id": 2095,
+    "slug": "delete-the-middle-node-of-a-linked-list",
+    "title": "Delete the Middle Node of a Linked List",
+    "difficulty": "Medium",
+    "sources": [
+      "LeetCode 75",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/delete-the-middle-node-of-a-linked-list/",
+    "topic": "Linked lists",
+    "subpattern": "Offset pointers",
+    "summary": "Delete the zero-based floor of length divided by two from a nonempty singly linked list.",
+    "decision": "Track the predecessor of a slow pointer while a fast one takes two steps, using a dummy head",
+    "trap": "Delete the slow pointer’s successor when the fast pointer finishes",
+    "why": "The slow pointer itself reaches the target. A predecessor permits unlinking it even for a singleton.",
+    "practiceDecision": true,
+    "preview": "Which middle node needs a predecessor?",
+    "follow": {
+      "question": "What is returned after removing the middle of a one-node list?",
+      "correct": "An empty list",
+      "incorrect": "The original node with its value cleared",
+      "reason": "Deletion changes the node count. A dummy predecessor can bypass the only node."
+    }
+  },
+  {
+    "id": 2130,
+    "slug": "maximum-twin-sum-of-a-linked-list",
+    "title": "Maximum Twin Sum of a Linked List",
+    "difficulty": "Medium",
+    "sources": [
+      "LeetCode 75"
+    ],
+    "url": "https://leetcode.com/problems/maximum-twin-sum-of-a-linked-list/",
+    "topic": "Linked lists",
+    "subpattern": "Offset pointers",
+    "summary": "Maximize the sum of symmetric node pairs in an even-length linked list in constant extra space.",
+    "decision": "Reverse the second half and advance both half heads together",
+    "trap": "Pair the first node with the first node of the unreversed second half",
+    "why": "The first node’s twin is the last node. Reversal aligns opposite positions.",
+    "practiceDecision": true,
+    "preview": "Which nodes form mirror pairs?",
+    "follow": {
+      "question": "What state should initialize maximum twin sum if values may be negative?",
+      "correct": "The first real pair sum or negative infinity",
+      "incorrect": "Zero",
+      "reason": "All legal pairs could have negative sums. Zero would introduce an unattainable option."
+    }
+  },
+  {
+    "id": 2807,
+    "slug": "insert-greatest-common-divisors-in-linked-list",
+    "title": "Insert Greatest Common Divisors in Linked List",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250"
+    ],
+    "url": "https://leetcode.com/problems/insert-greatest-common-divisors-in-linked-list/",
+    "topic": "Linked lists",
+    "subpattern": "Pointer rewiring",
+    "summary": "Insert the greatest common divisor between every original adjacent pair of positive linked values.",
+    "decision": "Save the original successor and resume from it after insertion",
+    "trap": "Continue the same operation at each new inserted node",
+    "why": "Inserted values are not original endpoints. Processing them again can subdivide the same gap forever.",
+    "practiceDecision": true,
+    "preview": "Which nodes should supply the next divisor?",
+    "follow": {
+      "question": "For n nodes with values up to U, what worst-case bound follows from Euclid’s remainder algorithm per adjacent pair?",
+      "correct": "O(n log(U + 1))",
+      "incorrect": "O(log(U + 1)) overall",
+      "reason": "Euclid needs logarithmically many remainder steps per pair. There are n − 1 original links."
+    }
+  }
+]

@@ -1,0 +1,663 @@
+[
+  {
+    "id": 31,
+    "slug": "next-permutation",
+    "title": "Next Permutation",
+    "difficulty": "Medium",
+    "sources": [
+      "Grind 169",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/next-permutation/",
+    "topic": "Greedy",
+    "subpattern": "Exchange and feasibility",
+    "summary": "Rearrange an array into its next lexicographic permutation, wrapping to the smallest.",
+    "decision": "Increase the rightmost ascent’s left value minimally and reverse the descending suffix",
+    "trap": "Swap the first increasing adjacent pair and leave the suffix",
+    "why": "A descending suffix is already maximal. Changing an earlier position skips alternatives, and the new suffix must be minimal.",
+    "practiceDecision": true,
+    "preview": "Where must the next ordering first change?",
+    "follow": {
+      "question": "When choosing a replacement in a descending suffix containing ties, which larger value should replace the pivot?",
+      "correct": "The smallest value strictly larger than the pivot, using its rightmost occurrence",
+      "incorrect": "The largest available value",
+      "reason": "The changed position dominates every later one. A minimal increase and rightmost swap preserve a reversible descending suffix."
+    },
+    "code": "def solve(a):\n    i = len(a)-2\n    while i >= 0 and a[i] >= a[i+1]: i -= 1\n    if i >= 0:\n        j = len(a)-1\n        while a[j] <= a[i]: j -= 1\n        a[i],a[j] = a[j],a[i]\n    a[i+1:] = reversed(a[i+1:])\n    return a",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(a):\n    i = len(a)-2\n    while i >= 0 and a[i] >= a[i+1]: i -= 1\n    if i >= 0:\n        j = len(a)-1\n        while a[j] <= a[i]: j -= 1\n        a[i],a[j] = a[j],a[i]\n    ___\n    return a",
+      "correct": "a[i+1:] = reversed(a[i+1:])",
+      "incorrect": "a[i:] = reversed(a[i:])",
+      "reason": "Only positions after the pivot must be minimized. Including the pivot would undo the carefully chosen increase."
+    },
+    "example": {
+      "input": [
+        [
+          1,
+          3,
+          2
+        ]
+      ],
+      "expected": [
+        2,
+        1,
+        3
+      ]
+    }
+  },
+  {
+    "id": 45,
+    "slug": "jump-game-ii",
+    "title": "Jump Game II",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/jump-game-ii/",
+    "topic": "Greedy",
+    "subpattern": "Reachable frontier",
+    "summary": "Each array entry gives maximum forward jump length. Reach the last index in minimum jumps from the first, assuming reachability.",
+    "decision": "Scan all positions in the current reachable layer before committing another jump",
+    "trap": "Always land at the farthest immediately reachable index",
+    "why": "In [2,3,0,1,0], landing on the zero stalls. The next frontier depends on all reachable launch sites.",
+    "practiceDecision": true,
+    "preview": "Can a shorter jump save a move?",
+    "follow": {
+      "question": "When should the jump count increase in a forward frontier scan?",
+      "correct": "At the end of the current layer before the target",
+      "incorrect": "Every time the farthest reachable position improves",
+      "reason": "Several launch sites in one layer can improve the same next frontier. They cost one jump collectively."
+    },
+    "code": "def solve(a):\n    end = far = steps = 0\n    for i in range(len(a)-1):\n        far = max(far,i+a[i])\n        if i == end:\n            end = far\n            steps += 1\n    return steps",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(a):\n    end = far = steps = 0\n    for i in ___:\n        far = max(far,i+a[i])\n        if i == end:\n            end = far\n            steps += 1\n    return steps",
+      "correct": "range(len(a)-1)",
+      "incorrect": "range(len(a))",
+      "reason": "The last position is a destination, never a required launch site. Including it can charge an extra jump."
+    },
+    "example": {
+      "input": [
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "expected": 2
+    }
+  },
+  {
+    "id": 55,
+    "slug": "jump-game",
+    "title": "Jump Game",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Blind 75",
+      "Grind 169",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/jump-game/",
+    "topic": "Greedy",
+    "subpattern": "Reachable frontier",
+    "summary": "Decide whether forward jumps of up to each position’s nonnegative allowance can reach the final index.",
+    "decision": "Extend the farthest reach only from positions already reachable",
+    "trap": "Include jump lengths from every position in the maximum",
+    "why": "An isolated long jump beyond a gap cannot be launched. Reachable positions always form a prefix.",
+    "practiceDecision": true,
+    "preview": "Can you jump over a zero?",
+    "follow": {
+      "question": "What certificate lets a left-to-right reachability scan reject early at index i?",
+      "correct": "i exceeds the farthest reachable position",
+      "incorrect": "The current allowance is zero",
+      "reason": "A zero can be jumped over. A gap beyond all reachable launch sites cannot be crossed."
+    },
+    "code": "def solve(a):\n    far = 0\n    for i,x in enumerate(a):\n        if i > far: return False\n        far = max(far,i+x)\n    return True",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(a):\n    far = 0\n    for i,x in enumerate(a):\n        if i > far: return False\n        far = ___\n    return True",
+      "correct": "max(far,i+x)",
+      "incorrect": "i+x",
+      "reason": "A weak reachable site cannot shorten a jump that was already available from an earlier site."
+    },
+    "example": {
+      "input": [
+        [
+          3,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": true
+    }
+  },
+  {
+    "id": 68,
+    "slug": "text-justification",
+    "title": "Text Justification",
+    "difficulty": "Hard",
+    "sources": [
+      "Top Interview 150"
+    ],
+    "url": "https://leetcode.com/problems/text-justification/",
+    "topic": "Greedy",
+    "subpattern": "Exchange and feasibility",
+    "summary": "Pack words greedily into fully justified lines of fixed width. Extra spaces go to leftmost gaps and final lines align left.",
+    "decision": "On regular multiword lines divide remaining space by gap count",
+    "trap": "Divide remaining space by word count",
+    "why": "One fewer gap than words exists. Assigning space to the last word would create trailing padding.",
+    "practiceDecision": true,
+    "preview": "Which gaps get the leftover spaces?",
+    "follow": {
+      "question": "When a nonfinal justified line holds exactly one word, how should unused spaces be handled?",
+      "correct": "Pad on the right",
+      "incorrect": "Distribute across the letters of the word",
+      "reason": "No inter-word gaps exist. Changing internal spacing would change the word."
+    }
+  },
+  {
+    "id": 121,
+    "slug": "best-time-to-buy-and-sell-stock",
+    "title": "Best Time to Buy and Sell Stock",
+    "difficulty": "Easy",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Blind 75",
+      "Grind 169",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
+    "topic": "Greedy",
+    "subpattern": "Exchange and feasibility",
+    "summary": "Maximize profit from at most one purchase followed by a later sale in a price series.",
+    "decision": "Track the lowest earlier price while testing each sale",
+    "trap": "Subtract the global minimum from the global maximum",
+    "why": "The maximum may come first. The running minimum respects time order.",
+    "practiceDecision": true,
+    "preview": "What if the lowest price comes last?",
+    "follow": {
+      "question": "If every price falls, should the best profit become negative?",
+      "correct": "No, zero is attainable by abstaining",
+      "incorrect": "Yes, a trade must be completed",
+      "reason": "The transaction is optional. A negative gain cannot improve on skipping the market."
+    },
+    "code": "def solve(prices):\n    best = 0\n    low = float('inf')\n    for x in prices:\n        low = min(low,x)\n        best = max(best,x-low)\n    return best",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(prices):\n    best = 0\n    low = float('inf')\n    for x in prices:\n        low = min(low,x)\n        best = max(best,___)\n    return best",
+      "correct": "x-low",
+      "incorrect": "low-x",
+      "reason": "Profit is sale price minus an earlier cost. Reversing the difference prevents any positive profit once the running minimum is updated."
+    },
+    "example": {
+      "input": [
+        [
+          7,
+          1,
+          5,
+          3,
+          6,
+          4
+        ]
+      ],
+      "expected": 5
+    }
+  },
+  {
+    "id": 122,
+    "slug": "best-time-to-buy-and-sell-stock-ii",
+    "title": "Best Time to Buy and Sell Stock II",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/",
+    "topic": "Greedy",
+    "subpattern": "Exchange and feasibility",
+    "summary": "Maximize profit from unlimited trades while holding at most one share with no fees or cooldown.",
+    "decision": "Sum every positive consecutive price increase",
+    "trap": "Take only the largest individual rise",
+    "why": "Consecutive increases telescope into one trade. Separate profitable runs can both contribute.",
+    "practiceDecision": true,
+    "preview": "When do smaller gains combine?",
+    "follow": {
+      "question": "If a fixed fee is added per sale, can positive adjacent differences still be added independently?",
+      "correct": "No, combining rises can save fees",
+      "incorrect": "Yes, subtract a fee for each rise",
+      "reason": "Holding through several increases may require only one sale. Per-rise charges can overcount fees."
+    },
+    "code": "def solve(prices):\n    return sum(max(0,b-a) for a,b in zip(prices,prices[1:]))",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(prices):\n    return sum(___ for a,b in zip(prices,prices[1:]))",
+      "correct": "max(0,b-a)",
+      "incorrect": "abs(b-a)",
+      "reason": "A fall can be avoided by holding cash. It cannot be collected as profit without short selling."
+    },
+    "example": {
+      "input": [
+        [
+          3,
+          1,
+          4
+        ]
+      ],
+      "expected": 3
+    }
+  },
+  {
+    "id": 134,
+    "slug": "gas-station",
+    "title": "Gas Station",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Grind 169",
+      "Top Interview 150"
+    ],
+    "url": "https://leetcode.com/problems/gas-station/",
+    "topic": "Greedy",
+    "subpattern": "Exchange and feasibility",
+    "summary": "Find a starting station for a full circular trip with unlimited tank and fixed fuel gains and costs.",
+    "decision": "When running balance turns negative skip the entire failed segment, checking total feasibility separately",
+    "trap": "Restart only at the station with most fuel",
+    "why": "Earlier nonnegative partial balances mean an interior restart cannot rescue the failed leg. Large fuel alone ignores exit cost.",
+    "practiceDecision": true,
+    "preview": "Which stations fail together?",
+    "follow": {
+      "question": "When can total fuel alone prove no circuit exists?",
+      "correct": "Total supply is below total cost",
+      "incorrect": "One individual station has a deficit",
+      "reason": "Every circuit consumes all edge costs. A local deficit can be covered by accumulated fuel."
+    },
+    "code": "def solve(gas, cost):\n    start = total = tank = 0\n    for i,(a,b) in enumerate(zip(gas,cost)):\n        total += a-b\n        tank += a-b\n        if tank < 0:\n            start = i+1\n            tank = 0\n    return start if total >= 0 else -1",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(gas, cost):\n    start = total = tank = 0\n    for i,(a,b) in enumerate(zip(gas,cost)):\n        total += a-b\n        tank += a-b\n        if tank < 0:\n            start = i+1\n            tank = 0\n    return start if ___ else -1",
+      "correct": "total >= 0",
+      "incorrect": "tank >= 0",
+      "reason": "The resettable tank discards earlier deficits. Only the total certifies fuel for the full circuit."
+    },
+    "example": {
+      "input": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "expected": -1
+    }
+  },
+  {
+    "id": 135,
+    "slug": "candy",
+    "title": "Candy",
+    "difficulty": "Hard",
+    "sources": [
+      "NeetCode 250",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/candy/",
+    "topic": "Greedy",
+    "subpattern": "Exchange and feasibility",
+    "summary": "Give each child at least one candy and strictly more than any lower-rated immediate neighbor, minimizing total.",
+    "decision": "Take the larger requirement from left-to-right and right-to-left passes",
+    "trap": "Keep only the forward pass allocation",
+    "why": "A descending run creates obligations from the right. Taking the maximum satisfies both lower bounds minimally.",
+    "practiceDecision": true,
+    "preview": "Do tied children need equal rewards?",
+    "follow": {
+      "question": "Do adjacent children of equal rating need equal candy counts?",
+      "correct": "No, only strict rating differences impose a constraint",
+      "incorrect": "Yes, equal ratings must match",
+      "reason": "Neighbors farther away can force different requirements on tied children. Equalizing them can waste candy."
+    },
+    "code": "def solve(a):\n    c = [1]*len(a)\n    for i in range(1,len(a)):\n        if a[i] > a[i-1]: c[i] = c[i-1]+1\n    for i in range(len(a)-2,-1,-1):\n        if a[i] > a[i+1]: c[i] = max(c[i],c[i+1]+1)\n    return sum(c)",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(a):\n    c = [1]*len(a)\n    for i in range(1,len(a)):\n        if a[i] > a[i-1]: c[i] = c[i-1]+1\n    for i in range(len(a)-2,-1,-1):\n        if a[i] > a[i+1]: c[i] = ___\n    return sum(c)",
+      "correct": "max(c[i],c[i+1]+1)",
+      "incorrect": "c[i+1]+1",
+      "reason": "The reverse pass adds a constraint and cannot erase a stronger left-neighbor requirement."
+    },
+    "example": {
+      "input": [
+        [
+          1,
+          2,
+          3,
+          1
+        ]
+      ],
+      "expected": 7
+    }
+  },
+  {
+    "id": 334,
+    "slug": "increasing-triplet-subsequence",
+    "title": "Increasing Triplet Subsequence",
+    "difficulty": "Medium",
+    "sources": [
+      "LeetCode 75"
+    ],
+    "url": "https://leetcode.com/problems/increasing-triplet-subsequence/",
+    "topic": "Greedy",
+    "subpattern": "Exchange and feasibility",
+    "summary": "Detect a strictly increasing subsequence of three values in one pass.",
+    "decision": "Maintain smallest singleton and smallest valid pair ending value",
+    "trap": "Reset the best pair whenever a smaller singleton appears",
+    "why": "An earlier pair remains usable even after a new minimum. A later larger value can still complete it.",
+    "practiceDecision": true,
+    "preview": "Does a lower start invalidate an old pair?",
+    "follow": {
+      "question": "If the current second threshold equals a new value, can that value complete a strict triplet?",
+      "correct": "No, the final value must be strictly greater",
+      "incorrect": "Yes, because it appears later",
+      "reason": "Index order and strict value order are separate requirements. A tie preserves length two."
+    },
+    "code": "def solve(a):\n    first = second = float('inf')\n    for x in a:\n        if x <= first: first = x\n        elif x <= second: second = x\n        else: return True\n    return False",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(a):\n    first = second = float('inf')\n    for x in a:\n        if x <= first: first = x\n        elif ___: second = x\n        else: return True\n    return False",
+      "correct": "x <= second",
+      "incorrect": "x < second",
+      "reason": "An equal second value is a tie, not evidence for a strictly larger third value."
+    },
+    "example": {
+      "input": [
+        [
+          1,
+          2,
+          2
+        ]
+      ],
+      "expected": false
+    }
+  },
+  {
+    "id": 455,
+    "slug": "assign-cookies",
+    "title": "Assign Cookies",
+    "difficulty": "Easy",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/assign-cookies/",
+    "topic": "Greedy",
+    "subpattern": "Exchange and feasibility",
+    "summary": "Each child accepts one cookie at least as large as its requirement. Maximize satisfied children.",
+    "decision": "Give the smallest adequate cookie to the least demanding remaining child",
+    "trap": "Give the largest cookie to the least demanding child",
+    "why": "A larger cookie might be essential later. The smallest sufficient one preserves every larger option.",
+    "practiceDecision": true,
+    "preview": "Who receives the smallest cookie?",
+    "follow": {
+      "question": "If a cookie is too small for the least demanding remaining child, what can happen to it?",
+      "correct": "Discard it permanently",
+      "incorrect": "Reserve it for a later child",
+      "reason": "All later requirements are at least as large. The failed cookie cannot satisfy any of them."
+    }
+  },
+  {
+    "id": 605,
+    "slug": "can-place-flowers",
+    "title": "Can Place Flowers",
+    "difficulty": "Easy",
+    "sources": [
+      "LeetCode 75"
+    ],
+    "url": "https://leetcode.com/problems/can-place-flowers/",
+    "topic": "Greedy",
+    "subpattern": "Exchange and feasibility",
+    "summary": "Add as many flowers as possible to a valid binary planting row without adjacent flowers.",
+    "decision": "Plant at the first empty slot with both neighbors free, treating outside as free",
+    "trap": "Only check the left neighbor during the scan",
+    "why": "An existing flower to the right cannot move. The earliest legal placement leaves maximal space for later choices.",
+    "practiceDecision": true,
+    "preview": "Can the first open flower slot be safe?",
+    "follow": {
+      "question": "How many flowers can fit in n initially empty positions on a line?",
+      "correct": "Ceiling of n divided by two",
+      "incorrect": "Floor of n divided by two for every n",
+      "reason": "Alternating from the first position also uses the last position when n is odd."
+    }
+  },
+  {
+    "id": 621,
+    "slug": "task-scheduler",
+    "title": "Task Scheduler",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Grind 169",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/task-scheduler/",
+    "topic": "Greedy",
+    "subpattern": "Exchange and feasibility",
+    "summary": "Schedule unit tasks with a fixed cooldown between equal labels. Any order and idle time are allowed. Minimize total time.",
+    "decision": "Bound by both task count and frames formed by the most frequent labels including tied final occurrences",
+    "trap": "Use the cooldown frame length for one most frequent label alone",
+    "why": "Several labels may tie for maximum frequency and all need final slots. Abundant other work can also exceed the frame bound.",
+    "practiceDecision": true,
+    "preview": "What if several tasks tie for most common?",
+    "follow": {
+      "question": "When cooldown equals zero, what is the shortest schedule for n tasks?",
+      "correct": "n slots",
+      "incorrect": "n plus the largest label frequency",
+      "reason": "Every next task is immediately eligible. Each unit task still requires its own slot."
+    },
+    "code": "def solve(tasks, cooldown):\n    from collections import Counter\n    freq = Counter(tasks)\n    peak = max(freq.values())\n    ties = sum(v==peak for v in freq.values())\n    return max(len(tasks),(peak-1)*(cooldown+1)+ties)",
+    "implementation": {
+      "question": "Assume at least one task. Which replacement for ___ preserves the algorithm?\n\ndef solve(tasks, cooldown):\n    from collections import Counter\n    freq = Counter(tasks)\n    peak = max(freq.values())\n    ties = sum(v==peak for v in freq.values())\n    return max(len(tasks),___)",
+      "correct": "(peak-1)*(cooldown+1)+ties",
+      "incorrect": "peak*(cooldown+1)+ties",
+      "reason": "Only the gaps before the last occurrence need spacing. A trailing cooldown is never required."
+    },
+    "example": {
+      "input": [
+        [
+          "A",
+          "A",
+          "A",
+          "B",
+          "B",
+          "B"
+        ],
+        2
+      ],
+      "expected": 8
+    }
+  },
+  {
+    "id": 678,
+    "slug": "valid-parenthesis-string",
+    "title": "Valid Parenthesis String",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/valid-parenthesis-string/",
+    "topic": "Greedy",
+    "subpattern": "Exchange and feasibility",
+    "summary": "Decide whether a bracket string can balance when each star becomes open, close or empty.",
+    "decision": "Maintain minimum and maximum possible unmatched opens, clamping the minimum at zero",
+    "trap": "Use every star as an opener until all closing brackets are processed",
+    "why": "Stars may need to close earlier opens. A range represents the possible balances without committing prematurely.",
+    "practiceDecision": true,
+    "preview": "Can a star balance an earlier opener?",
+    "follow": {
+      "question": "What proves a prefix can never be repaired during a left-to-right balance-range scan?",
+      "correct": "The largest possible open count becomes negative",
+      "incorrect": "The smallest possible open count becomes negative",
+      "reason": "Even treating every available star as an opener cannot cover the closes in the first case. A negative minimum alone can be clipped."
+    },
+    "code": "def solve(s):\n    low = high = 0\n    for c in s:\n        low = max(0,low+(1 if c=='(' else -1))\n        high += -1 if c==')' else 1\n        if high < 0: return False\n    return low == 0",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(s):\n    low = high = 0\n    for c in s:\n        low = max(0,low+(1 if c=='(' else -1))\n        high += -1 if c==')' else 1\n        if high < 0: return False\n    return ___",
+      "correct": "low == 0",
+      "incorrect": "high == 0",
+      "reason": "A valid interpretation only needs zero to be achievable. Other interpretations may still have unmatched opens."
+    },
+    "example": {
+      "input": [
+        "(*)"
+      ],
+      "expected": true
+    }
+  },
+  {
+    "id": 763,
+    "slug": "partition-labels",
+    "title": "Partition Labels",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150"
+    ],
+    "url": "https://leetcode.com/problems/partition-labels/",
+    "topic": "Greedy",
+    "subpattern": "Exchange and feasibility",
+    "summary": "Partition text into as many contiguous blocks as possible with each letter confined to one block.",
+    "decision": "Extend the current end to the last occurrence of every letter encountered",
+    "trap": "Cut after the last occurrence of the first letter alone",
+    "why": "A later letter in the block may also occur beyond that cut. Close only after all obligations end.",
+    "practiceDecision": true,
+    "preview": "Which letter prevents the next cut?",
+    "follow": {
+      "question": "Can a valid boundary be placed inside the first-to-last span of a repeated letter?",
+      "correct": "No",
+      "incorrect": "Yes, if both neighboring letters differ",
+      "reason": "The repeated letter would occur in two blocks. Local differences do not remove its global constraint."
+    },
+    "code": "def solve(s):\n    last = {c:i for i,c in enumerate(s)}\n    end = start = 0\n    out = []\n    for i,c in enumerate(s):\n        end = max(end,last[c])\n        if i == end:\n            out.append(end-start+1)\n            start = i+1\n    return out",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(s):\n    last = {c:i for i,c in enumerate(s)}\n    end = start = 0\n    out = []\n    for i,c in enumerate(s):\n        end = ___\n        if i == end:\n            out.append(end-start+1)\n            start = i+1\n    return out",
+      "correct": "max(end,last[c])",
+      "incorrect": "last[c]",
+      "reason": "A new letter can extend but cannot shorten a pending boundary required by another letter."
+    },
+    "example": {
+      "input": [
+        "abac"
+      ],
+      "expected": [
+        3,
+        1
+      ]
+    }
+  },
+  {
+    "id": 846,
+    "slug": "hand-of-straights",
+    "title": "Hand of Straights",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/hand-of-straights/",
+    "topic": "Greedy",
+    "subpattern": "Exchange and feasibility",
+    "summary": "Partition integer cards into groups of k consecutive ranks using every card once.",
+    "decision": "Start groups at the minimum remaining rank and consume one copy of each required rank",
+    "trap": "Sort then divide into consecutive blocks of k positions",
+    "why": "Overlapping rank runs can interleave, as in 1,1,2,2 with k two. The smallest rank must start a group.",
+    "practiceDecision": true,
+    "preview": "Which rank starts a consecutive hand?",
+    "follow": {
+      "question": "What immediate test rejects some impossible hands before examining card values?",
+      "correct": "Card count must be divisible by k",
+      "incorrect": "Every rank frequency must be divisible by k",
+      "reason": "Each group consumes k cards of different ranks. A rank may participate once even when k is larger than one."
+    }
+  },
+  {
+    "id": 860,
+    "slug": "lemonade-change",
+    "title": "Lemonade Change",
+    "difficulty": "Easy",
+    "sources": [
+      "NeetCode 250",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/lemonade-change/",
+    "topic": "Greedy",
+    "subpattern": "Exchange and feasibility",
+    "summary": "Sell items costing five in order with payments of five, ten or twenty and no initial change.",
+    "decision": "For a twenty prefer a ten and five over three fives",
+    "trap": "Spend three fives whenever available",
+    "why": "Only fives can change a ten. Preserving two fives leaves at least as much flexibility as preserving one ten.",
+    "practiceDecision": true,
+    "preview": "Which change preserves more options?",
+    "follow": {
+      "question": "What should happen when the first payment is ten and the till is empty?",
+      "correct": "Reject immediately",
+      "incorrect": "Reserve change from a later payment",
+      "reason": "Customers must be served in order. Future money cannot supply change for the current sale."
+    }
+  },
+  {
+    "id": 921,
+    "slug": "minimum-add-to-make-parentheses-valid",
+    "title": "Minimum Add to Make Parentheses Valid",
+    "difficulty": "Medium",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/minimum-add-to-make-parentheses-valid/",
+    "topic": "Greedy",
+    "subpattern": "Exchange and feasibility",
+    "summary": "Minimize bracket insertions needed to balance a parentheses string.",
+    "decision": "Count unmatched closes immediately and add leftover opens at the end",
+    "trap": "Use the absolute difference between opening and closing totals",
+    "why": "A closing bracket before any opener needs its own insertion. Opposite unmatched ends cannot repair their order.",
+    "practiceDecision": true,
+    "preview": "Can equal bracket totals still need fixes?",
+    "follow": {
+      "question": "At the end of a scan, how many additional closing brackets are needed for u unmatched openings?",
+      "correct": "u",
+      "incorrect": "One whenever u is positive",
+      "reason": "Each closing symbol can match only one opening. Nested obligations remain independent."
+    }
+  },
+  {
+    "id": 1899,
+    "slug": "merge-triplets-to-form-target-triplet",
+    "title": "Merge Triplets to Form Target Triplet",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150"
+    ],
+    "url": "https://leetcode.com/problems/merge-triplets-to-form-target-triplet/",
+    "topic": "Greedy",
+    "subpattern": "Exchange and feasibility",
+    "summary": "Merge triples by coordinatewise maxima to obtain a target triple.",
+    "decision": "Reject triples exceeding any target coordinate, then check every target coordinate has a witness among survivors",
+    "trap": "Find each target coordinate independently among all triples",
+    "why": "A witness overshooting another coordinate irreversibly ruins the result. Maxima cannot decrease.",
+    "practiceDecision": true,
+    "preview": "Can one coordinate ruin a triple merge?",
+    "follow": {
+      "question": "If overlapping witnesses match multiple target coordinates, must three separate triples be chosen?",
+      "correct": "No, one triple can witness several coordinates",
+      "incorrect": "Yes, one distinct triple is needed per coordinate",
+      "reason": "Coordinatewise maxima preserve all exact matches that do not overshoot other coordinates."
+    }
+  }
+]

@@ -1,0 +1,446 @@
+[
+  {
+    "id": 238,
+    "slug": "product-of-array-except-self",
+    "title": "Product of Array Except Self",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Blind 75",
+      "Grind 169",
+      "LeetCode 75",
+      "Top Interview 150"
+    ],
+    "url": "https://leetcode.com/problems/product-of-array-except-self/",
+    "topic": "Prefix sums",
+    "subpattern": "Prefix aggregates",
+    "summary": "For each array position multiply all other entries without division, including possible zeros.",
+    "decision": "Combine products strictly before and strictly after each index",
+    "trap": "Include the current entry in both running products",
+    "why": "The disjoint sides contain every other factor exactly once. Including the center corrupts the answer especially at a lone zero.",
+    "practiceDecision": true,
+    "preview": "How do zeros affect products excluding self?",
+    "follow": {
+      "question": "How many nonzero outputs can exist when the input has exactly one zero and all other factors are nonzero?",
+      "correct": "Exactly one",
+      "incorrect": "None",
+      "reason": "Only the position of the zero excludes it. Every other product includes that factor."
+    },
+    "code": "def solve(a):\n    out = [1]*len(a)\n    left = 1\n    for i,x in enumerate(a):\n        out[i] = left\n        left *= x\n    right = 1\n    for i in range(len(a)-1,-1,-1):\n        out[i] *= right\n        right *= a[i]\n    return out",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(a):\n    out = [1]*len(a)\n    left = 1\n    for i,x in enumerate(a):\n        out[i] = left\n        left *= x\n    right = 1\n    for i in range(len(a)-1,-1,-1):\n        out[i] *= right\n        right *= ___\n    return out",
+      "correct": "a[i]",
+      "incorrect": "out[i]",
+      "reason": "The suffix accumulator needs the original factor. The partially computed answer excludes that very factor."
+    },
+    "example": {
+      "input": [
+        [
+          1,
+          2,
+          3,
+          4
+        ]
+      ],
+      "expected": [
+        24,
+        12,
+        8,
+        6
+      ]
+    }
+  },
+  {
+    "id": 304,
+    "slug": "range-sum-query-2d-immutable",
+    "title": "Range Sum Query 2D - Immutable",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250"
+    ],
+    "url": "https://leetcode.com/problems/range-sum-query-2d-immutable/",
+    "topic": "Prefix sums",
+    "subpattern": "Prefix aggregates",
+    "summary": "Preprocess an immutable rectangular grid for constant-time sums of arbitrary axis-aligned rectangles.",
+    "decision": "Subtract the two excluded prefix strips and add their shared corner back",
+    "trap": "Subtract both strips without correction",
+    "why": "The corner above and left of the rectangle belongs to both strips. Inclusion-exclusion restores it once.",
+    "practiceDecision": true,
+    "preview": "Which corner was subtracted twice?",
+    "follow": {
+      "question": "What preprocessing storage allows four prefix lookups even when a query starts on the top or left boundary?",
+      "correct": "An extra zero row and column",
+      "incorrect": "A duplicate of the first data row and column",
+      "reason": "A boundary outside the matrix represents an empty sum. Zero padding makes the subtraction formula uniform."
+    }
+  },
+  {
+    "id": 437,
+    "slug": "path-sum-iii",
+    "title": "Path Sum III",
+    "difficulty": "Medium",
+    "sources": [
+      "Grind 169",
+      "LeetCode 75"
+    ],
+    "url": "https://leetcode.com/problems/path-sum-iii/",
+    "topic": "Prefix sums",
+    "subpattern": "Prefix aggregates",
+    "summary": "Count downward paths of a target sum anywhere in a signed binary tree.",
+    "decision": "Count matching earlier prefix sums on the current ancestor path and undo counts on return",
+    "trap": "Keep prefix counts globally across sibling branches",
+    "why": "Subtracting a sibling prefix invents a path crossing upward. Only ancestors can supply the earlier boundary.",
+    "practiceDecision": true,
+    "preview": "Can sibling paths share running totals?",
+    "follow": {
+      "question": "Why initialize the path-prefix map with one zero sum before visiting the root?",
+      "correct": "To include paths starting at the root",
+      "incorrect": "To count an empty path at every node",
+      "reason": "The virtual prefix ends before the root. Querying before inserting the current prefix excludes empty paths."
+    }
+  },
+  {
+    "id": 525,
+    "slug": "contiguous-array",
+    "title": "Contiguous Array",
+    "difficulty": "Medium",
+    "sources": [
+      "Grind 169"
+    ],
+    "url": "https://leetcode.com/problems/contiguous-array/",
+    "topic": "Prefix sums",
+    "subpattern": "Prefix aggregates",
+    "summary": "Find the longest contiguous binary range with equal numbers of zeros and ones.",
+    "decision": "Treat zeros as negative ones and store the earliest position of each balance",
+    "trap": "Overwrite each balance with its latest position",
+    "why": "Equal balances delimit zero net change. The earliest left boundary gives the longest span.",
+    "practiceDecision": true,
+    "preview": "Which old balance gives the longest span?",
+    "follow": {
+      "question": "Which invariant restricts possible lengths of a balanced binary range?",
+      "correct": "Every qualifying length is even",
+      "incorrect": "Every qualifying range starts with zero",
+      "reason": "Equal counts give twice an integer. Either bit may occur first."
+    },
+    "code": "def solve(a):\n    first = {0:-1}\n    balance = best = 0\n    for i,x in enumerate(a):\n        balance += 1 if x else -1\n        if balance in first: best = max(best,i-first[balance])\n        else: first[balance] = i\n    return best",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(a):\n    first = {0:-1}\n    balance = best = 0\n    for i,x in enumerate(a):\n        balance += 1 if x else -1\n        if balance in first: best = max(best,___)\n        else: first[balance] = i\n    return best",
+      "correct": "i-first[balance]",
+      "incorrect": "i-first[balance]+1",
+      "reason": "The earlier position ends the excluded prefix. The qualifying range starts one step later, so subtract the two indices directly."
+    },
+    "example": {
+      "input": [
+        [
+          0,
+          1
+        ]
+      ],
+      "expected": 2
+    }
+  },
+  {
+    "id": 528,
+    "slug": "random-pick-with-weight",
+    "title": "Random Pick with Weight",
+    "difficulty": "Medium",
+    "sources": [
+      "Grind 169"
+    ],
+    "url": "https://leetcode.com/problems/random-pick-with-weight/",
+    "topic": "Prefix sums",
+    "subpattern": "Prefix aggregates",
+    "summary": "Sample an index proportionally to positive integer weights after cumulative totals are built.",
+    "decision": "Draw an integer from one through the total and find the first prefix at least that draw",
+    "trap": "Use the same draw and first prefix strictly greater",
+    "why": "Each weight owns exactly its count of integer tickets. Strict comparison misplaces boundary tickets and can miss the final draw.",
+    "practiceDecision": true,
+    "preview": "Who owns a boundary ticket?",
+    "follow": {
+      "question": "If the prefix array has n entries and is built once, how much additional storage does an iterative weighted draw need?",
+      "correct": "Constant",
+      "incorrect": "A new array of n probabilities",
+      "reason": "An integer draw and two search bounds suffice. Cumulative weights already encode every probability."
+    }
+  },
+  {
+    "id": 560,
+    "slug": "subarray-sum-equals-k",
+    "title": "Subarray Sum Equals K",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "Grind 169",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/subarray-sum-equals-k/",
+    "topic": "Prefix sums",
+    "subpattern": "Prefix aggregates",
+    "summary": "Count nonempty contiguous signed ranges totaling a target.",
+    "decision": "Count previous prefix totals equal to current total minus target before recording the current total",
+    "trap": "Record first then count matches",
+    "why": "For target zero the current boundary would match itself. Earlier boundaries alone specify nonempty ranges.",
+    "practiceDecision": false,
+    "reviews": [
+      {
+        "id": "subarray-sum-equals-k-2",
+        "level": 1,
+        "kind": "Boundary",
+        "preview": "Which ledger ranges does an empty prefix count?",
+        "prompt": "A ledger contains signed integer transactions. Count nonempty consecutive ranges totaling a positive target T. For each running sum S, add the number of earlier prefixes totaling S − T before recording S. What should the frequency table contain before the first transaction?",
+        "answers": [
+          "One occurrence of zero",
+          "No entries until the first transaction",
+          "One occurrence of T"
+        ],
+        "reasons": [
+          "The boundary before the ledger has sum zero. It supplies the missing left boundary whenever a prefix itself totals T.",
+          "A single transaction equal to T would have no matching earlier prefix.",
+          "That creates a fictional starting balance. It counts a first transaction of 2T even when T is nonzero."
+        ]
+      },
+      {
+        "id": "subarray-sum-equals-k-3",
+        "level": 2,
+        "kind": "Counterexample",
+        "preview": "Can you discard an over-budget prefix?",
+        "prompt": "A ledger contains charges and refunds. Find a contiguous range totaling exactly 5. A scan permanently discards leftmost entries whenever its current sum exceeds 5. Why is this unsafe even if every individual charge is at most 5?",
+        "answers": [
+          "A later refund can bring the discarded range back to 5",
+          "The scan only fails when the same balance occurs twice",
+          "Changing the test to shrink at 5 as well restores correctness"
+        ],
+        "reasons": [
+          "With [4, 4, −3] the entire range works. Shrinking at 8 loses the first 4. Earlier prefix sums preserve that possibility.",
+          "The prefix balances 0, 4, 8, 5 are all distinct and the scan still fails.",
+          "It still shrinks at 8. The problem is the lack of monotonicity, not equality."
+        ]
+      },
+      {
+        "id": "subarray-sum-equals-k-long",
+        "level": 3,
+        "kind": "Invariant",
+        "preview": "Which old balance gives the longest range?",
+        "prompt": "Find the longest contiguous block of signed adjustments with net change T. At boundary j the prefix total is S. Several earlier boundaries have total S − T. For expected linear time and one index per total, which one should you retain?",
+        "answers": [
+          "The earliest boundary with each total",
+          "The most recent boundary with each total",
+          "The boundary just before the latest sign change"
+        ],
+        "reasons": [
+          "A range starting at boundary i has length j − i. The smallest i wins for every future j, so never overwrite the first occurrence.",
+          "This minimizes the length for a fixed end. Repeated zero adjustments make the difference arbitrarily large.",
+          "Sign changes do not determine equal prefix totals. A long valid block can cross many of them."
+        ]
+      }
+    ],
+    "preview": "How many starts share the same total?",
+    "follow": {
+      "question": "For n zero entries and target zero, how many nonempty matching ranges must a counter represent?",
+      "correct": "n(n + 1)/2",
+      "incorrect": "n",
+      "reason": "Any two distinct ordered boundaries with the earlier one first define a range. A linear scan may need a quadratic-size answer."
+    },
+    "code": "def solve(a, k):\n    freq = {0:1}\n    s = count = 0\n    for x in a:\n        s += x\n        count += freq.get(s-k,0)\n        freq[s] = freq.get(s,0)+1\n    return count",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(a, k):\n    freq = {0:1}\n    s = count = 0\n    for x in a:\n        s += x\n        count += freq.get(___,0)\n        freq[s] = freq.get(s,0)+1\n    return count",
+      "correct": "s-k",
+      "incorrect": "k-s",
+      "reason": "The range equals current prefix minus earlier prefix. Rearranging gives the earlier prefix as current minus target."
+    },
+    "example": {
+      "input": [
+        [
+          1,
+          2,
+          3
+        ],
+        3
+      ],
+      "expected": 2
+    }
+  },
+  {
+    "id": 724,
+    "slug": "find-pivot-index",
+    "title": "Find Pivot Index",
+    "difficulty": "Easy",
+    "sources": [
+      "LeetCode 75"
+    ],
+    "url": "https://leetcode.com/problems/find-pivot-index/",
+    "topic": "Prefix sums",
+    "subpattern": "Prefix aggregates",
+    "summary": "Find the leftmost index whose strictly left and strictly right sums match.",
+    "decision": "Compare accumulated left sum with total minus left sum minus current value",
+    "trap": "Compare left sum with total minus left sum",
+    "why": "The pivot belongs to neither side. Including it on the right fails whenever its value is nonzero.",
+    "practiceDecision": true,
+    "preview": "Does a pivot count toward either side?",
+    "follow": {
+      "question": "For a pivot at the first index, what must be true of all remaining values?",
+      "correct": "Their sum is zero",
+      "incorrect": "Each remaining entry is zero",
+      "reason": "The missing left side has sum zero. Signed entries on the right can cancel."
+    },
+    "code": "def solve(a):\n    total = sum(a)\n    left = 0\n    for i,x in enumerate(a):\n        if 2*left+x == total: return i\n        left += x\n    return -1",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(a):\n    total = sum(a)\n    left = 0\n    for i,x in enumerate(a):\n        if ___: return i\n        left += x\n    return -1",
+      "correct": "2*left+x == total",
+      "incorrect": "2*left == total",
+      "reason": "The full total consists of both equal halves plus the pivot itself. Removing the pivot term assumes its value is zero."
+    },
+    "example": {
+      "input": [
+        [
+          1,
+          7,
+          3,
+          6,
+          5,
+          6
+        ]
+      ],
+      "expected": 3
+    }
+  },
+  {
+    "id": 930,
+    "slug": "binary-subarrays-with-sum",
+    "title": "Binary Subarrays With Sum",
+    "difficulty": "Medium",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/binary-subarrays-with-sum/",
+    "topic": "Prefix sums",
+    "subpattern": "Prefix aggregates",
+    "summary": "Count contiguous binary ranges summing to a nonnegative goal.",
+    "decision": "Count frequencies of earlier prefix sums differing by the goal",
+    "trap": "Count at most one match per right endpoint",
+    "why": "Leading zeros create multiple valid starts with the same sum. Frequency preserves that multiplicity.",
+    "practiceDecision": true,
+    "preview": "How many zero-padded ranges match?",
+    "follow": {
+      "question": "How can an at-most counter support target zero in a binary array?",
+      "correct": "Define the count for a negative budget as zero",
+      "incorrect": "Treat a negative budget like zero",
+      "reason": "All sums are nonnegative. Clamping the subtracted count to the zero-budget count erases valid matches."
+    },
+    "code": "def solve(a, goal):\n    def at_most(k):\n        if k < 0: return 0\n        l = s = count = 0\n        for r,x in enumerate(a):\n            s += x\n            while s > k:\n                s -= a[l]\n                l += 1\n            count += r-l+1\n        return count\n    return at_most(goal)-at_most(goal-1)",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(a, goal):\n    def at_most(k):\n        if k < 0: return 0\n        l = s = count = 0\n        for r,x in enumerate(a):\n            s += x\n            while s > k:\n                s -= a[l]\n                l += 1\n            count += r-l+1\n        return count\n    return ___",
+      "correct": "at_most(goal)-at_most(goal-1)",
+      "incorrect": "at_most(goal+1)-at_most(goal)",
+      "reason": "The difference keeps exactly the upper endpoint of the two cumulative counts. Shifting both counts selects the next sum."
+    },
+    "example": {
+      "input": [
+        [
+          0,
+          0,
+          1
+        ],
+        1
+      ],
+      "expected": 3
+    }
+  },
+  {
+    "id": 1094,
+    "slug": "car-pooling",
+    "title": "Car Pooling",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250"
+    ],
+    "url": "https://leetcode.com/problems/car-pooling/",
+    "topic": "Prefix sums",
+    "subpattern": "Event deltas",
+    "summary": "Trips add riders at pickup and remove them at drop-off. Check vehicle capacity along a one-way route.",
+    "decision": "Combine signed changes at each location before checking the running load",
+    "trap": "Process pickups before departures and reject transient overloads",
+    "why": "Seats vacated at a stop are immediately available. The net change is the load on the next segment.",
+    "practiceDecision": true,
+    "preview": "Can departing riders free seats immediately?",
+    "follow": {
+      "question": "If stops are small bounded integers from zero through U, how can sorting event positions be avoided?",
+      "correct": "Accumulate deltas directly in U + 1 slots then scan",
+      "incorrect": "Sort trips by rider count",
+      "reason": "A bounded coordinate domain supports direct indexing. Rider count order does not preserve the route sequence."
+    }
+  },
+  {
+    "id": 1248,
+    "slug": "count-number-of-nice-subarrays",
+    "title": "Count Number of Nice Subarrays",
+    "difficulty": "Medium",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/count-number-of-nice-subarrays/",
+    "topic": "Prefix sums",
+    "subpattern": "Prefix aggregates",
+    "summary": "Count contiguous ranges containing exactly k odd integers.",
+    "decision": "Map odd entries to one and even entries to zero and count prefix differences",
+    "trap": "Count only minimal spans from the first to kth odd entry",
+    "why": "Even padding can create many starts and ends. Equal prefix counts preserve those alternatives.",
+    "practiceDecision": true,
+    "preview": "Which even entries can pad an odd quota?",
+    "follow": {
+      "question": "If the odd-count requirement is positive, which modifications preserve the answer?",
+      "correct": "Replacing numbers by any others of the same parity",
+      "incorrect": "Sorting by parity",
+      "reason": "Each position’s oddness determines every range count. Sorting changes adjacency."
+    }
+  },
+  {
+    "id": 1732,
+    "slug": "find-the-highest-altitude",
+    "title": "Find the Highest Altitude",
+    "difficulty": "Easy",
+    "sources": [
+      "LeetCode 75"
+    ],
+    "url": "https://leetcode.com/problems/find-the-highest-altitude/",
+    "topic": "Prefix sums",
+    "subpattern": "Prefix aggregates",
+    "summary": "A route starts at altitude zero and lists signed elevation changes. Find its highest altitude.",
+    "decision": "Include the starting zero when maximizing cumulative change",
+    "trap": "Initialize the maximum from the first new altitude only",
+    "why": "An entirely descending route peaks at the starting point. Prefix sums represent every visited altitude.",
+    "practiceDecision": true,
+    "preview": "What if every altitude change is negative?",
+    "follow": {
+      "question": "Must the route finish at its highest altitude?",
+      "correct": "No, a later negative change can lower it",
+      "incorrect": "Yes, cumulative totals never decrease",
+      "reason": "Signed gains permit descents. Keep a peak independently of the current level."
+    }
+  },
+  {
+    "id": 2484,
+    "slug": "count-palindromic-subsequences",
+    "title": "Count Palindromic Subsequences",
+    "difficulty": "Hard",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/count-palindromic-subsequences/",
+    "topic": "Prefix sums",
+    "subpattern": "Prefix aggregates",
+    "summary": "Count length-five palindromic subsequences of a digit string by positions.",
+    "decision": "At each center combine ordered pairs on the left with reversed pairs on the right",
+    "trap": "Multiply matching single-digit frequencies independently",
+    "why": "The order of each pair matters. Fixed digit alphabet size permits tracking all 100 ordered pairs on each side.",
+    "practiceDecision": true,
+    "preview": "Which digit pairs surround a center?",
+    "follow": {
+      "question": "When advancing the center, may that center appear in either candidate pair?",
+      "correct": "No, pair indices must be strictly on opposite sides",
+      "incorrect": "Yes, the center may double as a matching digit",
+      "reason": "Five distinct increasing indices are required. Remove the incoming center from the right before scoring it."
+    }
+  }
+]

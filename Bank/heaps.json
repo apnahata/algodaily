@@ -1,0 +1,532 @@
+[
+  {
+    "id": 23,
+    "slug": "merge-k-sorted-lists",
+    "title": "Merge k Sorted Lists",
+    "difficulty": "Hard",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Blind 75",
+      "Grind 169",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/merge-k-sorted-lists/",
+    "topic": "Heaps",
+    "subpattern": "Priority queues",
+    "summary": "Merge k nonempty sorted linked lists into one ordered chain.",
+    "decision": "Keep the first remaining node of each list in a min-heap",
+    "trap": "Emit the smallest head and advance every list",
+    "why": "Only the winning list has consumed a node. Losing heads might still beat the next winner.",
+    "practiceDecision": false,
+    "reviews": [
+      {
+        "id": "kth-largest-element-in-an-array-merge",
+        "level": 3,
+        "kind": "Construction",
+        "preview": "Which feeds need a place in the heap?",
+        "prompt": "There are k nonempty feeds, each ordered by decreasing score. Emit the highest m entries globally in order, including ties. Each feed can only advance forward. How can you use O(k) storage and O(k + m log(k + 1)) time when at least m entries exist?",
+        "answers": [
+          "Heapify one head per feed, then replace each winning head from its own feed",
+          "Take the best head, then advance all feeds together",
+          "Read m entries per feed into a size-m heap before emitting"
+        ],
+        "reasons": [
+          "Every hidden score is bounded by its feed’s head. Only the winning feed loses that guarantee after an emission. Remove exhausted feeds.",
+          "A losing head may still beat the winner’s next score. Advancing all feeds loses candidates.",
+          "This can inspect km entries and retain m items even when there are only two feeds."
+        ]
+      }
+    ],
+    "preview": "Which list advances after a minimum?",
+    "follow": {
+      "question": "How much heap space does merging k sorted lists by keeping only the first unconsumed node of each require?",
+      "correct": "O(k)",
+      "incorrect": "O(log k) even with k active lists",
+      "reason": "A heap’s height is logarithmic but each active list occupies a separate slot. Linking output nodes needs no larger frontier."
+    }
+  },
+  {
+    "id": 215,
+    "slug": "kth-largest-element-in-an-array",
+    "title": "Kth Largest Element in an Array",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Grind 169",
+      "LeetCode 75",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/kth-largest-element-in-an-array/",
+    "topic": "Heaps",
+    "subpattern": "Priority queues",
+    "summary": "Find the kth largest score among n scores counting ties, with storage for k scores.",
+    "decision": "Keep a min-heap of the k largest occurrences",
+    "trap": "Keep only the k largest distinct scores",
+    "why": "Equal scores occupy separate ranks. The smallest retained occurrence marks the cutoff.",
+    "practiceDecision": false,
+    "reviews": [
+      {
+        "id": "kth-largest-element-in-an-array-2",
+        "level": 1,
+        "kind": "Invariant",
+        "preview": "Which score sets the live cutoff?",
+        "prompt": "A contest needs the 20th highest score after every submission starting with the 20th. Ties occupy separate ranks. Keep exactly the best 20 submissions seen. Which heap exposes the cutoff and supports replacement in one heap update?",
+        "answers": [
+          "A min-heap of the retained scores",
+          "A max-heap of the retained scores",
+          "A min-heap of the 20 highest distinct scores"
+        ],
+        "reasons": [
+          "The weakest survivor is rank 20. A higher score replaces it, and an equal score leaves the reported cutoff unchanged.",
+          "The root gives rank one. Finding the weakest survivor may require scanning the leaves.",
+          "If all submissions tie, rank 20 exists even though there is only one distinct value."
+        ]
+      },
+      {
+        "id": "kth-largest-element-in-an-array-3",
+        "level": 2,
+        "kind": "Complexity",
+        "preview": "How much memory does a live cutoff need?",
+        "prompt": "Process n scores once to find the kth largest, counting ties, where 1 ≤ k ≤ n. Insert each score into a min-heap and pop once whenever its size exceeds k. What is the tight worst-case auxiliary space in words for this implementation?",
+        "answers": [
+          "Θ(k)",
+          "Θ(log(k + 1))",
+          "Θ(n) even when k is fixed"
+        ],
+        "reasons": [
+          "The heap reaches k items and briefly holds at most k + 1. Each retained score takes one word.",
+          "Height bounds the path of one update. Storage includes all nodes, even those outside that path.",
+          "A discarded score is never needed again. The input stream is not buffered."
+        ]
+      }
+    ],
+    "preview": "Do tied scores occupy separate ranks?",
+    "code": "def solve(a, k):\n    import heapq\n    h = []\n    for x in a:\n        heapq.heappush(h,x)\n        if len(h) > k: heapq.heappop(h)\n    return h[0]",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(a, k):\n    import heapq\n    h = []\n    for x in a:\n        heapq.heappush(h,x)\n        if ___: heapq.heappop(h)\n    return h[0]",
+      "correct": "len(h) > k",
+      "incorrect": "len(h) >= k",
+      "reason": "The kth score must still be present after trimming. Triggering at equality keeps only k minus one scores."
+    },
+    "example": {
+      "input": [
+        [
+          4,
+          1,
+          8,
+          2
+        ],
+        2
+      ],
+      "expected": 4
+    },
+    "follow": {
+      "question": "Why is maintaining the largest k items more attractive than full sorting on a huge stream when k is small?",
+      "correct": "The heap needs only k retained scores and logarithmic work in k per insertion",
+      "incorrect": "Every item can be processed with zero comparisons",
+      "reason": "An incoming score still competes with the cutoff. Scores outside the retained group can be forgotten permanently."
+    }
+  },
+  {
+    "id": 295,
+    "slug": "find-median-from-data-stream",
+    "title": "Find Median from Data Stream",
+    "difficulty": "Hard",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Blind 75",
+      "Grind 169",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/find-median-from-data-stream/",
+    "topic": "Heaps",
+    "subpattern": "Priority queues",
+    "summary": "Maintain exact medians after each insertion into an initially empty stream.",
+    "decision": "Balance lower and upper heaps by size while preserving their value ordering",
+    "trap": "Alternate insertions between heaps regardless of value",
+    "why": "Equal sizes alone do not locate the middle. Every lower item must precede every upper item.",
+    "practiceDecision": true,
+    "preview": "Where should two median halves meet?",
+    "follow": {
+      "question": "How do two balanced binary heaps split the cost of inserting and reading the median among n numbers?",
+      "correct": "Logarithmic insertion, constant median lookup",
+      "incorrect": "Constant insertion, logarithmic median lookup",
+      "reason": "Inserting or rebalancing follows heap levels. The middle candidates are exposed at the roots."
+    }
+  },
+  {
+    "id": 355,
+    "slug": "design-twitter",
+    "title": "Design Twitter",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/design-twitter/",
+    "topic": "Heaps",
+    "subpattern": "Priority queues",
+    "summary": "Show a user’s ten newest posts across followed authors and themselves. Each author has a chronological list.",
+    "decision": "Merge the newest available head from each list and replenish the winning list",
+    "trap": "Consider just the latest post from each author",
+    "why": "A single author may own many recent posts. Every unseen post is bounded by its current list head.",
+    "practiceDecision": true,
+    "preview": "Can one author fill a whole feed?",
+    "follow": {
+      "question": "For f nonempty timelines, what time suffices to heapify one head each and emit at most ten posts?",
+      "correct": "O(f + 10 log(f + 1))",
+      "incorrect": "O(10 log(f + 1)) without reading all heads",
+      "reason": "The initial candidates require f reads even for a short result. Only selected lists require replenishment."
+    }
+  },
+  {
+    "id": 373,
+    "slug": "find-k-pairs-with-smallest-sums",
+    "title": "Find K Pairs with Smallest Sums",
+    "difficulty": "Medium",
+    "sources": [
+      "Top Interview 150"
+    ],
+    "url": "https://leetcode.com/problems/find-k-pairs-with-smallest-sums/",
+    "topic": "Heaps",
+    "subpattern": "Priority queues",
+    "summary": "List k smallest pair sums drawn from two nonempty ascending arrays, one element from each.",
+    "decision": "Merge sorted rows formed by fixing a first-array index and advancing the second",
+    "trap": "Advance both indices after emitting the minimum",
+    "why": "The same index may participate repeatedly. Each row needs its own next candidate.",
+    "practiceDecision": true,
+    "preview": "Which pair should follow the minimum?",
+    "follow": {
+      "question": "For the k smallest sums, why can a heap start with at most the first k sorted rows, allowing arbitrary tie selection?",
+      "correct": "Every later row has at least k earlier first entries no larger than its own minimum",
+      "incorrect": "All later rows contain only strictly larger sums",
+      "reason": "Equal values can create ties. The k earlier witnesses are sufficient to exclude later rows when any tied choice works."
+    }
+  },
+  {
+    "id": 502,
+    "slug": "ipo",
+    "title": "IPO",
+    "difficulty": "Hard",
+    "sources": [
+      "NeetCode 250",
+      "Top Interview 150"
+    ],
+    "url": "https://leetcode.com/problems/ipo/",
+    "topic": "Heaps",
+    "subpattern": "Priority queues",
+    "summary": "Complete at most k distinct projects, each requiring enough current capital and adding nonnegative profit. Maximize final capital.",
+    "decision": "Among affordable projects take maximum profit and unlock newly affordable choices",
+    "trap": "Always take the cheapest available requirement",
+    "why": "Requirements are thresholds rather than costs. Greater immediate profit can only expand the next feasible set.",
+    "practiceDecision": true,
+    "preview": "Should cheap projects come first?",
+    "follow": {
+      "question": "If no remaining project is affordable and no other capital arrives, what should the algorithm do?",
+      "correct": "Stop even if selections remain",
+      "incorrect": "Wait for a later selection round to unlock a project",
+      "reason": "Only a completed project increases capital. An idle round cannot alter affordability."
+    }
+  },
+  {
+    "id": 632,
+    "slug": "smallest-range-covering-elements-from-k-lists",
+    "title": "Smallest Range Covering Elements from K Lists",
+    "difficulty": "Hard",
+    "sources": [
+      "Grind 169"
+    ],
+    "url": "https://leetcode.com/problems/smallest-range-covering-elements-from-k-lists/",
+    "topic": "Heaps",
+    "subpattern": "Priority queues",
+    "summary": "Find a shortest inclusive interval hitting every one of k nonempty sorted lists.",
+    "decision": "Keep one entry per list and advance a list at the current minimum",
+    "trap": "Advance the current maximum to look for a smaller interval",
+    "why": "With the minimum fixed, increasing another endpoint cannot shrink the span. Only advancing a minimum can improve it.",
+    "practiceDecision": true,
+    "preview": "Which list can shrink a covering range?",
+    "follow": {
+      "question": "When one of the k lists runs out after advancing its current minimum, why can the search stop?",
+      "correct": "No later candidate can still include a representative from every list",
+      "incorrect": "The current maximum must be globally smallest",
+      "reason": "The final representative has already participated in its tightest candidate. Further advancing the minimum would omit that list."
+    }
+  },
+  {
+    "id": 703,
+    "slug": "kth-largest-element-in-a-stream",
+    "title": "Kth Largest Element in a Stream",
+    "difficulty": "Easy",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/kth-largest-element-in-a-stream/",
+    "topic": "Heaps",
+    "subpattern": "Priority queues",
+    "summary": "Track the kth highest score after each insertion, including equal scores.",
+    "decision": "Keep the largest k occurrences in a min-heap",
+    "trap": "Keep the smallest k occurrences in a max-heap",
+    "why": "The weakest of the leaders is the desired rank. The alternative tracks kth smallest instead.",
+    "practiceDecision": true,
+    "preview": "Which live score sets the cutoff?",
+    "follow": {
+      "question": "What happens to the kth-highest cutoff once at least k scores have arrived and more are only inserted?",
+      "correct": "It never decreases",
+      "incorrect": "It can decrease on a new low score",
+      "reason": "The original top k remain available. A new item can displace the weakest survivor only by meeting or improving the threshold."
+    }
+  },
+  {
+    "id": 767,
+    "slug": "reorganize-string",
+    "title": "Reorganize String",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250"
+    ],
+    "url": "https://leetcode.com/problems/reorganize-string/",
+    "topic": "Heaps",
+    "subpattern": "Priority queues",
+    "summary": "Rearrange letters so equal neighbors never touch, or report impossibility.",
+    "decision": "Repeatedly use a most frequent available letter while withholding the previous letter for one turn",
+    "trap": "Always choose the alphabetically first legal letter",
+    "why": "Scarce letters may be needed as separators later. In abcc choosing a then b strands cc.",
+    "practiceDecision": true,
+    "preview": "Can the most common letter be separated?",
+    "follow": {
+      "question": "For n letters, what maximum frequency makes separation impossible?",
+      "correct": "More than ceiling of n divided by two",
+      "incorrect": "More than floor of n divided by two even for odd n",
+      "reason": "The other letters provide separators. An odd-length arrangement may use the same letter at both ends."
+    }
+  },
+  {
+    "id": 973,
+    "slug": "k-closest-points-to-origin",
+    "title": "K Closest Points to Origin",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Grind 169"
+    ],
+    "url": "https://leetcode.com/problems/k-closest-points-to-origin/",
+    "topic": "Heaps",
+    "subpattern": "Priority queues",
+    "summary": "Return any k points nearest the origin by Euclidean distance.",
+    "decision": "Keep a size-k max-heap keyed by squared distance",
+    "trap": "Keep a size-k min-heap and remove its root on overflow",
+    "why": "The farthest retained point should leave first. Squaring preserves distance order without square roots.",
+    "practiceDecision": true,
+    "preview": "Which distant point should leave first?",
+    "follow": {
+      "question": "For a max-heap of k points, what should happen to a new point strictly farther than the root?",
+      "correct": "Discard it",
+      "incorrect": "Replace the root to preserve diversity",
+      "reason": "Every retained point is at least as close as the farthest retained one. The newcomer cannot enter the closest k."
+    }
+  },
+  {
+    "id": 1046,
+    "slug": "last-stone-weight",
+    "title": "Last Stone Weight",
+    "difficulty": "Easy",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150"
+    ],
+    "url": "https://leetcode.com/problems/last-stone-weight/",
+    "topic": "Heaps",
+    "subpattern": "Priority queues",
+    "summary": "Repeatedly smash the two heaviest stones, returning their positive difference if unequal. Find the last weight or zero.",
+    "decision": "Reinsert each difference into a max-priority queue",
+    "trap": "Sort once then consume original pairs without reconsidering differences",
+    "why": "A new difference may immediately be among the two largest remaining stones.",
+    "practiceDecision": true,
+    "preview": "When must a stone fragment return?",
+    "follow": {
+      "question": "If the two heaviest stones have equal weight, how many stones go back into the heap?",
+      "correct": "None",
+      "incorrect": "One stone of the original weight",
+      "reason": "Equal stones both vanish. Reinsertion represents a positive difference only."
+    }
+  },
+  {
+    "id": 1405,
+    "slug": "longest-happy-string",
+    "title": "Longest Happy String",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250"
+    ],
+    "url": "https://leetcode.com/problems/longest-happy-string/",
+    "topic": "Heaps",
+    "subpattern": "Priority queues",
+    "summary": "Build a longest string from available counts of a,b,c without three identical consecutive letters.",
+    "decision": "Choose the most abundant legal symbol, temporarily using another if blocked",
+    "trap": "Stop when the most abundant letter would create a triple",
+    "why": "A separator can make the large supply usable again. Stop only when no legal symbol remains.",
+    "practiceDecision": true,
+    "preview": "Can a blocked letter be used later?",
+    "follow": {
+      "question": "When the most frequent letter is temporarily illegal, what happens to its remaining count?",
+      "correct": "Keep it unchanged until actually used",
+      "incorrect": "Discard one copy for the blocked turn",
+      "reason": "No character was emitted from that supply. A different legal letter can unblock it next turn."
+    }
+  },
+  {
+    "id": 1834,
+    "slug": "single-threaded-cpu",
+    "title": "Single-Threaded CPU",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250"
+    ],
+    "url": "https://leetcode.com/problems/single-threaded-cpu/",
+    "topic": "Heaps",
+    "subpattern": "Priority queues",
+    "summary": "A nonpreemptive CPU takes the shortest available job, breaking ties by index. Jobs have release times.",
+    "decision": "Enqueue all released jobs before choosing and jump to the next release only when idle",
+    "trap": "Sort all jobs once by duration then index",
+    "why": "An unreleased job cannot run yet. The heap represents exactly the eligible jobs at each decision.",
+    "practiceDecision": true,
+    "preview": "Which pending job may run next?",
+    "follow": {
+      "question": "Which clock update is needed if the available-job heap is empty while unreleased jobs remain?",
+      "correct": "Jump to the next release time",
+      "incorrect": "Advance one unit per job remaining",
+      "reason": "No work can occur before the earliest release. The gap depends on timestamps, not job count."
+    }
+  },
+  {
+    "id": 1851,
+    "slug": "minimum-interval-to-include-each-query",
+    "title": "Minimum Interval to Include Each Query",
+    "difficulty": "Hard",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150"
+    ],
+    "url": "https://leetcode.com/problems/minimum-interval-to-include-each-query/",
+    "topic": "Heaps",
+    "subpattern": "Priority queues",
+    "summary": "For each query point find the shortest closed interval containing it, or report none.",
+    "decision": "Sweep sorted points, add intervals already started and discard expired heap minima",
+    "trap": "Remove the winning interval after answering each query",
+    "why": "An interval can win repeatedly. Only an end before the current point proves permanent expiration.",
+    "practiceDecision": true,
+    "preview": "Can one interval answer many queries?",
+    "follow": {
+      "question": "After sorting queries by coordinate, how can answers be returned in the original order even for duplicate queries?",
+      "correct": "Carry each original index through the sweep",
+      "incorrect": "Emit answers directly in sorted-point order",
+      "reason": "Offline processing changes order. Storing the original slot allows every repeated point to receive its own answer."
+    }
+  },
+  {
+    "id": 2336,
+    "slug": "smallest-number-in-infinite-set",
+    "title": "Smallest Number in Infinite Set",
+    "difficulty": "Medium",
+    "sources": [
+      "LeetCode 75"
+    ],
+    "url": "https://leetcode.com/problems/smallest-number-in-infinite-set/",
+    "topic": "Heaps",
+    "subpattern": "Priority queues",
+    "summary": "Represent all positive integers with remove-smallest and add-back operations.",
+    "decision": "Keep a frontier for untouched numbers plus a min-heap and set of restored smaller values",
+    "trap": "Push every add-back request into a heap even when already present",
+    "why": "The collection is a set. Duplicate restorations or untouched values would be removed more than once.",
+    "practiceDecision": true,
+    "preview": "Can a restored number appear twice?",
+    "follow": {
+      "question": "With r restored values held in a heap and membership set, what worst-case heap work can removing the smallest restored value take?",
+      "correct": "O(log(r + 1))",
+      "incorrect": "O(1) for every removal",
+      "reason": "Reading the root is constant. Replacing it with the last item can require sifting down the heap."
+    }
+  },
+  {
+    "id": 2402,
+    "slug": "meeting-rooms-iii",
+    "title": "Meeting Rooms III",
+    "difficulty": "Hard",
+    "sources": [
+      "NeetCode 250"
+    ],
+    "url": "https://leetcode.com/problems/meeting-rooms-iii/",
+    "topic": "Heaps",
+    "subpattern": "Priority queues",
+    "summary": "Simulate meetings in start order using the smallest free room. When full, postpone to the earliest release while preserving duration and breaking ties by room ID. Which structures implement this efficiently?",
+    "decision": "Use free-room IDs and busy pairs of release time and ID, preserving delayed durations",
+    "trap": "Choose the earliest historical release even among all rooms already free",
+    "why": "Once several rooms are available only ID matters. Move all released rooms to the free pool first.",
+    "practiceDecision": true,
+    "preview": "What if two rooms become free together?",
+    "follow": {
+      "question": "When two occupied rooms free up at the same earliest time, which heap key gives the correct delayed assignment?",
+      "correct": "Release time then room ID",
+      "incorrect": "Room ID then release time",
+      "reason": "Time decides availability first. ID resolves ties only among rooms with the same earliest release."
+    }
+  },
+  {
+    "id": 2462,
+    "slug": "total-cost-to-hire-k-workers",
+    "title": "Total Cost to Hire K Workers",
+    "difficulty": "Medium",
+    "sources": [
+      "LeetCode 75"
+    ],
+    "url": "https://leetcode.com/problems/total-cost-to-hire-k-workers/",
+    "topic": "Heaps",
+    "subpattern": "Priority queues",
+    "summary": "Hire k workers in rounds from the cheapest among the first and last c remaining workers, breaking ties by original index.",
+    "decision": "Maintain disjoint candidate pools and replenish the side that supplied each hire",
+    "trap": "Insert both candidate windows independently even when they overlap",
+    "why": "One worker must appear only once. Two inward cursors prevent duplicate eligibility as the windows meet.",
+    "practiceDecision": true,
+    "preview": "Can hiring pools overlap?",
+    "follow": {
+      "question": "With at most 2c candidates, what heap work suffices for k hires after linear-time heap construction?",
+      "correct": "O(k log(c + 1))",
+      "incorrect": "O(k) even as c grows",
+      "reason": "Each removal and replenishment may cross the height of a heap bounded by the two candidate windows."
+    }
+  },
+  {
+    "id": 2542,
+    "slug": "maximum-subsequence-score",
+    "title": "Maximum Subsequence Score",
+    "difficulty": "Medium",
+    "sources": [
+      "LeetCode 75"
+    ],
+    "url": "https://leetcode.com/problems/maximum-subsequence-score/",
+    "topic": "Heaps",
+    "subpattern": "Priority queues",
+    "summary": "Select k indices from paired positive arrays to maximize first-array sum times minimum selected second value.",
+    "decision": "Scan by decreasing second value while keeping the k largest first values seen",
+    "trap": "Choose the k largest individual products",
+    "why": "All selected terms use one common minimum. The sweep tests each possible threshold with its best available sum.",
+    "practiceDecision": true,
+    "preview": "Can individual scores predict a group’s best?",
+    "follow": {
+      "question": "Why can a current heap sum above k entries discard its smallest first-array value for positive inputs?",
+      "correct": "For a fixed positive threshold, maximizing sum maximizes the product",
+      "incorrect": "The dropped entry must have the lowest second value",
+      "reason": "The sweep already bounds all eligible second values. The current subproblem is choosing the largest k first values."
+    }
+  }
+]

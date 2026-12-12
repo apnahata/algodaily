@@ -1,0 +1,314 @@
+[
+  {
+    "id": 56,
+    "slug": "merge-intervals",
+    "title": "Merge Intervals",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Blind 75",
+      "Grind 169",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/merge-intervals/",
+    "topic": "Intervals",
+    "subpattern": "Interval scheduling",
+    "summary": "Merge overlapping closed intervals, including those touching at an endpoint.",
+    "decision": "Sort by start and extend the running end with the larger end",
+    "trap": "Replace the running end with each overlapping interval’s end",
+    "why": "A nested interval can shrink the apparent span. [1,9] still covers 8 after merging [2,3].",
+    "practiceDecision": true,
+    "preview": "Can a nested interval shorten a merge?",
+    "code": "def solve(intervals):\n    out = []\n    for a,b in sorted(intervals):\n        if out and a <= out[-1][1]: out[-1][1] = max(out[-1][1],b)\n        else: out.append([a,b])\n    return out",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(intervals):\n    out = []\n    for a,b in sorted(intervals):\n        if out and ___: out[-1][1] = max(out[-1][1],b)\n        else: out.append([a,b])\n    return out",
+      "correct": "a <= out[-1][1]",
+      "incorrect": "a < out[-1][1]",
+      "reason": "Closed endpoints overlap even when equal. Strict comparison leaves two touching components separate."
+    },
+    "example": {
+      "input": [
+        [
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            5
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          1,
+          5
+        ]
+      ]
+    },
+    "follow": {
+      "question": "Why must merged intervals be ordered by start for the ordinary one-pass merge?",
+      "correct": "Once a gap appears no later start can bridge it",
+      "incorrect": "It guarantees all end values are also sorted",
+      "reason": "Nested intervals may have decreasing ends. Nondecreasing starts alone certify that a completed interval can be emitted."
+    }
+  },
+  {
+    "id": 57,
+    "slug": "insert-interval",
+    "title": "Insert Interval",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Blind 75",
+      "Grind 169",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/insert-interval/",
+    "topic": "Intervals",
+    "subpattern": "Interval scheduling",
+    "summary": "Insert a closed interval into sorted disjoint closed intervals, merging overlaps.",
+    "decision": "Emit earlier intervals, grow the new interval through overlaps and append the rest",
+    "trap": "Merge only the first interval hit",
+    "why": "One insertion may bridge several intervals. The current right boundary determines when merging is finished.",
+    "practiceDecision": true,
+    "preview": "How many intervals can one entry join?",
+    "follow": {
+      "question": "What happens when the inserted closed interval begins exactly at an existing interval’s end?",
+      "correct": "Merge them",
+      "incorrect": "Keep both separate",
+      "reason": "The common endpoint belongs to both ranges. Half-open scheduling conventions do not apply."
+    }
+  },
+  {
+    "id": 435,
+    "slug": "non-overlapping-intervals",
+    "title": "Non-overlapping Intervals",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Blind 75",
+      "Grind 169",
+      "LeetCode 75",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/non-overlapping-intervals/",
+    "topic": "Intervals",
+    "subpattern": "Interval scheduling",
+    "summary": "Remove the fewest fixed intervals so remaining intervals may touch but never overlap.",
+    "decision": "Keep compatible intervals by earliest finish",
+    "trap": "Keep shortest intervals first",
+    "why": "A short middle interval can block two disjoint ones. An earlier finish never reduces options for later intervals.",
+    "practiceDecision": false,
+    "reviews": [
+      {
+        "id": "non-overlapping-intervals-finish",
+        "level": 2,
+        "kind": "Greedy",
+        "preview": "Which talk leaves the most future options?",
+        "prompt": "One hall can host any subset of proposed talks with fixed starts and ends. Talks may touch and each is worth one point. Which repeated choice among talks starting after or at the last finish maximizes the count?",
+        "answers": [
+          "Earliest finish",
+          "Shortest duration",
+          "Earliest start"
+        ],
+        "reasons": [
+          "Replace the first talk of an optimal schedule with this one. It ends no later, so every remaining talk still fits.",
+          "A short talk from 3 to 5 can block both 0 to 4 and 4 to 8.",
+          "A talk from 0 to 10 can displace many short talks beginning later."
+        ]
+      }
+    ],
+    "preview": "Which talk leaves the most time?",
+    "code": "def solve(jobs):\n    end = float('-inf')\n    kept = 0\n    for a,b in sorted(jobs,key=lambda p:p[1]):\n        if a >= end:\n            kept += 1\n            end = b\n    return len(jobs)-kept",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(jobs):\n    end = float('-inf')\n    kept = 0\n    for a,b in sorted(jobs,key=lambda p:p[1]):\n        if ___:\n            kept += 1\n            end = b\n    return len(jobs)-kept",
+      "correct": "a >= end",
+      "incorrect": "a > end",
+      "reason": "The nonoverlap rule permits exact contact. A strict gap would force unnecessary deletions."
+    },
+    "example": {
+      "input": [
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      ],
+      "expected": 0
+    },
+    "follow": {
+      "question": "If a maximum compatible set contains m of n intervals, what minimum removal count follows?",
+      "correct": "n − m",
+      "incorrect": "m",
+      "reason": "Every retained solution has a complementary removed set. Maximizing survivors minimizes its complement."
+    }
+  },
+  {
+    "id": 452,
+    "slug": "minimum-number-of-arrows-to-burst-balloons",
+    "title": "Minimum Number of Arrows to Burst Balloons",
+    "difficulty": "Medium",
+    "sources": [
+      "LeetCode 75",
+      "Top Interview 150"
+    ],
+    "url": "https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/",
+    "topic": "Intervals",
+    "subpattern": "Interval scheduling",
+    "summary": "Minimize points needed to intersect every closed interval.",
+    "decision": "Shoot at the earliest remaining right endpoint and skip all intervals containing it",
+    "trap": "Shoot at each earliest remaining left endpoint",
+    "why": "Moving the first shot to the first finish still covers its original intervals and may catch later starts.",
+    "practiceDecision": true,
+    "preview": "Where can one shot hit several intervals?",
+    "code": "def solve(ranges):\n    end = float('-inf')\n    count = 0\n    for a,b in sorted(ranges,key=lambda p:p[1]):\n        if a > end:\n            count += 1\n            end = b\n    return count",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(ranges):\n    end = float('-inf')\n    count = 0\n    for a,b in sorted(ranges,key=lambda p:p[1]):\n        if ___:\n            count += 1\n            end = b\n    return count",
+      "correct": "a > end",
+      "incorrect": "a >= end",
+      "reason": "Closed intervals contain both endpoints. A shot exactly at a new start already covers it."
+    },
+    "example": {
+      "input": [
+        [
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            5
+          ]
+        ]
+      ],
+      "expected": 1
+    },
+    "follow": {
+      "question": "Why does sorting by right endpoints dominate the running time for arbitrary coordinates?",
+      "correct": "After sorting each interval needs only one comparison with the latest shot",
+      "incorrect": "Each shot requires a fresh full scan",
+      "reason": "Every later interval ends no earlier than the last shot. Its start alone determines whether another shot is needed."
+    }
+  },
+  {
+    "id": 1235,
+    "slug": "maximum-profit-in-job-scheduling",
+    "title": "Maximum Profit in Job Scheduling",
+    "difficulty": "Hard",
+    "sources": [
+      "Grind 169"
+    ],
+    "url": "https://leetcode.com/problems/maximum-profit-in-job-scheduling/",
+    "topic": "Intervals",
+    "subpattern": "Interval scheduling",
+    "summary": "Select nonoverlapping jobs for maximum total profit. A job may start when another ends.",
+    "decision": "Sort by finish and compare skipping each job with taking it plus the best compatible prefix",
+    "trap": "Always keep the earliest finishing compatible job",
+    "why": "One profitable long job can outweigh many small ones. Binary search locates the prefix compatible with taking it.",
+    "practiceDecision": false,
+    "reviews": [
+      {
+        "id": "non-overlapping-intervals-weighted",
+        "level": 3,
+        "kind": "Recurrence",
+        "preview": "When do booking fees break greedy choice?",
+        "prompt": "Bookings have positive fees and may touch. Sort by end time and number them from 1. Let D(i) be the best revenue among the first i, D(0) = 0. Booking i pays f. Let p be the last earlier index ending by its start, or 0 if none. Which recurrence is exact?",
+        "answers": [
+          "max(D(i − 1), f + D(p))",
+          "max(D(i − 1), f + D(i − 2))",
+          "max(D(i − 1), f + fee of booking p), using 0 if absent"
+        ],
+        "reasons": [
+          "Skipping preserves all earlier choices. Taking i permits exactly the compatible prefix through p. Binary search finds p in logarithmic time.",
+          "Overlap is not limited to the preceding booking. A long booking may conflict with every earlier one.",
+          "The best compatible schedule can combine several bookings or skip p itself."
+        ]
+      }
+    ],
+    "preview": "Can an early finish lose revenue?",
+    "follow": {
+      "question": "Which search finds the number of earlier jobs compatible with a new start s in sorted finish times?",
+      "correct": "First finish strictly greater than s",
+      "incorrect": "First finish at least s",
+      "reason": "Finishing exactly at s is allowed. The upper insertion position counts all legal predecessors."
+    }
+  },
+  {
+    "id": 1520,
+    "slug": "maximum-number-of-non-overlapping-substrings",
+    "title": "Maximum Number of Non-Overlapping Substrings",
+    "difficulty": "Hard",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/maximum-number-of-non-overlapping-substrings/",
+    "topic": "Intervals",
+    "subpattern": "Interval scheduling",
+    "summary": "Select the maximum number of disjoint nonempty substrings of lowercase English text where every selected letter occurs entirely inside its substring. Minimize total length on ties.",
+    "decision": "Grow candidates from first occurrences, reject any reaching an earlier start, then take earliest finishes with latest starts on ties",
+    "trap": "Use each letter’s first-to-last span without expansion",
+    "why": "A contained letter may occur outside that span. Minimal closed intervals can then be selected by earliest finish, favoring shorter nested choices.",
+    "practiceDecision": true,
+    "preview": "Which letters force a substring to grow?",
+    "follow": {
+      "question": "For a fixed lowercase alphabet, why is rescanning candidate spans from each letter’s first position still linear?",
+      "correct": "There are at most 26 candidate starts",
+      "incorrect": "Candidate spans are necessarily disjoint",
+      "reason": "Spans may overlap heavily. A constant number of full scans still scales linearly."
+    }
+  },
+  {
+    "id": 2406,
+    "slug": "divide-intervals-into-minimum-number-of-groups",
+    "title": "Divide Intervals Into Minimum Number of Groups",
+    "difficulty": "Medium",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/divide-intervals-into-minimum-number-of-groups/",
+    "topic": "Intervals",
+    "subpattern": "Interval scheduling",
+    "summary": "Partition closed intervals into the fewest groups with no shared point inside a group.",
+    "decision": "Process starts before ends at equal times and track peak overlap",
+    "trap": "Process ends before starts at equal times",
+    "why": "Both intervals contain their shared endpoint. A new group is necessary until a room is strictly free.",
+    "practiceDecision": false,
+    "reviews": [
+      {
+        "id": "non-overlapping-intervals-touch",
+        "level": 1,
+        "kind": "Boundary",
+        "preview": "Can two bookings share a checkout time?",
+        "prompt": "Each booking occupies a room from start s inclusive until end e exclusive, with s < e. To compute peak occupancy, sort all arrivals and departures by time and update a running count per event. How should simultaneous events be processed?",
+        "answers": [
+          "Departures before arrivals",
+          "Arrivals before departures",
+          "Process equal times in input order"
+        ],
+        "reasons": [
+          "A room ending at time t is free at t. Releasing it first prevents a transient false peak.",
+          "Back-to-back bookings would briefly count as two occupied rooms.",
+          "Reordering the booking list could change the peak even though the underlying schedule is identical."
+        ]
+      }
+    ],
+    "preview": "Can closed intervals share one endpoint?",
+    "follow": {
+      "question": "Why is peak simultaneous occupancy a lower bound on group count?",
+      "correct": "All intervals covering one point must occupy different groups",
+      "incorrect": "Intervals at distinct times must also be separated",
+      "reason": "Shared points create pairwise conflict. A group can be reused after an interval ends strictly before the next starts."
+    }
+  }
+]

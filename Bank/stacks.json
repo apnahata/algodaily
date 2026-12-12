@@ -1,0 +1,753 @@
+[
+  {
+    "id": 8,
+    "slug": "string-to-integer-atoi",
+    "title": "String to Integer (atoi)",
+    "difficulty": "Medium",
+    "sources": [
+      "Grind 169",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/string-to-integer-atoi/",
+    "topic": "Stacks",
+    "subpattern": "Expression and token parsing",
+    "summary": "Parse a signed decimal prefix after leading spaces, clamping to signed 32-bit range.",
+    "decision": "Stop at the first nondigit after the optional sign and digits",
+    "trap": "Skip nondigits and resume collecting digits",
+    "why": "A separator terminates the prefix. In 42x9 the 9 is unrelated.",
+    "practiceDecision": true,
+    "preview": "Which characters end a numeric prefix?",
+    "follow": {
+      "question": "If the optional sign has no following digits, what magnitude has been accumulated?",
+      "correct": "Zero",
+      "incorrect": "One, implied by the sign",
+      "reason": "A sign affects direction only. Without digits the conventional parser returns zero."
+    }
+  },
+  {
+    "id": 13,
+    "slug": "roman-to-integer",
+    "title": "Roman to Integer",
+    "difficulty": "Easy",
+    "sources": [
+      "NeetCode 250",
+      "Grind 169",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/roman-to-integer/",
+    "topic": "Stacks",
+    "subpattern": "Expression and token parsing",
+    "summary": "Decode a valid Roman numeral containing subtractive pairs.",
+    "decision": "Subtract a symbol if the following value is larger",
+    "trap": "Subtract every symbol smaller than its immediate predecessor",
+    "why": "A decrease is ordinary additive order, as in VI. An increase such as IV marks a subtractive pair.",
+    "practiceDecision": true,
+    "preview": "When should a Roman symbol subtract?",
+    "follow": {
+      "question": "What sentinel value after the final Roman symbol lets the same adjacent comparison work there?",
+      "correct": "Zero",
+      "incorrect": "A value greater than every symbol",
+      "reason": "The last symbol is additive. A larger sentinel would incorrectly force subtraction."
+    }
+  },
+  {
+    "id": 20,
+    "slug": "valid-parentheses",
+    "title": "Valid Parentheses",
+    "difficulty": "Easy",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Blind 75",
+      "Grind 169",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/valid-parentheses/",
+    "topic": "Stacks",
+    "subpattern": "Nested state",
+    "summary": "Validate a string containing three kinds of paired brackets with proper nesting.",
+    "decision": "Match each closing bracket to the latest unmatched opener",
+    "trap": "Keep a separate nonnegative balance per bracket type",
+    "why": "Crossing pairs such as ([)] balance independently but violate nesting. Only the most recent opener can close.",
+    "practiceDecision": true,
+    "preview": "Can balanced brackets still cross?",
+    "follow": {
+      "question": "If no closer causes a mismatch, what final condition is still required?",
+      "correct": "The stack must be empty",
+      "incorrect": "An even input length suffices",
+      "reason": "Unclosed pairs such as two opening brackets have even length but leave outstanding obligations."
+    },
+    "code": "def solve(s):\n    stack = []\n    pairs = {')':'(', ']':'[', '}':'{'}\n    for c in s:\n        if c in pairs:\n            if not stack or stack.pop() != pairs[c]: return False\n        else: stack.append(c)\n    return not stack",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(s):\n    stack = []\n    pairs = {')':'(', ']':'[', '}':'{'}\n    for c in s:\n        if c in pairs:\n            if ___: return False\n        else: stack.append(c)\n    return not stack",
+      "correct": "not stack or stack.pop() != pairs[c]",
+      "incorrect": "stack and stack.pop() != pairs[c]",
+      "reason": "A closer with no opener must fail immediately. Testing only nonempty mismatches would silently ignore a stray closer."
+    },
+    "example": {
+      "input": [
+        ")"
+      ],
+      "expected": false
+    }
+  },
+  {
+    "id": 32,
+    "slug": "longest-valid-parentheses",
+    "title": "Longest Valid Parentheses",
+    "difficulty": "Hard",
+    "sources": [
+      "Grind 169"
+    ],
+    "url": "https://leetcode.com/problems/longest-valid-parentheses/",
+    "topic": "Stacks",
+    "subpattern": "Nested state",
+    "summary": "Find the length of the longest contiguous balanced parentheses block.",
+    "decision": "Store unmatched indices and use the last unmatched boundary after a match",
+    "trap": "Count all successfully matched pairs across the string",
+    "why": "An unmatched close splits valid blocks. In ())() the two pairs cannot form a single valid substring.",
+    "practiceDecision": true,
+    "preview": "Can two valid bracket runs be combined?",
+    "follow": {
+      "question": "Why initialize a boundary stack with index −1 for zero-based text?",
+      "correct": "It measures a valid prefix through index i as i + 1",
+      "incorrect": "It represents an unmatched opening symbol",
+      "reason": "The virtual boundary precedes the string. It must be replaced after an unmatched closing symbol."
+    }
+  },
+  {
+    "id": 71,
+    "slug": "simplify-path",
+    "title": "Simplify Path",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "Top Interview 150"
+    ],
+    "url": "https://leetcode.com/problems/simplify-path/",
+    "topic": "Stacks",
+    "subpattern": "Nested state",
+    "summary": "Normalize an absolute Unix path with repeated separators, current-directory dots and parent markers.",
+    "decision": "Pop a component for an exact double dot only when one exists",
+    "trap": "Treat any component starting with two dots as a parent",
+    "why": "Names such as ... are legal components. Exact tokens and the root boundary determine the operation.",
+    "practiceDecision": true,
+    "preview": "Can a parent step go above root?",
+    "follow": {
+      "question": "If normalization removes every component, what remains?",
+      "correct": "The root slash",
+      "incorrect": "An empty relative path",
+      "reason": "The input is absolute. Even a sequence of parent markers cannot move above root."
+    }
+  },
+  {
+    "id": 84,
+    "slug": "largest-rectangle-in-histogram",
+    "title": "Largest Rectangle in Histogram",
+    "difficulty": "Hard",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Grind 169",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/largest-rectangle-in-histogram/",
+    "topic": "Stacks",
+    "subpattern": "Monotonic stack",
+    "summary": "Find maximum rectangular area under unit-width histogram bars.",
+    "decision": "When a taller bar pops, extend its rectangle back to just after the previous smaller boundary",
+    "trap": "Use only the popped index as its starting position",
+    "why": "A short bar may extend left through many taller bars. Its own index understates usable width.",
+    "practiceDecision": false,
+    "reviews": [
+      {
+        "id": "daily-temperatures-width",
+        "level": 3,
+        "kind": "Invariant",
+        "preview": "How far left can a shorter bar reach?",
+        "prompt": "A histogram has unit-width bars. To find the largest rectangle, a stack holds increasing heights with their earliest valid start indices. At index i, a positive height h pops several taller entries. The remaining top, if any, is strictly shorter. Which start belongs to h?",
+        "answers": [
+          "The earliest start among the popped entries",
+          "Only the index of the last popped bar",
+          "Index i, since earlier rectangles were finalized"
+        ],
+        "reasons": [
+          "Every bar from there through i is at least h. A shorter predecessor blocks extension, so h inherits the full span.",
+          "That bar may itself have inherited a much earlier start. Its position alone loses width.",
+          "The taller heights ended, but a lower rectangle can still use all of those columns."
+        ]
+      }
+    ],
+    "preview": "How wide is a rectangle when it ends?",
+    "follow": {
+      "question": "How can unresolved bars at the right boundary be evaluated without a separate cleanup algorithm?",
+      "correct": "Append a virtual zero-height bar",
+      "incorrect": "Append another copy of the tallest bar",
+      "reason": "A zero closes every positive candidate. A tall bar leaves earlier increasing heights unresolved."
+    },
+    "code": "def solve(a):\n    stack = []\n    best = 0\n    for i,h in enumerate(a+[0]):\n        while stack and a[stack[-1]] > h:\n            height = a[stack.pop()]\n            left = stack[-1] if stack else -1\n            best = max(best,height*(i-left-1))\n        stack.append(i)\n    return best",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(a):\n    stack = []\n    best = 0\n    for i,h in enumerate(a+[0]):\n        while stack and a[stack[-1]] > h:\n            height = a[stack.pop()]\n            left = stack[-1] if stack else -1\n            best = max(best,height*(___))\n        stack.append(i)\n    return best",
+      "correct": "i-left-1",
+      "incorrect": "i-left",
+      "reason": "Both the new shorter bar and the left boundary are outside this rectangle. Only positions strictly between them count."
+    },
+    "example": {
+      "input": [
+        [
+          2,
+          1,
+          5,
+          6,
+          2,
+          3
+        ]
+      ],
+      "expected": 10
+    }
+  },
+  {
+    "id": 85,
+    "slug": "maximal-rectangle",
+    "title": "Maximal Rectangle",
+    "difficulty": "Hard",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/maximal-rectangle/",
+    "topic": "Stacks",
+    "subpattern": "Monotonic stack",
+    "summary": "Find the largest all-one rectangle in a binary grid.",
+    "decision": "Accumulate vertical streak heights per column and solve a histogram at each row",
+    "trap": "Multiply the longest horizontal and vertical runs anywhere",
+    "why": "The two runs need not intersect. A shared bottom row and the shortest included height certify every cell.",
+    "practiceDecision": true,
+    "preview": "Can a grid rectangle end at any row?",
+    "follow": {
+      "question": "How much reusable height storage is required to process an R by C matrix one row at a time?",
+      "correct": "C heights plus a stack of at most C positions",
+      "incorrect": "All RC previous heights simultaneously",
+      "reason": "Each new height depends only on its previous value and the current cell. A row histogram can be discarded after scoring."
+    }
+  },
+  {
+    "id": 150,
+    "slug": "evaluate-reverse-polish-notation",
+    "title": "Evaluate Reverse Polish Notation",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Grind 169",
+      "Top Interview 150"
+    ],
+    "url": "https://leetcode.com/problems/evaluate-reverse-polish-notation/",
+    "topic": "Stacks",
+    "subpattern": "Nested state",
+    "summary": "Evaluate a valid postfix expression containing subtraction and division.",
+    "decision": "Pop the right operand before the left on each operator",
+    "trap": "Treat the first popped value as the left operand",
+    "why": "Postfix emits the left expression first. The newer value is on top and order matters for subtraction.",
+    "practiceDecision": true,
+    "preview": "Which operand comes off first?",
+    "follow": {
+      "question": "What validation rule detects an expression containing two complete results with no combining operator?",
+      "correct": "Require exactly one stack entry at the end",
+      "incorrect": "Check only that no pop underflowed",
+      "reason": "Every operator combines its inputs into one value. Unused operands can remain without causing underflow."
+    }
+  },
+  {
+    "id": 224,
+    "slug": "basic-calculator",
+    "title": "Basic Calculator",
+    "difficulty": "Hard",
+    "sources": [
+      "Grind 169",
+      "Top Interview 150"
+    ],
+    "url": "https://leetcode.com/problems/basic-calculator/",
+    "topic": "Stacks",
+    "subpattern": "Nested state",
+    "summary": "Evaluate addition and subtraction with nested parentheses and unary signs.",
+    "decision": "Save the outer subtotal and sign when entering a group",
+    "trap": "Apply the outer minus only to the first term inside",
+    "why": "Subtracting a group negates its entire value. Restore the saved context after the closing parenthesis.",
+    "practiceDecision": true,
+    "preview": "How should a minus affect a whole group?",
+    "follow": {
+      "question": "How should a unary minus before a parenthesized group be represented at the beginning of an expression?",
+      "correct": "Use zero as the preceding subtotal and negative group sign",
+      "incorrect": "Treat it as a missing positive operand and ignore it",
+      "reason": "Subtracting the entire group from zero implements negation and preserves nesting."
+    }
+  },
+  {
+    "id": 227,
+    "slug": "basic-calculator-ii",
+    "title": "Basic Calculator II",
+    "difficulty": "Medium",
+    "sources": [
+      "Grind 169"
+    ],
+    "url": "https://leetcode.com/problems/basic-calculator-ii/",
+    "topic": "Stacks",
+    "subpattern": "Expression and token parsing",
+    "summary": "Evaluate integers with addition, subtraction, multiplication and division using standard precedence and no parentheses.",
+    "decision": "Collapse multiplication and division into the latest signed term",
+    "trap": "Apply every operation to the accumulated total immediately",
+    "why": "In 2+3×4 only 3 participates in the product. Earlier completed terms must remain separate.",
+    "practiceDecision": true,
+    "preview": "Which term does multiplication modify?",
+    "follow": {
+      "question": "When simulating integer division truncated toward zero for a negative term in Python, which operation is safe for large integers?",
+      "correct": "Divide magnitudes with integer floor division and restore sign",
+      "incorrect": "Use signed floor division directly",
+      "reason": "Negative floor division rounds downward. Magnitude division avoids that error and avoids floating-point precision loss."
+    }
+  },
+  {
+    "id": 394,
+    "slug": "decode-string",
+    "title": "Decode String",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "Grind 169",
+      "LeetCode 75"
+    ],
+    "url": "https://leetcode.com/problems/decode-string/",
+    "topic": "Stacks",
+    "subpattern": "Nested state",
+    "summary": "Decode nested repetition groups such as a count followed by bracketed text.",
+    "decision": "Save both the previous prefix and repeat count at each opening bracket",
+    "trap": "Keep only one global repeat count",
+    "why": "Nested groups can have independent multipliers. Closing a group must restore its own surrounding context.",
+    "practiceDecision": true,
+    "preview": "Which repeat count belongs to a group?",
+    "follow": {
+      "question": "If the decoded text has L characters, what is the unavoidable cost of materializing it even when the encoding is short?",
+      "correct": "Ω(L)",
+      "incorrect": "Only Ω(encoded length), independent of L",
+      "reason": "Every output character must be written. Nested repetition can make L much larger than the encoding."
+    }
+  },
+  {
+    "id": 402,
+    "slug": "remove-k-digits",
+    "title": "Remove K Digits",
+    "difficulty": "Medium",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/remove-k-digits/",
+    "topic": "Stacks",
+    "subpattern": "Monotonic stack",
+    "summary": "Delete exactly k digits from a decimal string to minimize the remaining number.",
+    "decision": "Pop larger preceding digits while possible, spending leftover deletions at the end",
+    "trap": "Delete the globally largest digits regardless of position",
+    "why": "An earlier decrease dominates later digits. In 219 deleting 2 beats deleting 9.",
+    "practiceDecision": true,
+    "preview": "Which digit should be removed first?",
+    "follow": {
+      "question": "If k deletions leave only zeros, what canonical decimal representation should be returned?",
+      "correct": "A single zero",
+      "incorrect": "An empty string after trimming",
+      "reason": "Normalization may remove every leading digit. The remaining numerical value still needs a representation."
+    },
+    "code": "def solve(s, k):\n    stack = []\n    for c in s:\n        while k and stack and stack[-1] > c:\n            stack.pop()\n            k -= 1\n        stack.append(c)\n    if k: del stack[-k:]\n    return ''.join(stack).lstrip('0') or '0'",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(s, k):\n    stack = []\n    for c in s:\n        while k and stack and stack[-1] > c:\n            stack.pop()\n            k -= 1\n        stack.append(c)\n    if k: ___\n    return ''.join(stack).lstrip('0') or '0'",
+      "correct": "del stack[-k:]",
+      "incorrect": "del stack[:k]",
+      "reason": "If deletions remain, digits are nondecreasing. Dropping the largest trailing digits preserves the smallest leading prefix."
+    },
+    "example": {
+      "input": [
+        "12345",
+        2
+      ],
+      "expected": "123"
+    }
+  },
+  {
+    "id": 496,
+    "slug": "next-greater-element-i",
+    "title": "Next Greater Element I",
+    "difficulty": "Easy",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/next-greater-element-i/",
+    "topic": "Stacks",
+    "subpattern": "Monotonic stack",
+    "summary": "For queried distinct values in a larger distinct-value array, find their first strictly greater successor to the right.",
+    "decision": "Resolve smaller pending values when scanning a larger one",
+    "trap": "Use the maximum anywhere to the right",
+    "why": "The largest successor need not be nearest. A pending value has seen no earlier qualifying successor.",
+    "practiceDecision": true,
+    "preview": "Which larger value comes first?",
+    "follow": {
+      "question": "Why can a map keyed by value store one next-greater answer per entry in the larger input?",
+      "correct": "Its values are distinct",
+      "incorrect": "All equal occurrences always share a successor",
+      "reason": "In 2,3,2,4 the two twos have different answers. Distinctness avoids that ambiguity."
+    }
+  },
+  {
+    "id": 503,
+    "slug": "next-greater-element-ii",
+    "title": "Next Greater Element II",
+    "difficulty": "Medium",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/next-greater-element-ii/",
+    "topic": "Stacks",
+    "subpattern": "Monotonic stack",
+    "summary": "Find the first strictly larger value encountered clockwise after every position in a circular array.",
+    "decision": "Scan twice while adding unresolved indices only in the first pass",
+    "trap": "Scan once and assign the global maximum to every unresolved smaller position",
+    "why": "After wrapping a nearer qualifying value may precede the maximum. The second pass respects encounter order.",
+    "practiceDecision": true,
+    "preview": "Can a circular scan match itself?",
+    "follow": {
+      "question": "Why does a circular strict-successor search never accept the original element after wrapping?",
+      "correct": "Its value is equal to itself",
+      "incorrect": "A second visit is impossible",
+      "reason": "The second pass can revisit the same position. Strict comparison rejects self-matches and equal neighbors."
+    }
+  },
+  {
+    "id": 682,
+    "slug": "baseball-game",
+    "title": "Baseball Game",
+    "difficulty": "Easy",
+    "sources": [
+      "NeetCode 250"
+    ],
+    "url": "https://leetcode.com/problems/baseball-game/",
+    "topic": "Stacks",
+    "subpattern": "Nested state",
+    "summary": "A score log allows canceling the latest score, doubling it or adding the latest two. Compute the valid total.",
+    "decision": "Keep all active scores in a stack",
+    "trap": "Keep only a running sum and two latest scores",
+    "why": "Repeated cancellations can expose arbitrarily old scores. A stack restores prior context directly.",
+    "practiceDecision": true,
+    "preview": "How much score history must survive?",
+    "follow": {
+      "question": "Which operation should remove an old score when adding the sum of the latest two scores?",
+      "correct": "Neither previous score is removed",
+      "incorrect": "Both are replaced by their sum",
+      "reason": "The sum records an additional round. Cancellation is the only operation that deletes history."
+    }
+  },
+  {
+    "id": 735,
+    "slug": "asteroid-collision",
+    "title": "Asteroid Collision",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "Grind 169",
+      "LeetCode 75",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/asteroid-collision/",
+    "topic": "Stacks",
+    "subpattern": "Monotonic stack",
+    "summary": "Objects move at equal speed left or right on a line. Smaller colliding objects disappear and equal ones both vanish.",
+    "decision": "Resolve only a surviving right mover followed by an incoming left mover, repeating after each win",
+    "trap": "Resolve every adjacent pair with opposite signs",
+    "why": "Left then right moves apart. A winning left mover may hit several earlier right movers.",
+    "practiceDecision": true,
+    "preview": "Which objects actually collide?",
+    "follow": {
+      "question": "When equal-size opposing objects collide, what becomes of the incoming object?",
+      "correct": "It also disappears",
+      "incorrect": "It continues against the next earlier object",
+      "reason": "Equal strength destroys both. Only a strictly larger incoming survivor continues."
+    }
+  },
+  {
+    "id": 739,
+    "slug": "daily-temperatures",
+    "title": "Daily Temperatures",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Grind 169",
+      "LeetCode 75"
+    ],
+    "url": "https://leetcode.com/problems/daily-temperatures/",
+    "topic": "Stacks",
+    "subpattern": "Monotonic stack",
+    "summary": "For each day report the wait until a strictly warmer day.",
+    "decision": "Resolve pending indices only when their temperature is lower",
+    "trap": "Resolve equal readings too",
+    "why": "Ties still need a future warmer reading. Each index stays pending until the first strict increase.",
+    "practiceDecision": false,
+    "reviews": [
+      {
+        "id": "daily-temperatures-2",
+        "level": 1,
+        "kind": "Strategy",
+        "preview": "Find the next louder beat for every beat",
+        "prompt": "For each beat in a recording, find the first later beat with strictly greater volume, or report none. Volumes repeat. Which structure supports one left-to-right pass in linear time?",
+        "answers": [
+          "A stack of unresolved indices with nonincreasing volumes",
+          "A queue of unresolved indices, checking only the front",
+          "A suffix maximum and its position"
+        ],
+        "reasons": [
+          "A new beat resolves every smaller beat on top. Any buried smaller beat has only equally small or smaller beats above it.",
+          "In 9, 2, 3 the unresolved 9 blocks the answer for 2.",
+          "In 2, 3, 9 the maximum is later than the first valid beat."
+        ]
+      },
+      {
+        "id": "daily-temperatures-3",
+        "level": 2,
+        "kind": "Complexity",
+        "preview": "Can one spike make the whole scan slow?",
+        "prompt": "A sensor scan pushes each of n readings onto a stack once. Before pushing, it repeatedly pops smaller readings and records one answer per pop. With constant-time stack operations, what is the tight worst-case total time?",
+        "answers": [
+          "Θ(n)",
+          "Θ(n²)",
+          "Θ(n log n)"
+        ],
+        "reasons": [
+          "A spike may drain the stack, but no reading can be popped twice. There are n pushes, at most n pops and at most n final failed checks.",
+          "A long chain of pops leaves fewer elements available to later spikes. Multiplying the two loop bounds ignores that dependency.",
+          "The stack maintains order by discarding resolved readings. It never searches for a sorted insertion point."
+        ]
+      }
+    ],
+    "preview": "Do equal readings end a wait for warmth?",
+    "follow": {
+      "question": "If the readings are strictly decreasing, how large can the unresolved-index stack become for n days?",
+      "correct": "n entries",
+      "incorrect": "One entry",
+      "reason": "Every earlier day still awaits a warmer day. Linear total processing does not imply constant storage."
+    },
+    "code": "def solve(a):\n    stack = []\n    out = [0]*len(a)\n    for i,x in enumerate(a):\n        while stack and a[stack[-1]] < x:\n            j = stack.pop()\n            out[j] = i-j\n        stack.append(i)\n    return out",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(a):\n    stack = []\n    out = [0]*len(a)\n    for i,x in enumerate(a):\n        while stack and a[stack[-1]] < x:\n            j = stack.pop()\n            out[j] = ___\n        stack.append(i)\n    return out",
+      "correct": "i-j",
+      "incorrect": "len(stack)+1",
+      "reason": "Wait length counts calendar indices. Resolved days can already be missing from the stack and still belong to the elapsed time."
+    },
+    "example": {
+      "input": [
+        [
+          5,
+          1,
+          6
+        ]
+      ],
+      "expected": [
+        2,
+        1,
+        0
+      ]
+    }
+  },
+  {
+    "id": 853,
+    "slug": "car-fleet",
+    "title": "Car Fleet",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150"
+    ],
+    "url": "https://leetcode.com/problems/car-fleet/",
+    "topic": "Stacks",
+    "subpattern": "Monotonic stack",
+    "summary": "Cars cannot pass and merge on contact even at the destination. Count fleets from distinct starting positions and constant speeds.",
+    "decision": "Scan from nearest to farthest, counting strictly larger free arrival times",
+    "trap": "Count equal arrival times as separate fleets",
+    "why": "A car arriving no later catches the fleet ahead by the destination. Equality means contact at the finish.",
+    "practiceDecision": true,
+    "preview": "Do tied arrivals form a single fleet?",
+    "follow": {
+      "question": "Why can a merged fleet retain the leading car’s free arrival time?",
+      "correct": "The catching car cannot pass and must match the leader’s pace",
+      "incorrect": "All cars in the fleet keep their original speeds",
+      "reason": "The faster car loses its speed advantage after contact. Cars farther back must now catch that same fleet."
+    }
+  },
+  {
+    "id": 901,
+    "slug": "online-stock-span",
+    "title": "Online Stock Span",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "LeetCode 75",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/online-stock-span/",
+    "topic": "Stacks",
+    "subpattern": "Monotonic stack",
+    "summary": "For each arriving price report consecutive days ending now with prices no greater than today’s.",
+    "decision": "Absorb earlier stack entries at or below today’s price and add their stored spans",
+    "trap": "Add one day per popped compressed entry",
+    "why": "A popped entry may already represent many days. Its entire span is bounded by today’s price.",
+    "practiceDecision": true,
+    "preview": "How many days does one old price represent?",
+    "follow": {
+      "question": "When a record high pops n earlier entries in one call, what bounds the total number of pops across n arrivals?",
+      "correct": "Each stored entry can be removed only once",
+      "incorrect": "Every call individually removes at most one entry",
+      "reason": "A large spike may be expensive by itself. Each pop is charged to the insertion that created it."
+    }
+  },
+  {
+    "id": 907,
+    "slug": "sum-of-subarray-minimums",
+    "title": "Sum of Subarray Minimums",
+    "difficulty": "Medium",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/sum-of-subarray-minimums/",
+    "topic": "Stacks",
+    "subpattern": "Monotonic stack",
+    "summary": "Sum minima of all contiguous ranges, allowing equal values.",
+    "decision": "Use a strict smaller barrier on one side and a smaller-or-equal barrier on the other",
+    "trap": "Use strict smaller barriers on both sides",
+    "why": "Equal minima would both claim a range spanning them. Asymmetric ties give every range one owner.",
+    "practiceDecision": true,
+    "preview": "Which equal minimum owns a shared range?",
+    "follow": {
+      "question": "With exclusive ownership boundaries l and r around index i, how many ranges does i own?",
+      "correct": "(i − l) × (r − i)",
+      "incorrect": "r − l − 1",
+      "reason": "Any permitted left endpoint combines independently with any permitted right endpoint. Multiplication counts these pairs."
+    }
+  },
+  {
+    "id": 1021,
+    "slug": "remove-outermost-parentheses",
+    "title": "Remove Outermost Parentheses",
+    "difficulty": "Easy",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/remove-outermost-parentheses/",
+    "topic": "Stacks",
+    "subpattern": "Nested state",
+    "summary": "Remove the outer pair from each primitive balanced component of a valid parentheses string.",
+    "decision": "Omit transitions from depth zero and back to zero",
+    "trap": "Remove only the first and last characters of the entire input",
+    "why": "Every return to zero ends a component. Concatenated components need separate outer pairs removed.",
+    "practiceDecision": true,
+    "preview": "Which brackets form the outer layer?",
+    "follow": {
+      "question": "For a closing parenthesis, when should depth be checked to decide whether to emit it?",
+      "correct": "After decrementing, emit if positive",
+      "incorrect": "Before decrementing, emit if positive",
+      "reason": "Every legal closer starts at positive depth. Only an outer closer returns the depth to zero."
+    }
+  },
+  {
+    "id": 1106,
+    "slug": "parsing-a-boolean-expression",
+    "title": "Parsing A Boolean Expression",
+    "difficulty": "Hard",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/parsing-a-boolean-expression/",
+    "topic": "Stacks",
+    "subpattern": "Nested state",
+    "summary": "Evaluate nested Boolean expressions with negation and variable-length AND or OR groups.",
+    "decision": "Reduce each completed group back to a single truth value",
+    "trap": "Discard the rest of the input when any nested OR encounters true",
+    "why": "Short-circuiting applies to one group. A surrounding negation or conjunction can still change the answer.",
+    "practiceDecision": true,
+    "preview": "When does a nested Boolean group end?",
+    "follow": {
+      "question": "Can a parser skip evaluating a determined nested result but still remain correctly positioned?",
+      "correct": "Yes, by consuming through its matching closing delimiter with depth tracking",
+      "incorrect": "Yes, by stopping at the next closing delimiter regardless of depth",
+      "reason": "An inner group may close first. Matching the original opening depth identifies the true boundary."
+    }
+  },
+  {
+    "id": 1614,
+    "slug": "maximum-nesting-depth-of-the-parentheses",
+    "title": "Maximum Nesting Depth of the Parentheses",
+    "difficulty": "Easy",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/maximum-nesting-depth-of-the-parentheses/",
+    "topic": "Stacks",
+    "subpattern": "Nested state",
+    "summary": "Find the maximum nesting of parentheses in a valid expression containing other symbols.",
+    "decision": "Track the maximum running count of unmatched openings",
+    "trap": "Count all opening parentheses",
+    "why": "Separate groups contribute different depth peaks. Only simultaneously open groups count.",
+    "practiceDecision": true,
+    "preview": "Which openings count toward current depth?",
+    "follow": {
+      "question": "If only maximum depth of a valid single-type expression matters, what auxiliary state suffices?",
+      "correct": "Current depth and historical maximum",
+      "incorrect": "Every unmatched opening position is required",
+      "reason": "Closing symbols always cancel the latest opening. Neither its position nor type affects the numeric depth."
+    }
+  },
+  {
+    "id": 2104,
+    "slug": "sum-of-subarray-ranges",
+    "title": "Sum of Subarray Ranges",
+    "difficulty": "Medium",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/sum-of-subarray-ranges/",
+    "topic": "Stacks",
+    "subpattern": "Monotonic stack",
+    "summary": "Sum maximum minus minimum over all contiguous ranges including duplicate values.",
+    "decision": "Count each value’s maximum and minimum contributions separately using asymmetric tie boundaries",
+    "trap": "Use strict barriers on both sides for every contribution",
+    "why": "Equal extrema can claim the same interval twice. Assigning ties to one side makes contribution counts disjoint.",
+    "practiceDecision": true,
+    "preview": "How many ranges does one value dominate?",
+    "follow": {
+      "question": "What should happen to the total range sum if the same constant is added to every value?",
+      "correct": "It stays unchanged",
+      "incorrect": "It increases by that constant per interval",
+      "reason": "Both extrema shift equally. Their difference stays fixed, giving a useful invariant for tests."
+    }
+  },
+  {
+    "id": 2390,
+    "slug": "removing-stars-from-a-string",
+    "title": "Removing Stars From a String",
+    "difficulty": "Medium",
+    "sources": [
+      "LeetCode 75"
+    ],
+    "url": "https://leetcode.com/problems/removing-stars-from-a-string/",
+    "topic": "Stacks",
+    "subpattern": "Nested state",
+    "summary": "Each star deletes itself and the nearest surviving ordinary character to its left. Inputs guarantee legal deletions.",
+    "decision": "Pop the last retained symbol for every star",
+    "trap": "Delete the original character immediately before each star",
+    "why": "Earlier deletions change adjacency. Consecutive stars must reach farther into surviving text.",
+    "practiceDecision": true,
+    "preview": "Which character survives a second star?",
+    "follow": {
+      "question": "How much pending storage can a one-pass stack require before any star arrives in length-n text?",
+      "correct": "Linear in n",
+      "incorrect": "Constant regardless of the input",
+      "reason": "An arbitrary long prefix may survive entirely or be removed by later stars. Its contents must remain available."
+    }
+  }
+]

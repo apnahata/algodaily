@@ -1,0 +1,900 @@
+[
+  {
+    "id": 4,
+    "slug": "median-of-two-sorted-arrays",
+    "title": "Median of Two Sorted Arrays",
+    "difficulty": "Hard",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Grind 169",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/median-of-two-sorted-arrays/",
+    "topic": "Binary search",
+    "subpattern": "Rank partition",
+    "summary": "Find the median of two nonempty sorted arrays without merging.",
+    "decision": "Partition by combined left-half size and check both crossing inequalities",
+    "trap": "Always discard equal halves of the two arrays",
+    "why": "Unequal lengths can exhaust the shorter array prematurely. A valid cut preserves rank and orders both halves.",
+    "practiceDecision": true,
+    "preview": "Can two sorted lists share a median cut?",
+    "follow": {
+      "question": "Why search partition positions on the shorter array of lengths m and n?",
+      "correct": "The complementary cut stays in range and work is logarithmic in the smaller length",
+      "incorrect": "The median must occur in the shorter input",
+      "reason": "The median can come from either side. A short-side cut fixes a legal complementary count within the longer array."
+    }
+  },
+  {
+    "id": 33,
+    "slug": "search-in-rotated-sorted-array",
+    "title": "Search in Rotated Sorted Array",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Blind 75",
+      "Grind 169",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/search-in-rotated-sorted-array/",
+    "topic": "Binary search",
+    "subpattern": "Rotated order",
+    "summary": "Locate a target in a rotated strictly increasing array.",
+    "decision": "Identify the sorted half and test its value range before discarding either half",
+    "trap": "Compare only the target and midpoint as in ordinary binary search",
+    "why": "Rotation breaks global order. At least one half remains sorted and its endpoints tell whether it can contain the target.",
+    "practiceDecision": true,
+    "preview": "Which half stays ordered after rotation?",
+    "code": "def solve(a, target):\n    lo,hi = 0,len(a)-1\n    while lo <= hi:\n        m = (lo+hi)//2\n        if a[m] == target: return m\n        if a[lo] <= a[m]:\n            if a[lo] <= target < a[m]: hi = m-1\n            else: lo = m+1\n        elif a[m] < target <= a[hi]: lo = m+1\n        else: hi = m-1\n    return -1",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(a, target):\n    lo,hi = 0,len(a)-1\n    while lo <= hi:\n        m = (lo+hi)//2\n        if a[m] == target: return m\n        if a[lo] <= a[m]:\n            if ___: hi = m-1\n            else: lo = m+1\n        elif a[m] < target <= a[hi]: lo = m+1\n        else: hi = m-1\n    return -1",
+      "correct": "a[lo] <= target < a[m]",
+      "incorrect": "a[lo] < target < a[m]",
+      "reason": "The left endpoint has not been checked for equality. The midpoint has already been ruled out."
+    },
+    "example": {
+      "input": [
+        [
+          4,
+          5,
+          6,
+          1,
+          2
+        ],
+        4
+      ],
+      "expected": 0
+    },
+    "follow": {
+      "question": "If distinct keys are replaced by arbitrary duplicates, what happens to the sorted-half test?",
+      "correct": "Equal boundary values may conceal which side contains the pivot",
+      "incorrect": "Its logarithmic guarantee stays unchanged",
+      "reason": "A lone different value among equal copies can fall on either side. Trimming equal ends can cost linear time."
+    }
+  },
+  {
+    "id": 34,
+    "slug": "find-first-and-last-position-of-element-in-sorted-array",
+    "title": "Find First and Last Position of Element in Sorted Array",
+    "difficulty": "Medium",
+    "sources": [
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/",
+    "topic": "Binary search",
+    "subpattern": "Boundary search",
+    "summary": "Find the first and final occurrence of a target in sorted data with duplicates.",
+    "decision": "Search separately for first at least and first strictly greater, verifying presence",
+    "trap": "Use the first matching midpoint as the left endpoint",
+    "why": "Equality may land inside a run. The two change points bracket every occurrence, including ties on either side.",
+    "practiceDecision": true,
+    "preview": "Where do all equal entries end?",
+    "code": "def solve(a, x):\n    from bisect import bisect_left, bisect_right\n    l = bisect_left(a,x)\n    if l == len(a) or a[l] != x: return [-1,-1]\n    return [l, bisect_right(a,x)-1]",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(a, x):\n    from bisect import bisect_left, bisect_right\n    l = bisect_left(a,x)\n    if l == len(a) or a[l] != x: return [-1,-1]\n    return [l, ___]",
+      "correct": "bisect_right(a,x)-1",
+      "incorrect": "bisect_right(a,x)",
+      "reason": "The right insertion boundary points beyond all ties. Subtract one to recover the final occupied index."
+    },
+    "example": {
+      "input": [
+        [
+          2,
+          3,
+          3,
+          3
+        ],
+        3
+      ],
+      "expected": [
+        1,
+        3
+      ]
+    },
+    "follow": {
+      "question": "If the lower insertion point equals the upper insertion point, what does that imply?",
+      "correct": "The target is absent",
+      "incorrect": "It appears exactly once",
+      "reason": "The difference between boundaries is the occurrence count. A singleton creates a gap of one."
+    }
+  },
+  {
+    "id": 35,
+    "slug": "search-insert-position",
+    "title": "Search Insert Position",
+    "difficulty": "Easy",
+    "sources": [
+      "NeetCode 250",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/search-insert-position/",
+    "topic": "Binary search",
+    "subpattern": "Boundary search",
+    "summary": "Find where a target belongs before all equal entries in sorted data, possibly after the last item.",
+    "decision": "On equality retain the midpoint as the upper boundary",
+    "trap": "Move the lower boundary past equality",
+    "why": "Equal elements belong on the right of the insertion point. Passing them computes the end of the run.",
+    "practiceDecision": false,
+    "reviews": [
+      {
+        "id": "search-insert-position-2",
+        "level": 1,
+        "kind": "Boundary",
+        "preview": "Where does the first qualifying log sit?",
+        "prompt": "A sorted array of n timestamps may contain duplicates. Find the first index with timestamp ≥ t, returning n if none exists. Start lo = 0 and hi = n. While lo < hi, inspect the floor midpoint m. On equality, which update keeps the earliest answer possible and makes progress?",
+        "answers": [
+          "Set hi = m",
+          "Return m immediately",
+          "Set hi = m − 1"
+        ],
+        "reasons": [
+          "The first qualifying position is at or before m. The boundary can equal hi when the search ends.",
+          "A run of equal timestamps may extend to the left.",
+          "If m is the first qualifying index this moves the upper bound past the answer."
+        ]
+      },
+      {
+        "id": "search-insert-position-3",
+        "level": 2,
+        "kind": "Debugging",
+        "preview": "Why can a boundary search freeze?",
+        "prompt": "Search sorted prices for the first price at least a budget B. Start with lo = 0 and hi = the array length. Search [lo, hi) using floor midpoint m, setting hi = m for prices at least B. When price[m] < B a program sets lo = m. What correction guarantees progress without skipping a candidate?",
+        "answers": [
+          "Set lo = m + 1",
+          "Keep lo = m but stop when one item remains and return lo",
+          "Set lo = m + 2 when prices repeat"
+        ],
+        "reasons": [
+          "Sorted order disqualifies every position through m. With one remaining element m equals lo, so keeping m can loop forever.",
+          "The final item may still be too cheap. The correct boundary could be hi.",
+          "Repeats elsewhere tell you nothing about the next item. It could be the first qualifying price."
+        ]
+      }
+    ],
+    "preview": "Should an insertion go before ties?",
+    "code": "def solve(a, x):\n    lo,hi = 0,len(a)\n    while lo < hi:\n        m = (lo+hi)//2\n        if a[m] < x: lo = m+1\n        else: hi = m\n    return lo",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(a, x):\n    lo,hi = 0,len(a)\n    while lo < hi:\n        m = (lo+hi)//2\n        if a[m] < x: lo = m+1\n        else: hi = m\n    return ___",
+      "correct": "lo",
+      "incorrect": "lo if lo < len(a) else -1",
+      "reason": "A boundary beyond the last element is a valid insertion point, including when the array starts empty."
+    },
+    "example": {
+      "input": [
+        [
+          1,
+          3
+        ],
+        7
+      ],
+      "expected": 2
+    },
+    "follow": {
+      "question": "How many possible insertion boundaries exist among n distinct sorted elements when the target is arbitrary?",
+      "correct": "n + 1",
+      "incorrect": "n",
+      "reason": "There is one position before each element and one after the last, including a boundary when the input is empty."
+    }
+  },
+  {
+    "id": 69,
+    "slug": "sqrtx",
+    "title": "Sqrt(x)",
+    "difficulty": "Easy",
+    "sources": [
+      "NeetCode 250",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/sqrtx/",
+    "topic": "Binary search",
+    "subpattern": "Boundary search",
+    "summary": "Compute the integer floor of a nonnegative square root without overflowing fixed-width multiplication.",
+    "decision": "For positive trial m test m ≤ input divided by m using floor division",
+    "trap": "Return the first trial whose square reaches or exceeds the input",
+    "why": "The last feasible integer gives the floor. The first exceeding it gives the ceiling for nonsquares.",
+    "practiceDecision": true,
+    "preview": "How can a square test avoid overflow?",
+    "code": "def solve(n):\n    lo,hi = 0,n+1\n    while hi-lo > 1:\n        m = (lo+hi)//2\n        if m <= n//m: lo = m\n        else: hi = m\n    return lo",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(n):\n    lo,hi = 0,n+1\n    while hi-lo > 1:\n        m = (lo+hi)//2\n        if m <= n//m: lo = m\n        else: hi = m\n    return ___",
+      "correct": "lo",
+      "incorrect": "hi",
+      "reason": "The invariant makes lo feasible and hi infeasible. Adjacent bounds leave lo as the greatest fitting integer."
+    },
+    "example": {
+      "input": [
+        8
+      ],
+      "expected": 2
+    },
+    "follow": {
+      "question": "Why can the integer search for the square root of positive x use x as an upper bound?",
+      "correct": "Every integer above x has square above x",
+      "incorrect": "Every square root is at least x",
+      "reason": "For integers at least one, squaring never reduces the number. Values above x are therefore infeasible."
+    }
+  },
+  {
+    "id": 74,
+    "slug": "search-a-2d-matrix",
+    "title": "Search a 2D Matrix",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Grind 169",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/search-a-2d-matrix/",
+    "topic": "Binary search",
+    "subpattern": "Boundary search",
+    "summary": "Rows are ascending and each starts beyond the previous row’s last value. Search a rectangular matrix for a target.",
+    "decision": "Binary search virtual row-major positions",
+    "trap": "Search only the row with the first starting value above the target",
+    "why": "That row is already too large. Global order makes quotient and remainder sufficient to locate each midpoint.",
+    "practiceDecision": true,
+    "preview": "How do flat indices map to matrix cells?",
+    "code": "def solve(a, x):\n    m,n = len(a),len(a[0])\n    l,r = 0,m*n\n    while l < r:\n        mid = (l+r)//2\n        i,j = divmod(mid,n)\n        if a[i][j] == x: return True\n        if a[i][j] < x: l = mid+1\n        else: r = mid\n    return False",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(a, x):\n    m,n = len(a),len(a[0])\n    l,r = 0,m*n\n    while l < r:\n        mid = (l+r)//2\n        i,j = ___\n        if a[i][j] == x: return True\n        if a[i][j] < x: l = mid+1\n        else: r = mid\n    return False",
+      "correct": "divmod(mid,n)",
+      "incorrect": "divmod(mid,m)",
+      "reason": "Flattening uses the number of columns as row stride. Using row count works accidentally for square shapes."
+    },
+    "example": {
+      "input": [
+        [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4,
+            5,
+            6
+          ]
+        ],
+        3
+      ],
+      "expected": true
+    },
+    "follow": {
+      "question": "What assumption is lost if the first value in a row can be smaller than the previous row’s last value?",
+      "correct": "Flattened positions may no longer be ordered",
+      "incorrect": "Each row necessarily becomes unsorted",
+      "reason": "Local row order does not imply global row-major order. A binary search across row boundaries could discard the target."
+    }
+  },
+  {
+    "id": 81,
+    "slug": "search-in-rotated-sorted-array-ii",
+    "title": "Search in Rotated Sorted Array II",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/search-in-rotated-sorted-array-ii/",
+    "topic": "Binary search",
+    "subpattern": "Rotated order",
+    "summary": "Search a rotated nondecreasing array that may contain many duplicates.",
+    "decision": "After checking the midpoint, trim equal endpoints when both equal the midpoint",
+    "trap": "Always infer a sorted left half when its endpoints are equal",
+    "why": "Equal values can conceal a rotation such as [1,3,1,1,1]. Trimming preserves a different target but may take linear time.",
+    "practiceDecision": true,
+    "preview": "Can ties conceal a rotation?",
+    "follow": {
+      "question": "What worst-case time remains when a rotated array contains many identical values?",
+      "correct": "Linear in array length",
+      "incorrect": "Always logarithmic",
+      "reason": "A single different value can hide anywhere among equal endpoints. Repeated ambiguity may remove only one position per probe."
+    }
+  },
+  {
+    "id": 153,
+    "slug": "find-minimum-in-rotated-sorted-array",
+    "title": "Find Minimum in Rotated Sorted Array",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Blind 75",
+      "Grind 169",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/",
+    "topic": "Binary search",
+    "subpattern": "Rotated order",
+    "summary": "Find the minimum of a rotated strictly increasing nonempty array.",
+    "decision": "Compare midpoint to right endpoint and keep midpoint when it is smaller",
+    "trap": "Discard midpoint whenever it is below the right endpoint",
+    "why": "A sorted right section may begin at the pivot itself. Keeping its first index preserves that possibility.",
+    "practiceDecision": true,
+    "preview": "Can the midpoint itself be the minimum?",
+    "code": "def solve(a):\n    l,r = 0,len(a)-1\n    while l < r:\n        m = (l+r)//2\n        if a[m] > a[r]: l = m+1\n        else: r = m\n    return a[l]",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(a):\n    l,r = 0,len(a)-1\n    while l < r:\n        m = (l+r)//2\n        if a[m] > a[r]: l = m+1\n        else: r = m\n    return ___",
+      "correct": "a[l]",
+      "incorrect": "a[l-1]",
+      "reason": "Both bounds meet at the minimum. Its predecessor is typically the maximum in a rotated ordering."
+    },
+    "example": {
+      "input": [
+        [
+          4,
+          5,
+          1,
+          2
+        ]
+      ],
+      "expected": 1
+    },
+    "follow": {
+      "question": "Which observation permits early return of the first element in a distinct rotated interval of at least two items?",
+      "correct": "Its value is below the final value",
+      "incorrect": "Its value exceeds the final value",
+      "reason": "A segment crossing the rotation break starts above its end. Otherwise the segment is already ascending."
+    }
+  },
+  {
+    "id": 162,
+    "slug": "find-peak-element",
+    "title": "Find Peak Element",
+    "difficulty": "Medium",
+    "sources": [
+      "LeetCode 75",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/find-peak-element/",
+    "topic": "Binary search",
+    "subpattern": "Boundary search",
+    "summary": "Find any strict peak with unequal adjacent values and exterior neighbors treated as negative infinity.",
+    "decision": "On an upward midpoint slope keep the right side, otherwise keep the midpoint and left",
+    "trap": "Return the first rising endpoint without checking the next slope",
+    "why": "An ascent can continue. Following it must eventually meet a descent or boundary, guaranteeing a peak on that side.",
+    "practiceDecision": true,
+    "preview": "Which slope guarantees a peak?",
+    "follow": {
+      "question": "If an adjacent pair could be equal, why might the strict-peak guarantee fail?",
+      "correct": "An entire flat plateau can lack any strict peak",
+      "incorrect": "Equal values necessarily create multiple strict peaks",
+      "reason": "Each member of a constant array of length at least two has an equal neighbor. None strictly dominates both sides."
+    }
+  },
+  {
+    "id": 278,
+    "slug": "first-bad-version",
+    "title": "First Bad Version",
+    "difficulty": "Easy",
+    "sources": [
+      "Grind 169"
+    ],
+    "url": "https://leetcode.com/problems/first-bad-version/",
+    "topic": "Binary search",
+    "subpattern": "Boundary search",
+    "summary": "Versions numbered from one are good until a first bad version, after which all fail. Find the first failure given at least one.",
+    "decision": "Keep a failing midpoint as a possible first failure",
+    "trap": "Return the first failing midpoint tested",
+    "why": "Earlier failures may exist. A monotone boundary search must prove its predecessor is good or absent.",
+    "practiceDecision": true,
+    "preview": "Can the first failed test be too late?",
+    "code": "def solve(bad):\n    l,r = 0,len(bad)-1\n    while l < r:\n        mid = (l+r)//2\n        if bad[mid]: r = mid\n        else: l = mid+1\n    return l+1",
+    "implementation": {
+      "question": "The array bad holds results for versions numbered from one. Which replacement for ___ preserves the algorithm?\n\ndef solve(bad):\n    l,r = 0,len(bad)-1\n    while l < r:\n        mid = (l+r)//2\n        if bad[mid]: r = mid\n        else: l = mid+1\n    return ___",
+      "correct": "l+1",
+      "incorrect": "l",
+      "reason": "The Boolean array uses zero-based storage but the requested versions start at one. Convert the final position once."
+    },
+    "example": {
+      "input": [
+        [
+          false,
+          false,
+          true
+        ]
+      ],
+      "expected": 3
+    },
+    "follow": {
+      "question": "How many predicate calls does halving n possible first-failure positions require in the worst case?",
+      "correct": "Ceiling of log₂ n when a failure is guaranteed",
+      "incorrect": "n calls even with monotone outcomes",
+      "reason": "Each response selects one of two contiguous candidate ranges. A known final failure removes the need to verify the last singleton."
+    }
+  },
+  {
+    "id": 374,
+    "slug": "guess-number-higher-or-lower",
+    "title": "Guess Number Higher or Lower",
+    "difficulty": "Easy",
+    "sources": [
+      "NeetCode 250",
+      "LeetCode 75"
+    ],
+    "url": "https://leetcode.com/problems/guess-number-higher-or-lower/",
+    "topic": "Binary search",
+    "subpattern": "Boundary search",
+    "summary": "Find a secret integer in a known inclusive range with reliable higher, lower or equal feedback.",
+    "decision": "Probe the midpoint and exclude it after a strict response",
+    "trap": "Keep the floor midpoint as the new low on a higher response",
+    "why": "The midpoint has been ruled out. Retaining it can stall indefinitely with two candidates.",
+    "practiceDecision": true,
+    "preview": "When should a guessed midpoint disappear?",
+    "follow": {
+      "question": "With a strict too-low response at integer m, what is the smallest remaining possible answer?",
+      "correct": "m + 1",
+      "incorrect": "m",
+      "reason": "The response excludes equality. Advancing the lower endpoint by one guarantees progress even for adjacent candidates."
+    }
+  },
+  {
+    "id": 410,
+    "slug": "split-array-largest-sum",
+    "title": "Split Array Largest Sum",
+    "difficulty": "Hard",
+    "sources": [
+      "NeetCode 250",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/split-array-largest-sum/",
+    "topic": "Binary search",
+    "subpattern": "Feasibility search",
+    "summary": "Split nonnegative integers into k nonempty consecutive groups minimizing the largest sum, with k no greater than length.",
+    "decision": "Binary search a cap using the minimum group count from greedy packing",
+    "trap": "Accept a cap only when greedy uses exactly k groups",
+    "why": "If fewer groups suffice, splitting them cannot increase a sum. Exact equality would reject feasible caps.",
+    "practiceDecision": true,
+    "preview": "Can extra groups make a cap feasible?",
+    "code": "def solve(a, k):\n    l,r = max(a),sum(a)\n    while l < r:\n        m = (l+r)//2\n        groups = 1\n        used = 0\n        for x in a:\n            if used+x > m:\n                groups += 1\n                used = 0\n            used += x\n        if groups <= k: r = m\n        else: l = m+1\n    return l",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(a, k):\n    l,r = max(a),sum(a)\n    while l < r:\n        m = (l+r)//2\n        groups = 1\n        used = 0\n        for x in a:\n            if used+x > m:\n                groups += 1\n                used = 0\n            used += x\n        if ___: r = m\n        else: l = m+1\n    return l",
+      "correct": "groups <= k",
+      "incorrect": "groups < k",
+      "reason": "Using exactly the available groups is feasible. Rejecting equality overestimates the required cap."
+    },
+    "example": {
+      "input": [
+        [
+          7,
+          2,
+          5,
+          10,
+          8
+        ],
+        2
+      ],
+      "expected": 18
+    },
+    "follow": {
+      "question": "Which range always brackets the optimal largest group sum for nonnegative values?",
+      "correct": "Maximum element through total sum",
+      "incorrect": "Minimum element through maximum element",
+      "reason": "Every item belongs to a group and one group could hold everything. Requiring few groups can force a sum above any individual value."
+    }
+  },
+  {
+    "id": 427,
+    "slug": "construct-quad-tree",
+    "title": "Construct Quad Tree",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "Top Interview 150"
+    ],
+    "url": "https://leetcode.com/problems/construct-quad-tree/",
+    "topic": "Binary search",
+    "subpattern": "Divide and conquer",
+    "summary": "Represent a square binary image of power-of-two side by recursively splitting nonuniform squares into four.",
+    "decision": "Merge four children only if all are uniform leaves of the same value",
+    "trap": "Merge whenever four children have identical internal shapes",
+    "why": "Matching patterns can still contain both values. A leaf certifies every pixel is equal.",
+    "practiceDecision": true,
+    "preview": "When may four image regions collapse?",
+    "follow": {
+      "question": "What is the worst-case node count for an n by n checkerboard image when every nonuniform square splits four ways?",
+      "correct": "Θ(n²)",
+      "incorrect": "Θ(log n)",
+      "reason": "Depth is logarithmic, but the checkerboard forces a leaf for every pixel. Internal nodes add only a constant factor."
+    }
+  },
+  {
+    "id": 540,
+    "slug": "single-element-in-a-sorted-array",
+    "title": "Single Element in a Sorted Array",
+    "difficulty": "Medium",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/single-element-in-a-sorted-array/",
+    "topic": "Binary search",
+    "subpattern": "Boundary search",
+    "summary": "A sorted array contains paired values except one singleton. Locate it in logarithmic time.",
+    "decision": "Align midpoint to an even index and compare with its successor",
+    "trap": "If midpoint matches either neighbor discard the entire left side",
+    "why": "Pairs start at even indices before the singleton and odd indices after it. Membership alone gives no direction.",
+    "practiceDecision": true,
+    "preview": "Where do sorted pairs lose alignment?",
+    "code": "def solve(a):\n    l,r = 0,len(a)-1\n    while l < r:\n        m = (l+r)//2\n        m -= m%2\n        if a[m] == a[m+1]: l = m+2\n        else: r = m\n    return a[l]",
+    "implementation": {
+      "question": "The array contains one singleton. Which replacement for ___ preserves the algorithm?\n\ndef solve(a):\n    l,r = 0,len(a)-1\n    while l < r:\n        m = (l+r)//2\n        m -= m%2\n        if a[m] == a[m+1]: l = m+2\n        else: r = ___\n    return a[l]",
+      "correct": "m",
+      "incorrect": "max(0,m-2)",
+      "reason": "An unequal pair can begin with the singleton itself. Jumping to the preceding pair excludes that candidate."
+    },
+    "example": {
+      "input": [
+        [
+          1,
+          1,
+          2,
+          3,
+          3
+        ]
+      ],
+      "expected": 2
+    },
+    "follow": {
+      "question": "Why must the sorted array length be odd when exactly one value occurs once and all others twice?",
+      "correct": "Each pair contributes two positions plus one unmatched position",
+      "incorrect": "The singleton must be at an odd zero-based index",
+      "reason": "The preceding complete pairs place the singleton at an even zero-based index. Total length is odd."
+    }
+  },
+  {
+    "id": 658,
+    "slug": "find-k-closest-elements",
+    "title": "Find K Closest Elements",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "Grind 169"
+    ],
+    "url": "https://leetcode.com/problems/find-k-closest-elements/",
+    "topic": "Binary search",
+    "subpattern": "Boundary search",
+    "summary": "Choose k closest values in an ascending array, preferring smaller values on ties. Return ascending output.",
+    "decision": "Binary search the left edge of a contiguous k-block by comparing the outgoing left and incoming right distances",
+    "trap": "Shift right on equal endpoint distances",
+    "why": "An interior value cannot be worse than both extremes. Keeping the left block on equality preserves the smaller tied value.",
+    "practiceDecision": true,
+    "preview": "Which side wins a distance tie?",
+    "follow": {
+      "question": "For n entries, how long does binary search over valid left boundaries followed by copying k answers take?",
+      "correct": "O(log(n − k + 2) + k)",
+      "incorrect": "O(log(n + 1)) for every k",
+      "reason": "There are n − k + 1 candidate starts. Materializing the chosen block still takes k writes."
+    }
+  },
+  {
+    "id": 704,
+    "slug": "binary-search",
+    "title": "Binary Search",
+    "difficulty": "Easy",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Grind 169",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/binary-search/",
+    "topic": "Binary search",
+    "subpattern": "Boundary search",
+    "summary": "Search a strictly increasing array for a target using an inclusive candidate range.",
+    "decision": "Discard the midpoint after every unequal comparison",
+    "trap": "Keep the floor midpoint as the lower endpoint after an undershoot",
+    "why": "That position is already ruled out. With two remaining values retaining it can stall.",
+    "practiceDecision": true,
+    "preview": "Does one remaining search item matter?",
+    "code": "def solve(a, target):\n    l,r = 0,len(a)-1\n    while l <= r:\n        m = (l+r)//2\n        if a[m] == target: return m\n        if a[m] < target: l = m+1\n        else: r = m-1\n    return -1",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(a, target):\n    l,r = 0,len(a)-1\n    while ___:\n        m = (l+r)//2\n        if a[m] == target: return m\n        if a[m] < target: l = m+1\n        else: r = m-1\n    return -1",
+      "correct": "l <= r",
+      "incorrect": "l < r",
+      "reason": "The search uses an inclusive upper bound and returns only inside the loop. A singleton still needs inspection."
+    },
+    "example": {
+      "input": [
+        [
+          7
+        ],
+        7
+      ],
+      "expected": 0
+    },
+    "follow": {
+      "question": "If duplicate values are allowed and any occurrence suffices, must a successful midpoint search continue?",
+      "correct": "No, equality already satisfies the contract",
+      "incorrect": "Yes, it must first locate the left boundary",
+      "reason": "The left boundary matters for first-occurrence queries only. Any equal index is a valid witness."
+    }
+  },
+  {
+    "id": 875,
+    "slug": "koko-eating-bananas",
+    "title": "Koko Eating Bananas",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "LeetCode 75",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/koko-eating-bananas/",
+    "topic": "Binary search",
+    "subpattern": "Feasibility search",
+    "summary": "Each hour a worker consumes up to a fixed integer rate from one pile. Find the minimum rate meeting a feasible deadline.",
+    "decision": "Sum per-pile rounded-up hours and search the first feasible rate",
+    "trap": "Round up the total units divided by the rate once",
+    "why": "Spare time in a pile’s final hour cannot serve another pile. Feasibility improves monotonically with rate.",
+    "practiceDecision": true,
+    "preview": "Can two piles share a partial hour?",
+    "code": "def solve(a, hours):\n    lo,hi = 1,max(a)\n    while lo < hi:\n        rate = (lo+hi)//2\n        used = sum((x+rate-1)//rate for x in a)\n        if used <= hours: hi = rate\n        else: lo = rate+1\n    return lo",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(a, hours):\n    lo,hi = 1,max(a)\n    while lo < hi:\n        rate = (lo+hi)//2\n        used = sum(___ for x in a)\n        if used <= hours: hi = rate\n        else: lo = rate+1\n    return lo",
+      "correct": "(x+rate-1)//rate",
+      "incorrect": "x//rate+1",
+      "reason": "Exact multiples have no partial hour. Adding a full extra hour to every quotient overcharges them."
+    },
+    "example": {
+      "input": [
+        [
+          4,
+          8
+        ],
+        3
+      ],
+      "expected": 4
+    },
+    "follow": {
+      "question": "If there are p nonempty piles, why can no rate satisfy a deadline below p hours?",
+      "correct": "Every pile consumes at least one separate hour",
+      "incorrect": "A sufficiently high rate always finishes all piles together",
+      "reason": "Even a very small pile uses its own hour. Increasing rate cannot combine separate piles."
+    }
+  },
+  {
+    "id": 981,
+    "slug": "time-based-key-value-store",
+    "title": "Time Based Key-Value Store",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Grind 169"
+    ],
+    "url": "https://leetcode.com/problems/time-based-key-value-store/",
+    "topic": "Binary search",
+    "subpattern": "Boundary search",
+    "summary": "A key has an increasing history of timestamped values. Retrieve its latest value at or before a query time.",
+    "decision": "Find the first strictly later timestamp and step back, checking for no predecessor",
+    "trap": "Return the timestamp nearest in absolute difference",
+    "why": "A closer future update was unavailable at query time. The upper boundary includes exact hits.",
+    "practiceDecision": true,
+    "preview": "Which update was available at query time?",
+    "follow": {
+      "question": "If there are several updates but the query is earlier than the first one, what should lookup return?",
+      "correct": "No value",
+      "incorrect": "The earliest stored value",
+      "reason": "Using the earliest future value would violate the historical cutoff. A zero upper-bound index identifies this case."
+    }
+  },
+  {
+    "id": 1011,
+    "slug": "capacity-to-ship-packages-within-d-days",
+    "title": "Capacity To Ship Packages Within D Days",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/",
+    "topic": "Binary search",
+    "subpattern": "Feasibility search",
+    "summary": "Ship positive package weights in order in at most D days. Minimize daily capacity.",
+    "decision": "Test each capacity by loading the longest fitting consecutive batch daily",
+    "trap": "Check only that total capacity across D days covers all weight",
+    "why": "Indivisible packages waste room. Taking the longest prefix never leaves more work than another feasible first day.",
+    "practiceDecision": false,
+    "reviews": [
+      {
+        "id": "search-insert-position-capacity",
+        "level": 3,
+        "kind": "Proof",
+        "preview": "Can a greedy loading test prove feasibility?",
+        "prompt": "Positive integer parcel weights must ship in order in at most D days, where D ≥ 1. Each day takes a contiguous batch. To binary search the minimum daily capacity C, which feasibility test is exact when every parcel fits alone?",
+        "answers": [
+          "Take the longest fitting prefix each day and accept if days used ≤ D",
+          "Accept if total weight ≤ D × C",
+          "Sort by weight and pack smaller parcels into gaps"
+        ],
+        "reasons": [
+          "After each day greedy has shipped at least as far as any feasible plan. Extra capacity never hurts, so feasible capacities form a suffix.",
+          "With weights 6, 6, 6 and C = 10, two days have enough total room but need three batches.",
+          "This changes the order. For 6, 6, 4, 4 and C = 10, arbitrary pairing fits two days while ordered shipping needs three."
+        ]
+      }
+    ],
+    "preview": "Can a daily load test certify capacity?",
+    "follow": {
+      "question": "What lower bound combines indivisibility and total demand for shipping in D days?",
+      "correct": "Larger of maximum weight and rounded-up total divided by D",
+      "incorrect": "Smaller of those two quantities",
+      "reason": "Capacity must satisfy both independent requirements. Taking their maximum safely narrows the search."
+    }
+  },
+  {
+    "id": 1095,
+    "slug": "find-in-mountain-array",
+    "title": "Find in Mountain Array",
+    "difficulty": "Hard",
+    "sources": [
+      "NeetCode 250"
+    ],
+    "url": "https://leetcode.com/problems/find-in-mountain-array/",
+    "topic": "Binary search",
+    "subpattern": "Boundary search",
+    "summary": "Find the first target occurrence in a strictly rising then strictly falling array with restricted element probes.",
+    "decision": "Locate the peak then search the increasing side before the decreasing side with reversed comparisons",
+    "trap": "Return a match from whichever side is searched first",
+    "why": "A value can occur on both slopes. An ascending-side occurrence always has the smaller index.",
+    "practiceDecision": true,
+    "preview": "Which slope holds the earlier match?",
+    "follow": {
+      "question": "How can repeated access to an expensive mountain-array interface be reduced across the peak and slope searches?",
+      "correct": "Cache probed values by index",
+      "incorrect": "Cache one Boolean indicating whether any ascent was seen",
+      "reason": "The searches revisit some positions. Index-based caching preserves exact comparison values while avoiding duplicate calls."
+    }
+  },
+  {
+    "id": 1283,
+    "slug": "find-the-smallest-divisor-given-a-threshold",
+    "title": "Find the Smallest Divisor Given a Threshold",
+    "difficulty": "Medium",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/find-the-smallest-divisor-given-a-threshold/",
+    "topic": "Binary search",
+    "subpattern": "Feasibility search",
+    "summary": "Find the smallest positive integer divisor making the sum of individually rounded-up positive quotients at most a feasible threshold.",
+    "decision": "Search for the first divisor whose rounded sum passes",
+    "trap": "Round up only once after dividing the total",
+    "why": "Rounding is per item. The total of ceilings is monotone but can exceed the ceiling of the total.",
+    "practiceDecision": true,
+    "preview": "Should each quotient round separately?",
+    "follow": {
+      "question": "Why is the maximum positive input a valid upper divisor bound for a feasible threshold?",
+      "correct": "Every individual rounded-up quotient then equals one",
+      "incorrect": "Every quotient then becomes zero",
+      "reason": "Positive fractions round up to at least one. This reaches the minimum achievable sum."
+    }
+  },
+  {
+    "id": 1482,
+    "slug": "minimum-number-of-days-to-make-m-bouquets",
+    "title": "Minimum Number of Days to Make m Bouquets",
+    "difficulty": "Medium",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/minimum-number-of-days-to-make-m-bouquets/",
+    "topic": "Binary search",
+    "subpattern": "Feasibility search",
+    "summary": "Find the earliest day to form m disjoint bouquets of k adjacent bloomed flowers in a row.",
+    "decision": "For each trial day count complete consecutive groups, resetting at unavailable flowers",
+    "trap": "Divide the total bloomed count by k",
+    "why": "Gaps separate usable runs. Earlier feasibility persists as more flowers bloom, allowing a boundary search.",
+    "practiceDecision": true,
+    "preview": "Can separated flowers form one bouquet?",
+    "follow": {
+      "question": "When can bouquet formation be ruled out before searching any day?",
+      "correct": "The number of flowers is less than m times k",
+      "incorrect": "Some bloom dates are equal",
+      "reason": "Every bouquet consumes k separate positions. Equal dates can actually help meet the adjacency rule."
+    }
+  },
+  {
+    "id": 1539,
+    "slug": "kth-missing-positive-number",
+    "title": "Kth Missing Positive Number",
+    "difficulty": "Easy",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/kth-missing-positive-number/",
+    "topic": "Binary search",
+    "subpattern": "Boundary search",
+    "summary": "Find the kth missing positive integer from a strictly increasing positive array.",
+    "decision": "At zero-based index i compare value minus i minus one with k",
+    "trap": "Compare the gap to only the previous element with k",
+    "why": "There are i + 1 present numbers through that value. Missing counts accumulate across separate gaps.",
+    "practiceDecision": true,
+    "preview": "How many values are missing before a key?",
+    "follow": {
+      "question": "If the first index with at least k missing numbers is i, using n if no such index exists, what is the kth missing value?",
+      "correct": "i + k",
+      "incorrect": "i + k + 1",
+      "reason": "Exactly i present positive numbers precede the answer. Adding them to the missing rank gives its value."
+    }
+  },
+  {
+    "id": 1901,
+    "slug": "find-a-peak-element-ii",
+    "title": "Find a Peak Element II",
+    "difficulty": "Medium",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/find-a-peak-element-ii/",
+    "topic": "Binary search",
+    "subpattern": "Divide and conquer",
+    "summary": "Find a strict four-neighbor peak in a positive rectangular matrix with unequal adjacent values and exterior value −1.",
+    "decision": "Choose a column maximum and move toward a larger horizontal neighbor if one exists",
+    "trap": "Inspect just the center cell and discard half the columns by its horizontal slope",
+    "why": "The column maximum dominates vertical neighbors and forms a barrier below the larger neighbor. An arbitrary center offers no such barrier.",
+    "practiceDecision": true,
+    "preview": "Which neighboring column contains a peak?",
+    "follow": {
+      "question": "With R rows and C columns, what time does scanning a whole middle column at each column halving take?",
+      "correct": "O(R log(C + 1))",
+      "incorrect": "O(log(RC))",
+      "reason": "The scan still examines all R rows at each step. Only the column count halves."
+    }
+  },
+  {
+    "id": 2300,
+    "slug": "successful-pairs-of-spells-and-potions",
+    "title": "Successful Pairs of Spells and Potions",
+    "difficulty": "Medium",
+    "sources": [
+      "LeetCode 75"
+    ],
+    "url": "https://leetcode.com/problems/successful-pairs-of-spells-and-potions/",
+    "topic": "Binary search",
+    "subpattern": "Boundary search",
+    "summary": "For each positive spell count positive potions whose product with it reaches a threshold.",
+    "decision": "Sort potions and find the first value at least the ceiling of threshold divided by spell",
+    "trap": "Use floor division as the minimum qualifying potion",
+    "why": "A nonintegral quotient must round upward to satisfy the inequality. Every higher potion then qualifies.",
+    "practiceDecision": true,
+    "preview": "Which potion meets the exact threshold?",
+    "follow": {
+      "question": "For p potions and s spells, what time suffices for comparison sorting the potions and one binary search per spell?",
+      "correct": "O((p + s) log(p + 1))",
+      "incorrect": "O(p log(p + 1) + s) with unindexed binary searches",
+      "reason": "Sorting costs p logarithmic work units. Every independent threshold still needs a logarithmic search."
+    }
+  }
+]
