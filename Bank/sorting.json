@@ -1,0 +1,247 @@
+[
+  {
+    "id": 148,
+    "slug": "sort-list",
+    "title": "Sort List",
+    "difficulty": "Medium",
+    "sources": [
+      "Grind 169",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/sort-list/",
+    "topic": "Sorting",
+    "subpattern": "Merge sort",
+    "summary": "Sort an arbitrary singly linked list in worst-case O(n log n) time.",
+    "decision": "Split and merge sorted runs by relinking heads",
+    "trap": "Partition recursively around the first node without balancing",
+    "why": "Already sorted input gives one-sided partitions and quadratic work. Equal-sized merge rounds avoid this.",
+    "practiceDecision": true,
+    "preview": "How do you sort by rewiring nodes?",
+    "follow": {
+      "question": "How can merge sorting a linked chain avoid the recursive call stack?",
+      "correct": "Merge runs bottom-up with widths doubling from one",
+      "incorrect": "Recursively split at a middle node",
+      "reason": "Iterating over run sizes eliminates suspended calls. Linked merges reuse existing nodes."
+    }
+  },
+  {
+    "id": 179,
+    "slug": "largest-number",
+    "title": "Largest Number",
+    "difficulty": "Medium",
+    "sources": [
+      "Grind 169"
+    ],
+    "url": "https://leetcode.com/problems/largest-number/",
+    "topic": "Sorting",
+    "subpattern": "Custom ordering",
+    "summary": "Arrange nonnegative integers as strings to maximize the concatenated number.",
+    "decision": "Order a before b when ab exceeds ba lexicographically",
+    "trap": "Sort strings descending by ordinary dictionary order",
+    "why": "For 3 and 30, 330 beats 303. Comparing both concatenations directly captures the adjacent exchange.",
+    "practiceDecision": true,
+    "preview": "Should 3 or 30 come first?",
+    "follow": {
+      "question": "If all input numbers are zero, how should the final numeral be normalized?",
+      "correct": "Return a single zero",
+      "incorrect": "Return one zero per input value",
+      "reason": "The canonical representation has no redundant leading zeros. If the largest leading token is zero, all tokens are zero."
+    }
+  },
+  {
+    "id": 274,
+    "slug": "h-index",
+    "title": "H-Index",
+    "difficulty": "Medium",
+    "sources": [
+      "Top Interview 150"
+    ],
+    "url": "https://leetcode.com/problems/h-index/",
+    "topic": "Sorting",
+    "subpattern": "Bucket ranking",
+    "summary": "Find the largest h for which at least h of n papers have h or more citations in linear time.",
+    "decision": "Bucket counts capped at n and accumulate downward",
+    "trap": "Use only the frequency of exactly h citations",
+    "why": "Higher-cited papers also qualify. No feasible h exceeds the number of papers.",
+    "practiceDecision": true,
+    "preview": "How many papers support a citation rank?",
+    "follow": {
+      "question": "When all n papers have at least n citations, what is the largest feasible index?",
+      "correct": "n",
+      "incorrect": "The smallest citation total among the papers, even if larger than n",
+      "reason": "A larger index would require more papers than exist. The citation counts alone cannot raise this bound."
+    }
+  },
+  {
+    "id": 347,
+    "slug": "top-k-frequent-elements",
+    "title": "Top K Frequent Elements",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Blind 75",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/top-k-frequent-elements/",
+    "topic": "Sorting",
+    "subpattern": "Bucket ranking",
+    "summary": "Return k most frequent integer values in expected linear time.",
+    "decision": "Group distinct values in buckets indexed by frequency and scan downward",
+    "trap": "Sort all distinct values by count with comparison sorting",
+    "why": "A frequency cannot exceed input length. Buckets avoid the extra logarithmic factor when many values are distinct.",
+    "practiceDecision": true,
+    "preview": "How large can a frequency bucket be?",
+    "follow": {
+      "question": "If only one more result is needed and several values tie in the next bucket, what must happen when arbitrary ties are allowed?",
+      "correct": "Take any one and stop",
+      "incorrect": "Append every tied entry",
+      "reason": "The output requires exactly k values. A tie changes which choices are acceptable, not the result size."
+    }
+  },
+  {
+    "id": 451,
+    "slug": "sort-characters-by-frequency",
+    "title": "Sort Characters By Frequency",
+    "difficulty": "Medium",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/sort-characters-by-frequency/",
+    "topic": "Sorting",
+    "subpattern": "Bucket ranking",
+    "summary": "Reorder a string into contiguous equal-letter blocks by descending frequency with arbitrary ties.",
+    "decision": "Bucket distinct symbols by count and emit each block once",
+    "trap": "Use one symbol slot per frequency",
+    "why": "Ties are allowed. A single slot would overwrite other symbols with the same count.",
+    "practiceDecision": true,
+    "preview": "How do tied letter counts share a bucket?",
+    "follow": {
+      "question": "If two different letters have equal frequency, may their occurrences alternate in a frequency-sorted output requiring contiguous groups?",
+      "correct": "No, choose either block order but keep groups intact",
+      "incorrect": "Yes, any equal-frequency positions are interchangeable",
+      "reason": "The tie permits swapping complete blocks. It does not remove the grouping requirement."
+    }
+  },
+  {
+    "id": 493,
+    "slug": "reverse-pairs",
+    "title": "Reverse Pairs",
+    "difficulty": "Hard",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/reverse-pairs/",
+    "topic": "Sorting",
+    "subpattern": "Merge sort",
+    "summary": "Count index pairs i before j with value at i strictly greater than twice value at j in a signed array.",
+    "decision": "Count crossing pairs between sorted halves with a separate monotone pointer before merging",
+    "trap": "Count ordinary inversions during the merge",
+    "why": "The factor changes the comparison. Even equal negative values can satisfy the doubled inequality.",
+    "practiceDecision": true,
+    "preview": "Can equal negatives form a reverse pair?",
+    "follow": {
+      "question": "Why use a widened integer before doubling the right-hand value in a fixed-width implementation?",
+      "correct": "Overflow could reverse the comparison and break pointer monotonicity",
+      "incorrect": "Widening ensures the values become positive",
+      "reason": "The signed comparison must preserve exact order. Widening after multiplication cannot repair an overflow."
+    }
+  },
+  {
+    "id": 692,
+    "slug": "top-k-frequent-words",
+    "title": "Top K Frequent Words",
+    "difficulty": "Medium",
+    "sources": [
+      "Grind 169"
+    ],
+    "url": "https://leetcode.com/problems/top-k-frequent-words/",
+    "topic": "Sorting",
+    "subpattern": "Custom ordering",
+    "summary": "Rank words by decreasing occurrence count, breaking ties alphabetically. Return the first k.",
+    "decision": "Sort distinct words by negative count then increasing word",
+    "trap": "Reverse both fields after sorting ascending",
+    "why": "Reversing both puts tied words in descending alphabetical order. The ranking directions differ.",
+    "practiceDecision": true,
+    "preview": "Which way should a word tie break?",
+    "follow": {
+      "question": "With n distinct words of maximum length L, why might comparison sorting take more than O(n log n) character work?",
+      "correct": "Tied counts can require comparing long common prefixes",
+      "incorrect": "Each frequency comparison scans every other word",
+      "reason": "Lexicographic tie comparisons can inspect up to L characters. Numeric count comparisons alone stay constant."
+    }
+  },
+  {
+    "id": 912,
+    "slug": "sort-an-array",
+    "title": "Sort an Array",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250"
+    ],
+    "url": "https://leetcode.com/problems/sort-an-array/",
+    "topic": "Sorting",
+    "subpattern": "Merge sort",
+    "summary": "Sort arbitrary integers with a guaranteed comparison-based O(n log n) bound.",
+    "decision": "Merge adjacent sorted runs in doubling rounds",
+    "trap": "Use ordinary quicksort always choosing the first pivot",
+    "why": "Ordered input can force one-sided quicksort partitions. Doubling rounds bound merge depth even then.",
+    "practiceDecision": true,
+    "preview": "Which sort avoids skewed partitions?",
+    "follow": {
+      "question": "What makes ordinary array merge sort stable on equal keys?",
+      "correct": "Take the left run first on ties",
+      "incorrect": "Always take the right run first",
+      "reason": "The left run came earlier in the input. Preferring it preserves equal-key order across the merge."
+    }
+  },
+  {
+    "id": 953,
+    "slug": "verifying-an-alien-dictionary",
+    "title": "Verifying an Alien Dictionary",
+    "difficulty": "Easy",
+    "sources": [
+      "NeetCode 250"
+    ],
+    "url": "https://leetcode.com/problems/verifying-an-alien-dictionary/",
+    "topic": "Sorting",
+    "subpattern": "Custom ordering",
+    "summary": "Verify words are sorted under a supplied alphabet order.",
+    "decision": "Compare adjacent words at their first difference, putting proper prefixes first",
+    "trap": "Require every aligned character to be nondecreasing",
+    "why": "Later characters cannot overturn an earlier difference. Only a full common prefix makes length decisive.",
+    "practiceDecision": true,
+    "preview": "When does a shorter word come first?",
+    "follow": {
+      "question": "If two words are equal up to the shorter length, which order is invalid?",
+      "correct": "Longer word before its proper prefix",
+      "incorrect": "Shorter word before its extension",
+      "reason": "No differing symbol remains to compare. Lexicographic ordering places the exhausted prefix first."
+    }
+  },
+  {
+    "id": 1331,
+    "slug": "rank-transform-of-an-array",
+    "title": "Rank Transform of an Array",
+    "difficulty": "Easy",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/rank-transform-of-an-array/",
+    "topic": "Sorting",
+    "subpattern": "Merge sort",
+    "summary": "Assign consecutive ranks starting at one to increasing distinct values, giving equal values identical ranks.",
+    "decision": "Sort distinct values and map each back to its original positions",
+    "trap": "Use one plus the first sorted index of each value in the full array",
+    "why": "Duplicates create rank gaps. Only a new distinct value advances the rank.",
+    "practiceDecision": true,
+    "preview": "Can equal entries leave rank gaps?",
+    "follow": {
+      "question": "How can ranks be emitted in input order after sorting distinct keys?",
+      "correct": "Build a key-to-rank map then revisit the original array",
+      "incorrect": "Emit ranks as the sorted keys are visited",
+      "reason": "The original position sequence is unrelated to sorted order. Looking up each original key preserves duplicates and positions."
+    }
+  }
+]

@@ -1,0 +1,929 @@
+[
+  {
+    "id": 11,
+    "slug": "container-with-most-water",
+    "title": "Container With Most Water",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Blind 75",
+      "Grind 169",
+      "LeetCode 75",
+      "Top Interview 150"
+    ],
+    "url": "https://leetcode.com/problems/container-with-most-water/",
+    "topic": "Two pointers",
+    "subpattern": "Opposing ends",
+    "summary": "Pick two vertical walls maximizing separation times the shorter height. Heights are nonnegative.",
+    "decision": "Move the shorter endpoint inward",
+    "trap": "Move the taller endpoint inward",
+    "why": "Keeping the shorter wall only reduces width under the same height cap. Replacing it is the only chance to improve.",
+    "practiceDecision": false,
+    "reviews": [
+      {
+        "id": "container-with-most-water-walls",
+        "level": 2,
+        "kind": "Proof",
+        "preview": "Which wall limits a reservoir?",
+        "prompt": "Vertical walls of nonnegative height stand one unit apart. Any two walls hold their separation times the smaller height. After scoring the outer pair, the left wall is shorter. Why can a maximum-area search discard it?",
+        "answers": [
+          "Any nearer right partner reduces width and cannot raise the limiting height above the left wall",
+          "The next wall to the right must be taller",
+          "Keeping the taller wall guarantees the next area is at least as large"
+        ],
+        "reasons": [
+          "The current pair already achieves the left wall’s best possible bound. Discarding it cannot lose a better answer.",
+          "Heights are unsorted. The next wall may be shorter, yet discarding the left wall remains safe.",
+          "Losing width may lower area immediately. The proof excludes inferior pairs without promising monotone scores."
+        ]
+      }
+    ],
+    "preview": "Which wall should move inward?",
+    "follow": {
+      "question": "If endpoint heights tie, can both be discarded after scoring them when only the maximum area matters?",
+      "correct": "Yes, either retained endpoint would have smaller width with no higher limiting height",
+      "incorrect": "No, both must be tried with every interior wall",
+      "reason": "The current area bounds every remaining pair using either tied wall. Equal alternatives need not be enumerated."
+    },
+    "code": "def solve(h):\n    i, j, best = 0, len(h)-1, 0\n    while i < j:\n        best = max(best, (j-i)*min(h[i],h[j]))\n        if h[i] < h[j]: i += 1\n        else: j -= 1\n    return best",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(h):\n    i, j, best = 0, len(h)-1, 0\n    while i < j:\n        best = max(best, ___)\n        if h[i] < h[j]: i += 1\n        else: j -= 1\n    return best",
+      "correct": "(j-i)*min(h[i],h[j])",
+      "incorrect": "(j-i+1)*min(h[i],h[j])",
+      "reason": "Width counts gaps between positions. Adjacent walls have width one regardless of their heights."
+    },
+    "example": {
+      "input": [
+        [
+          1,
+          8,
+          6,
+          2,
+          5,
+          4,
+          8,
+          3,
+          7
+        ]
+      ],
+      "expected": 49
+    }
+  },
+  {
+    "id": 15,
+    "slug": "3sum",
+    "title": "3Sum",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Blind 75",
+      "Grind 169",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/3sum/",
+    "topic": "Two pointers",
+    "subpattern": "Sorted anchor",
+    "summary": "List unique value triples summing to zero from an unsorted integer array.",
+    "decision": "Sort, fix one value and scan the remaining suffix from both ends",
+    "trap": "Keep one matching pair per fixed value",
+    "why": "One anchor can have several complements, such as −3 with 0 and 3 or 1 and 2. Skip equal values only after processing them.",
+    "practiceDecision": true,
+    "preview": "Can one anchor yield several triples?",
+    "code": "def solve(nums):\n    a = sorted(nums)\n    out = []\n    for i,x in enumerate(a):\n        if i > 0 and x == a[i-1]: continue\n        l,r = i+1,len(a)-1\n        while l < r:\n            s = x+a[l]+a[r]\n            if s == 0:\n                out.append([x,a[l],a[r]])\n                l += 1\n                while l < r and a[l] == a[l-1]: l += 1\n            elif s < 0: l += 1\n            else: r -= 1\n    return out",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(nums):\n    a = sorted(nums)\n    out = []\n    for i,x in enumerate(a):\n        if ___: continue\n        l,r = i+1,len(a)-1\n        while l < r:\n            s = x+a[l]+a[r]\n            if s == 0:\n                out.append([x,a[l],a[r]])\n                l += 1\n                while l < r and a[l] == a[l-1]: l += 1\n            elif s < 0: l += 1\n            else: r -= 1\n    return out",
+      "correct": "i > 0 and x == a[i-1]",
+      "incorrect": "i+1 < len(a) and x == a[i+1]",
+      "reason": "Keep the first anchor in a run so the suffix still has enough equal copies. Keeping only the last loses triples such as three zeros."
+    },
+    "example": {
+      "input": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "follow": {
+      "question": "After sorting n values, why does fixing one value and moving two pointers cost O(n²) instead of cubic time?",
+      "correct": "The two pointers traverse the suffix collectively once per anchor",
+      "incorrect": "Every pair is checked separately for each anchor",
+      "reason": "Each move shortens the active interval. Two moving indices form a single linear scan per anchor."
+    }
+  },
+  {
+    "id": 16,
+    "slug": "3sum-closest",
+    "title": "3Sum Closest",
+    "difficulty": "Medium",
+    "sources": [
+      "Grind 169"
+    ],
+    "url": "https://leetcode.com/problems/3sum-closest/",
+    "topic": "Two pointers",
+    "subpattern": "Sorted anchor",
+    "summary": "Choose three distinct entries whose sum is closest to a target.",
+    "decision": "For each sorted anchor, record the error before moving the low end on undershoot or high end on overshoot",
+    "trap": "Stop at the first sum crossing the target",
+    "why": "A later pair may come closer. A too-small pair rules out only smaller sums sharing its low endpoint.",
+    "practiceDecision": true,
+    "preview": "How do you approach a target with triples?",
+    "follow": {
+      "question": "What justifies returning immediately if a triple exactly matches the desired sum?",
+      "correct": "Absolute error cannot be negative",
+      "incorrect": "The remaining array must be empty",
+      "reason": "The objective has reached its global lower bound, regardless of how many triples remain."
+    }
+  },
+  {
+    "id": 18,
+    "slug": "4sum",
+    "title": "4Sum",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/4sum/",
+    "topic": "Two pointers",
+    "subpattern": "Sorted anchor",
+    "summary": "Return unique quadruplets totaling a target from signed integers.",
+    "decision": "Fix two sorted positions and scan the suffix with two pointers",
+    "trap": "Stop as soon as the two fixed values exceed the target",
+    "why": "Remaining values can be negative. For target −10, the first two values of −4,−3,−2,−1 already exceed it.",
+    "practiceDecision": true,
+    "preview": "Can a partial sum safely end the search?",
+    "follow": {
+      "question": "What time bound follows from fixing two sorted positions and sweeping the remaining suffix once per pair?",
+      "correct": "O(n³)",
+      "incorrect": "O(n²)",
+      "reason": "There are quadratically many anchors and a potentially linear scan for each. The moving pointers remove one loop, not both."
+    }
+  },
+  {
+    "id": 26,
+    "slug": "remove-duplicates-from-sorted-array",
+    "title": "Remove Duplicates from Sorted Array",
+    "difficulty": "Easy",
+    "sources": [
+      "NeetCode 250",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/remove-duplicates-from-sorted-array/",
+    "topic": "Two pointers",
+    "subpattern": "Read and write",
+    "summary": "Compact a sorted array in place to one occurrence per value.",
+    "decision": "Compare with the last retained item",
+    "trap": "Keep a value only if it differs from both original neighbors",
+    "why": "A whole run of duplicates still needs one representative. The output tail records which run is represented.",
+    "practiceDecision": true,
+    "preview": "Which copy survives a sorted run?",
+    "follow": {
+      "question": "For a nonempty sorted array, where can the next distinct item be written safely?",
+      "correct": "At the count of retained values",
+      "incorrect": "One position after the current read index",
+      "reason": "The retained count never exceeds the number read. Writing ahead may overwrite an unexamined value."
+    },
+    "code": "def solve(a):\n    w = 0\n    for x in a:\n        if w == 0 or a[w-1] != x:\n            a[w] = x\n            w += 1\n    return w",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(a):\n    w = 0\n    for x in a:\n        if ___:\n            a[w] = x\n            w += 1\n    return w",
+      "correct": "w == 0 or a[w-1] != x",
+      "incorrect": "w == 0 or a[w] != x",
+      "reason": "The cursor marks the next free slot. Only its predecessor is the last committed distinct value."
+    },
+    "example": {
+      "input": [
+        [
+          1,
+          2,
+          2,
+          3
+        ]
+      ],
+      "expected": 3
+    }
+  },
+  {
+    "id": 27,
+    "slug": "remove-element",
+    "title": "Remove Element",
+    "difficulty": "Easy",
+    "sources": [
+      "NeetCode 250",
+      "Top Interview 150"
+    ],
+    "url": "https://leetcode.com/problems/remove-element/",
+    "topic": "Two pointers",
+    "subpattern": "Read and write",
+    "summary": "Remove every occurrence of a target in place, allowing reordering.",
+    "decision": "After replacing a match with the last active item, recheck that position",
+    "trap": "Advance past every replacement immediately",
+    "why": "The incoming tail item may also be forbidden. Each replacement shrinks the active range even without advancing.",
+    "practiceDecision": true,
+    "preview": "Can a replacement also require removal?",
+    "follow": {
+      "question": "When the active length becomes zero, what must happen to values beyond the returned prefix?",
+      "correct": "Nothing, they are outside the result",
+      "incorrect": "Every old slot must contain zero",
+      "reason": "The caller reads only the returned prefix. Clearing the inactive suffix is unnecessary."
+    },
+    "code": "def solve(a, target):\n    i, end = 0, len(a)\n    while i < end:\n        if a[i] == target:\n            end -= 1\n            a[i] = a[end]\n        else: i += 1\n    return end",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(a, target):\n    i, end = 0, len(a)\n    while i < end:\n        if a[i] == target:\n            end -= 1\n            a[i] = ___\n        else: i += 1\n    return end",
+      "correct": "a[end]",
+      "incorrect": "a[-1]",
+      "reason": "The active tail moves after every deletion. The physical last element may already be outside the remaining range."
+    },
+    "example": {
+      "input": [
+        [
+          3,
+          3,
+          1,
+          3
+        ],
+        3
+      ],
+      "expected": 1
+    }
+  },
+  {
+    "id": 42,
+    "slug": "trapping-rain-water",
+    "title": "Trapping Rain Water",
+    "difficulty": "Hard",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Grind 169",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/trapping-rain-water/",
+    "topic": "Two pointers",
+    "subpattern": "Opposing ends",
+    "summary": "Compute water trapped between unit-width bars of nonnegative height.",
+    "decision": "Finalize the side with the lower running maximum first",
+    "trap": "Use the larger of the two side maxima as the fill height",
+    "why": "Water escapes over the lower barrier. Once the opposite side reaches that height, unseen bars cannot alter the smaller side’s contribution.",
+    "practiceDecision": true,
+    "preview": "Which barrier limits trapped water?",
+    "follow": {
+      "question": "Can boundary bars themselves hold trapped water on top?",
+      "correct": "No, water escapes outward",
+      "incorrect": "Yes, if the opposite boundary is taller",
+      "reason": "Both sides must supply a barrier. A missing outside barrier leaves no depth above an endpoint."
+    },
+    "code": "def solve(h):\n    l,r = 0,len(h)-1\n    left = right = total = 0\n    while l <= r:\n        if left <= right:\n            left = max(left,h[l])\n            total += left-h[l]\n            l += 1\n        else:\n            right = max(right,h[r])\n            total += right-h[r]\n            r -= 1\n    return total",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(h):\n    l,r = 0,len(h)-1\n    left = right = total = 0\n    while l <= r:\n        if left <= right:\n            left = max(left,h[l])\n            total += ___\n            l += 1\n        else:\n            right = max(right,h[r])\n            total += right-h[r]\n            r -= 1\n    return total",
+      "correct": "left-h[l]",
+      "incorrect": "right-h[l]",
+      "reason": "This step finalizes the left side. Its known maximum caps the water, and a new record height contributes zero."
+    },
+    "example": {
+      "input": [
+        [
+          2,
+          0,
+          0,
+          4
+        ]
+      ],
+      "expected": 4
+    }
+  },
+  {
+    "id": 75,
+    "slug": "sort-colors",
+    "title": "Sort Colors",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "Grind 169",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/sort-colors/",
+    "topic": "Two pointers",
+    "subpattern": "Read and write",
+    "summary": "Partition an array of zeros, ones and twos in place with one scan.",
+    "decision": "After swapping a two to the right boundary, inspect the incoming value",
+    "trap": "Advance the scan after every swap",
+    "why": "The right boundary supplied an unclassified value, possibly a zero. Only the processed middle is known to contain ones.",
+    "practiceDecision": true,
+    "preview": "Which color swaps need a recheck?",
+    "follow": {
+      "question": "After swapping a zero with the start of the known ones region, may the scan advance?",
+      "correct": "Yes, the incoming slot was classified or the swap was with itself",
+      "incorrect": "No, every exchange needs a recheck",
+      "reason": "This boundary is unlike the unknown right end. A displaced one already belongs to the middle."
+    },
+    "code": "def solve(a):\n    l = i = 0\n    r = len(a)-1\n    while i <= r:\n        if a[i] == 2:\n            a[i],a[r] = a[r],a[i]\n            r -= 1\n        else:\n            if a[i] == 0:\n                a[i],a[l] = a[l],a[i]\n                l += 1\n            i += 1\n    return a",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(a):\n    l = i = 0\n    r = len(a)-1\n    while i <= r:\n        if a[i] == 2:\n            a[i],a[r] = a[r],a[i]\n            r -= 1\n        else:\n            if a[i] == 0:\n                a[i],a[l] = a[l],a[i]\n                ___\n            i += 1\n    return a",
+      "correct": "l += 1",
+      "incorrect": "l = i+1",
+      "reason": "When ones intervene, the zero extends the zero prefix by one position only. Jumping to i would classify those ones as zeros."
+    },
+    "example": {
+      "input": [
+        [
+          1,
+          0,
+          0,
+          2
+        ]
+      ],
+      "expected": [
+        0,
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "id": 80,
+    "slug": "remove-duplicates-from-sorted-array-ii",
+    "title": "Remove Duplicates from Sorted Array II",
+    "difficulty": "Medium",
+    "sources": [
+      "Top Interview 150"
+    ],
+    "url": "https://leetcode.com/problems/remove-duplicates-from-sorted-array-ii/",
+    "topic": "Two pointers",
+    "subpattern": "Read and write",
+    "summary": "Compact sorted values in place so each appears at most twice.",
+    "decision": "After two outputs compare each candidate with the output two slots back",
+    "trap": "Compare with the input two positions back after overwriting earlier slots",
+    "why": "Compaction changes earlier input. Only the retained suffix reliably identifies how many copies have been accepted.",
+    "practiceDecision": true,
+    "preview": "Where should a third duplicate be tested?",
+    "follow": {
+      "question": "What happens to the first two sorted values when duplicates are allowed twice?",
+      "correct": "Keep both unconditionally",
+      "incorrect": "Drop the second if equal",
+      "reason": "No prefix shorter than three can violate the limit. The lookback rule begins with the third item."
+    },
+    "code": "def solve(a):\n    w = 0\n    for x in a:\n        if w < 2 or x > a[w-2]:\n            a[w] = x\n            w += 1\n    return w",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(a):\n    w = 0\n    for x in a:\n        if w < 2 or ___:\n            a[w] = x\n            w += 1\n    return w",
+      "correct": "x > a[w-2]",
+      "incorrect": "x >= a[w-2]",
+      "reason": "A third copy equals the value two output slots back. Strict increase rules that case out on sorted input."
+    },
+    "example": {
+      "input": [
+        [
+          1,
+          1,
+          1,
+          2
+        ]
+      ],
+      "expected": 3
+    }
+  },
+  {
+    "id": 88,
+    "slug": "merge-sorted-array",
+    "title": "Merge Sorted Array",
+    "difficulty": "Easy",
+    "sources": [
+      "NeetCode 250",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/merge-sorted-array/",
+    "topic": "Two pointers",
+    "subpattern": "Opposing ends",
+    "summary": "Merge ascending arrays into the first array’s trailing free capacity without another buffer.",
+    "decision": "Fill from the end with the larger remaining value",
+    "trap": "Fill from the front with the smaller remaining value",
+    "why": "An early value from the second array could overwrite an unread first-array element. Free capacity protects backward writes.",
+    "practiceDecision": true,
+    "preview": "Where is merging safe with spare capacity?",
+    "code": "def solve(a, m, b):\n    i,j = m-1,len(b)-1\n    while j >= 0:\n        t = i+j+1\n        if i >= 0 and a[i] > b[j]:\n            a[t] = a[i]\n            i -= 1\n        else:\n            a[t] = b[j]\n            j -= 1\n    return a",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(a, m, b):\n    i,j = m-1,len(b)-1\n    while j >= 0:\n        t = i+j+1\n        if ___:\n            a[t] = a[i]\n            i -= 1\n        else:\n            a[t] = b[j]\n            j -= 1\n    return a",
+      "correct": "i >= 0 and a[i] > b[j]",
+      "incorrect": "i > 0 and a[i] > b[j]",
+      "reason": "Index zero can still hold the largest remaining item. Excluding it leaves that element on the wrong side of the merge."
+    },
+    "example": {
+      "input": [
+        [
+          5,
+          0
+        ],
+        1,
+        [
+          2
+        ]
+      ],
+      "expected": [
+        2,
+        5
+      ]
+    },
+    "follow": {
+      "question": "If the second array empties first during a backward merge, what remains to do?",
+      "correct": "Nothing",
+      "incorrect": "Reverse the unprocessed prefix",
+      "reason": "The first array’s remaining ordered prefix already occupies exactly the correct slots."
+    }
+  },
+  {
+    "id": 125,
+    "slug": "valid-palindrome",
+    "title": "Valid Palindrome",
+    "difficulty": "Easy",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Blind 75",
+      "Grind 169",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/valid-palindrome/",
+    "topic": "Two pointers",
+    "subpattern": "Opposing ends",
+    "summary": "Check a case-insensitive palindrome ignoring nonalphanumeric characters in an ASCII string.",
+    "decision": "Skip ignored characters independently at each end",
+    "trap": "Advance both ends whenever either character is ignored",
+    "why": "Only one end may contain punctuation. Advancing both can skip an unmatched letter.",
+    "practiceDecision": true,
+    "preview": "Is punctuation alone a palindrome?",
+    "follow": {
+      "question": "If filtering removes every character, what result follows from pairwise palindrome checks?",
+      "correct": "It qualifies",
+      "incorrect": "It fails because no center exists",
+      "reason": "An empty sequence has no mismatched pair. A center character is unnecessary for even lengths."
+    },
+    "code": "def solve(s):\n    l,r = 0,len(s)-1\n    while l < r:\n        if not s[l].isalnum(): l += 1\n        elif not s[r].isalnum(): r -= 1\n        elif s[l].lower() != s[r].lower(): return False\n        else:\n            l += 1\n            r -= 1\n    return True",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(s):\n    l,r = 0,len(s)-1\n    while l < r:\n        if not s[l].isalnum(): l += 1\n        elif not s[r].isalnum(): r -= 1\n        elif ___: return False\n        else:\n            l += 1\n            r -= 1\n    return True",
+      "correct": "s[l].lower() != s[r].lower()",
+      "incorrect": "s[l] != s[r]",
+      "reason": "The comparison is case-insensitive on both ends. Raw characters can disagree only in capitalization."
+    },
+    "example": {
+      "input": [
+        "A,a"
+      ],
+      "expected": true
+    }
+  },
+  {
+    "id": 151,
+    "slug": "reverse-words-in-a-string",
+    "title": "Reverse Words in a String",
+    "difficulty": "Medium",
+    "sources": [
+      "LeetCode 75",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/reverse-words-in-a-string/",
+    "topic": "Two pointers",
+    "subpattern": "Opposing ends",
+    "summary": "Reverse word order and normalize whitespace while keeping letters inside words intact.",
+    "decision": "Reverse the normalized string then reverse each word",
+    "trap": "Reverse only the complete normalized string",
+    "why": "A global reversal reverses both word order and spelling. A local reversal repairs only the spelling.",
+    "practiceDecision": true,
+    "preview": "How can word order change without spelling?",
+    "follow": {
+      "question": "To avoid extra output spacing, when should a streaming writer emit a separator?",
+      "correct": "Before each retained word except the first",
+      "incorrect": "After every retained word",
+      "reason": "A separator belongs between words. Writing after each creates a trailing space unless trimmed."
+    }
+  },
+  {
+    "id": 167,
+    "slug": "two-sum-ii-input-array-is-sorted",
+    "title": "Two Sum II - Input Array Is Sorted",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Top Interview 150"
+    ],
+    "url": "https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/",
+    "topic": "Two pointers",
+    "subpattern": "Opposing ends",
+    "summary": "Find two distinct entries totaling a target in a nondecreasing array using constant auxiliary space. Return their one-based indices.",
+    "decision": "Increase the low index when the sum is too small",
+    "trap": "Decrease the high index when the sum is too small",
+    "why": "The largest available partner already failed for the low value. Every smaller partner also fails.",
+    "practiceDecision": true,
+    "reviews": [
+      {
+        "id": "container-with-most-water-budget",
+        "level": 1,
+        "kind": "Elimination",
+        "preview": "Which crate is too heavy to pair?",
+        "prompt": "Crates are sorted by nondecreasing weight. Find two different crates totaling exactly B. The lightest and heaviest remaining crates together exceed B. Which move safely eliminates one candidate?",
+        "answers": [
+          "Discard the heaviest",
+          "Discard the lightest",
+          "Discard both extremes"
+        ],
+        "reasons": [
+          "Even its lightest possible partner is too heavy. Every other partner weighs at least as much.",
+          "With [2, 5, 9] and B = 7, the lightest belongs to the only solution.",
+          "Only the larger endpoint has been ruled out. Moving both skips a potential match with the next heaviest."
+        ]
+      },
+      {
+        "id": "container-with-most-water-count",
+        "level": 3,
+        "kind": "Counting",
+        "preview": "Count all parcel pairs below a limit",
+        "prompt": "Sorted weights occupy indices l through r inclusive, l < r. Count every pair of distinct indices whose sum is at most B, including equal weights. If the two endpoint weights fit, which update counts a complete disjoint group?",
+        "answers": [
+          "Add r − l and increment l",
+          "Add r − l and decrement r",
+          "Add one and move both endpoints inward"
+        ],
+        "reasons": [
+          "Every index from l + 1 through r fits with l. Removing l counts exactly those pairs once.",
+          "A fitting lightest partner says nothing about heavier partners for r. For [1, 5, 6] and B = 7, 5 and 6 fail.",
+          "This counts a matching where each crate is used once. The task also counts other partners of both endpoints."
+        ]
+      }
+    ],
+    "preview": "Can two equal entries form a valid pair?",
+    "follow": {
+      "question": "Why must the two pointers stop before crossing or coinciding?",
+      "correct": "An index cannot be used twice",
+      "incorrect": "Equal values are forbidden",
+      "reason": "Two distinct positions may hold the same value. Coincident pointers instead name one item."
+    },
+    "code": "def solve(a, target):\n    l,r = 0,len(a)-1\n    while l < r:\n        total = a[l]+a[r]\n        if total == target: return [l+1,r+1]\n        if total < target: l += 1\n        else: r -= 1",
+    "implementation": {
+      "question": "Return one-based positions. Which replacement for ___ preserves the algorithm?\n\ndef solve(a, target):\n    l,r = 0,len(a)-1\n    while l < r:\n        total = a[l]+a[r]\n        if total == target: return ___\n        if total < target: l += 1\n        else: r -= 1",
+      "correct": "[l+1,r+1]",
+      "incorrect": "[l,r]",
+      "reason": "For this variant return one-based indices. Both array offsets must be shifted by one."
+    },
+    "example": {
+      "input": [
+        [
+          2,
+          7,
+          11
+        ],
+        9
+      ],
+      "expected": [
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "id": 189,
+    "slug": "rotate-array",
+    "title": "Rotate Array",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "Grind 169",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/rotate-array/",
+    "topic": "Two pointers",
+    "subpattern": "Read and write",
+    "summary": "Rotate a nonempty array of length n right by k nonnegative places using constant extra space.",
+    "decision": "Reverse everything, then reverse the first k mod n items and the remaining block separately",
+    "trap": "Reverse the two blocks without reversing the whole array",
+    "why": "The global reversal swaps block order. The two local reversals restore internal order.",
+    "practiceDecision": true,
+    "preview": "How far does a full rotation move items?",
+    "follow": {
+      "question": "Why reduce a nonnegative rotation distance modulo array length?",
+      "correct": "Full cycles preserve every index",
+      "incorrect": "Only odd cycles change orientation",
+      "reason": "Every position returns after one full length. Rotation is periodic without a reflection."
+    }
+  },
+  {
+    "id": 240,
+    "slug": "search-a-2d-matrix-ii",
+    "title": "Search a 2D Matrix II",
+    "difficulty": "Medium",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/search-a-2d-matrix-ii/",
+    "topic": "Two pointers",
+    "subpattern": "Staircase search",
+    "summary": "Search a matrix ascending across rows and down columns without global row ordering.",
+    "decision": "Start at the top right, moving left for excess and down for shortage",
+    "trap": "Binary search the flattened row-major array",
+    "why": "Adjacent rows can overlap. The corner comparison eliminates a whole row or column without requiring flattened order.",
+    "practiceDecision": true,
+    "preview": "Which corner eliminates a row or column?",
+    "follow": {
+      "question": "For R rows and C columns, what limits comparisons from the top-right corner?",
+      "correct": "At most R + C − 1",
+      "incorrect": "At most the larger dimension alone",
+      "reason": "Each miss moves down or left. A path may traverse almost an entire row and an entire column."
+    }
+  },
+  {
+    "id": 283,
+    "slug": "move-zeroes",
+    "title": "Move Zeroes",
+    "difficulty": "Easy",
+    "sources": [
+      "Grind 169",
+      "LeetCode 75",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/move-zeroes/",
+    "topic": "Two pointers",
+    "subpattern": "Read and write",
+    "summary": "Move zeros to the end in place while preserving the order of all other values.",
+    "decision": "Write nonzeros forward in encounter order then fill the suffix",
+    "trap": "Replace each zero with the current last item",
+    "why": "Tail swaps can reverse surviving values. The write cursor marks the stable prefix.",
+    "practiceDecision": true,
+    "preview": "Can zeros move without reversing order?",
+    "follow": {
+      "question": "When minimizing writes, what can be skipped while read and write cursors coincide on a nonzero?",
+      "correct": "The assignment, but advance both cursors",
+      "incorrect": "The assignment and advancement of the write cursor",
+      "reason": "The item is already in place. It still occupies one slot of the retained prefix."
+    },
+    "code": "def solve(a):\n    w = 0\n    for x in a:\n        if x != 0:\n            a[w] = x\n            w += 1\n    for i in range(w,len(a)): a[i] = 0\n    return a",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(a):\n    w = 0\n    for x in a:\n        if x != 0:\n            a[w] = x\n            w += 1\n    for i in ___: a[i] = 0\n    return a",
+      "correct": "range(w,len(a))",
+      "incorrect": "range(w+1,len(a))",
+      "reason": "The write cursor points to the first remaining slot. Starting later leaves a stale value immediately after the retained prefix."
+    },
+    "example": {
+      "input": [
+        [
+          0,
+          2,
+          3
+        ]
+      ],
+      "expected": [
+        2,
+        3,
+        0
+      ]
+    }
+  },
+  {
+    "id": 344,
+    "slug": "reverse-string",
+    "title": "Reverse String",
+    "difficulty": "Easy",
+    "sources": [
+      "NeetCode 250",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/reverse-string/",
+    "topic": "Two pointers",
+    "subpattern": "Opposing ends",
+    "summary": "Reverse a mutable character array in place.",
+    "decision": "Swap symmetric positions until the pointers meet or cross",
+    "trap": "Swap each position with its mirror across the entire array",
+    "why": "Each pair should move once. Continuing across the midpoint undoes earlier swaps.",
+    "practiceDecision": true,
+    "preview": "When do mirror swaps stop?",
+    "follow": {
+      "question": "How many swaps are needed to reverse n distinct entries by symmetric exchange?",
+      "correct": "floor(n/2)",
+      "incorrect": "n − 1 for every n",
+      "reason": "Each exchange fixes two positions. An odd center is already correct."
+    }
+  },
+  {
+    "id": 345,
+    "slug": "reverse-vowels-of-a-string",
+    "title": "Reverse Vowels of a String",
+    "difficulty": "Easy",
+    "sources": [
+      "LeetCode 75"
+    ],
+    "url": "https://leetcode.com/problems/reverse-vowels-of-a-string/",
+    "topic": "Two pointers",
+    "subpattern": "Opposing ends",
+    "summary": "Reverse vowels in a string while leaving consonant positions fixed.",
+    "decision": "Move each end independently to its next vowel before swapping",
+    "trap": "Swap a pair only if both mirrored positions are vowels and always advance both",
+    "why": "Vowels need not occupy symmetric positions. Their order among vowel slots determines the pairs.",
+    "practiceDecision": true,
+    "preview": "Can vowels move without moving consonants?",
+    "follow": {
+      "question": "When just one vowel remains between the pointers, where does it go?",
+      "correct": "It remains in its original position",
+      "incorrect": "It moves to the middle of the entire string",
+      "reason": "The center of the vowel sequence maps to itself. Consonant slots are fixed."
+    }
+  },
+  {
+    "id": 392,
+    "slug": "is-subsequence",
+    "title": "Is Subsequence",
+    "difficulty": "Easy",
+    "sources": [
+      "LeetCode 75",
+      "Top Interview 150"
+    ],
+    "url": "https://leetcode.com/problems/is-subsequence/",
+    "topic": "Two pointers",
+    "subpattern": "Opposing ends",
+    "summary": "Can a target be read in order by skipping characters in a longer text?",
+    "decision": "Match each needed character at its earliest available position",
+    "trap": "Compare only per-letter frequencies",
+    "why": "Using the earliest match leaves the largest possible suffix. Frequencies ignore order entirely.",
+    "practiceDecision": true,
+    "preview": "Which occurrence leaves the most room?",
+    "code": "def solve(target, text):\n    i = 0\n    for c in text:\n        if i < len(target) and c == target[i]: i += 1\n    return i == len(target)",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(target, text):\n    i = 0\n    for c in text:\n        if i < len(target) and c == target[i]: i += 1\n    return ___",
+      "correct": "i == len(target)",
+      "incorrect": "i == len(text)",
+      "reason": "Only target positions must be consumed. Unmatched text symbols can be skipped."
+    },
+    "example": {
+      "input": [
+        "ac",
+        "abc"
+      ],
+      "expected": true
+    },
+    "follow": {
+      "question": "For many queries against a fixed text, how can a symbol’s sorted occurrence list advance a partial match?",
+      "correct": "Find the first occurrence strictly after the previous match",
+      "incorrect": "Find the first occurrence at or after the previous match",
+      "reason": "Each text position can be consumed once. A strict upper bound prevents matching a repeated target character against one index."
+    }
+  },
+  {
+    "id": 443,
+    "slug": "string-compression",
+    "title": "String Compression",
+    "difficulty": "Medium",
+    "sources": [
+      "LeetCode 75"
+    ],
+    "url": "https://leetcode.com/problems/string-compression/",
+    "topic": "Two pointers",
+    "subpattern": "Read and write",
+    "summary": "Compress equal consecutive character runs in place, writing decimal counts only for runs longer than one.",
+    "decision": "Finish reading each run before writing its symbol and count",
+    "trap": "Write a count of one for every singleton",
+    "why": "A singleton must occupy one slot. Expanding it would violate the format and could overwrite unread characters.",
+    "practiceDecision": true,
+    "preview": "Can a long run fit its own encoding?",
+    "follow": {
+      "question": "Can a decimal count with several digits make a completed run’s encoding longer than the run?",
+      "correct": "No, a run of length at least two fits its symbol plus count",
+      "incorrect": "Yes, every multidigit count expands its run",
+      "reason": "Ten repeated symbols require just one symbol and two digits. In general digit growth is slower than run length."
+    }
+  },
+  {
+    "id": 680,
+    "slug": "valid-palindrome-ii",
+    "title": "Valid Palindrome II",
+    "difficulty": "Easy",
+    "sources": [
+      "NeetCode 250"
+    ],
+    "url": "https://leetcode.com/problems/valid-palindrome-ii/",
+    "topic": "Two pointers",
+    "subpattern": "Opposing ends",
+    "summary": "Can deleting at most one character make a string palindromic?",
+    "decision": "At the first mismatch test skipping either endpoint with no further deletions",
+    "trap": "Always skip the left mismatch",
+    "why": "Either unequal endpoint might be extra. In abccbay only the trailing y can be removed.",
+    "practiceDecision": true,
+    "preview": "Which mismatched letter should disappear?",
+    "follow": {
+      "question": "After the first mismatch, how does testing both single skips affect worst-case time?",
+      "correct": "It remains linear",
+      "incorrect": "It becomes exponential",
+      "reason": "Both residual checks allow no more deletions. There is only one branching point."
+    }
+  },
+  {
+    "id": 844,
+    "slug": "backspace-string-compare",
+    "title": "Backspace String Compare",
+    "difficulty": "Easy",
+    "sources": [
+      "Grind 169"
+    ],
+    "url": "https://leetcode.com/problems/backspace-string-compare/",
+    "topic": "Two pointers",
+    "subpattern": "Opposing ends",
+    "summary": "Compare two strings after each backspace erases the closest surviving earlier character if any.",
+    "decision": "Scan backward with a separate pending deletion count per string",
+    "trap": "Skip exactly one earlier position per backspace without accumulating skips",
+    "why": "Consecutive backspaces erase several visible characters. Pending operations must survive other backspace symbols.",
+    "practiceDecision": true,
+    "preview": "Which letters survive repeated erasures?",
+    "follow": {
+      "question": "How much auxiliary memory is necessary for backward comparison with random access to both texts?",
+      "correct": "Constant counters and indices suffice",
+      "incorrect": "A stack proportional to the longer string is necessary",
+      "reason": "Backward scans consume pending deletions before returning visible symbols. Neither edited text needs materializing."
+    }
+  },
+  {
+    "id": 881,
+    "slug": "boats-to-save-people",
+    "title": "Boats to Save People",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250"
+    ],
+    "url": "https://leetcode.com/problems/boats-to-save-people/",
+    "topic": "Two pointers",
+    "subpattern": "Opposing ends",
+    "summary": "Minimize boats carrying at most two people each under a weight cap. Everyone fits alone.",
+    "decision": "Pair the heaviest remaining person with the lightest if feasible",
+    "trap": "Always pair the two lightest when feasible",
+    "why": "If the heaviest cannot share with the lightest they must go alone. Otherwise saving the lightest may waste a scarce partner.",
+    "practiceDecision": true,
+    "preview": "Who should share the heaviest boat ride?",
+    "follow": {
+      "question": "After sorting, when must the heaviest person ride alone?",
+      "correct": "When even the lightest remaining partner exceeds the capacity with them",
+      "incorrect": "Whenever the two heaviest cannot share",
+      "reason": "The lightest supplies the minimum possible extra load. Failure with a heavy partner proves much less."
+    }
+  },
+  {
+    "id": 977,
+    "slug": "squares-of-a-sorted-array",
+    "title": "Squares of a Sorted Array",
+    "difficulty": "Easy",
+    "sources": [
+      "Grind 169"
+    ],
+    "url": "https://leetcode.com/problems/squares-of-a-sorted-array/",
+    "topic": "Two pointers",
+    "subpattern": "Opposing ends",
+    "summary": "Produce sorted squares of an ascending signed array.",
+    "decision": "Take the larger endpoint magnitude and fill output backward",
+    "trap": "Square values in their original order",
+    "why": "Large negatives can become the largest squares. Maximum absolute value always occurs at an endpoint.",
+    "practiceDecision": true,
+    "preview": "Where is the largest square hiding?",
+    "follow": {
+      "question": "If a sorted input consists entirely of negatives, in what order should values be read to emit ascending squares?",
+      "correct": "Right to left",
+      "incorrect": "Left to right",
+      "reason": "The negative closest to zero has smallest magnitude. Moving left increases its square."
+    }
+  },
+  {
+    "id": 2149,
+    "slug": "rearrange-array-elements-by-sign",
+    "title": "Rearrange Array Elements by Sign",
+    "difficulty": "Medium",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/rearrange-array-elements-by-sign/",
+    "topic": "Two pointers",
+    "subpattern": "Read and write",
+    "summary": "Rearrange equal counts of positive and negative numbers to alternate starting positive, preserving order within each sign.",
+    "decision": "Write positives to successive even output positions and negatives to odd positions",
+    "trap": "Sort by magnitude then alternate signs",
+    "why": "Magnitude sorting can reorder each sign group. Independent write cursors preserve encounter order.",
+    "practiceDecision": true,
+    "preview": "Which sign owns the next output slot?",
+    "follow": {
+      "question": "If the sign counts were unequal, when would strict alternation starting positive still be possible?",
+      "correct": "Positive count equals negative count or exceeds it by one",
+      "incorrect": "Any positive majority works",
+      "reason": "The alternating slots fix each sign’s capacity. Two extra positives force neighbors of the same sign."
+    }
+  }
+]

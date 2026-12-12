@@ -1,0 +1,502 @@
+[
+  {
+    "id": 29,
+    "slug": "divide-two-integers",
+    "title": "Divide Two Integers",
+    "difficulty": "Medium",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/divide-two-integers/",
+    "topic": "Bit manipulation",
+    "subpattern": "Bit operations",
+    "summary": "Divide signed 32-bit integers with nonzero divisor without multiplication, division or remainder operators. Truncate toward zero and clamp overflow. Wider intermediates are allowed.",
+    "decision": "Subtract fitting shifted divisor magnitudes from high bit to low bit, then restore sign",
+    "trap": "Round negative nonexact results down",
+    "why": "Binary quotient bits encode the magnitude. Restoring the sign truncates −7 divided by 3 to −2, while flooring gives −3.",
+    "practiceDecision": true,
+    "preview": "Which way should negative division round?",
+    "follow": {
+      "question": "Why inspect quotient bits from large to small when subtracting shifted positive divisor magnitudes?",
+      "correct": "Each accepted shift supplies the largest still feasible binary contribution",
+      "incorrect": "The least significant bit alone determines all later fits",
+      "reason": "After processing a shift the remainder is below that shifted divisor. Smaller shifts refine the remaining quotient."
+    }
+  },
+  {
+    "id": 136,
+    "slug": "single-number",
+    "title": "Single Number",
+    "difficulty": "Easy",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Grind 169",
+      "LeetCode 75",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/single-number/",
+    "topic": "Bit manipulation",
+    "subpattern": "Parity cancellation",
+    "summary": "One fixed-width ID occurs once and every other ID exactly twice. Recover it with constant storage.",
+    "decision": "XOR all IDs",
+    "trap": "OR all IDs",
+    "why": "Equal bit patterns cancel under XOR. OR permanently retains bits from duplicate pairs.",
+    "practiceDecision": false,
+    "reviews": [
+      {
+        "id": "single-number-iii-parity",
+        "level": 1,
+        "kind": "Strategy",
+        "preview": "Which checksum isolates an unpaired ID?",
+        "prompt": "A log contains fixed-width integer IDs. Every ID occurs exactly twice except one occurring once. The stream is unsorted and cannot be replayed. Which single-word summary recovers the unpaired ID?",
+        "answers": [
+          "XOR every ID starting from zero",
+          "OR every ID starting from zero",
+          "Alternate adding and subtracting successive IDs"
+        ],
+        "reasons": [
+          "Equal values cancel bit by bit, even when separated. Zero leaves the unmatched value unchanged.",
+          "Repeated bits stay set. A paired ID can leave extra bits in the result.",
+          "Two occurrences can land on positions with the same sign. Cancellation would require an ordering guarantee."
+        ]
+      }
+    ],
+    "preview": "Which operation cancels duplicate IDs?",
+    "follow": {
+      "question": "If the stream contains negative signed integers of fixed width, does pair cancellation still work?",
+      "correct": "Yes, identical bit patterns still cancel",
+      "incorrect": "No, negative sign bits survive a pair",
+      "reason": "XOR treats the sign like every other bit. Two identical signs cancel too."
+    }
+  },
+  {
+    "id": 137,
+    "slug": "single-number-ii",
+    "title": "Single Number II",
+    "difficulty": "Medium",
+    "sources": [
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/single-number-ii/",
+    "topic": "Bit manipulation",
+    "subpattern": "Bit operations",
+    "summary": "One signed 32-bit integer appears once while all others occur three times.",
+    "decision": "Count each bit modulo three and interpret the resulting signed pattern",
+    "trap": "XOR the whole array",
+    "why": "Triples leave an odd XOR contribution. In each bit column their contribution is divisible by three.",
+    "practiceDecision": false,
+    "reviews": [
+      {
+        "id": "single-number-iii-triples",
+        "level": 3,
+        "kind": "Generalization",
+        "preview": "What if every duplicate occurs in threes?",
+        "prompt": "Unsigned 32-bit event IDs arrive in arbitrary order. One ID occurs once and each other ID occurs exactly three times. Recover the unique ID in one pass with fixed storage. Which summary works?",
+        "answers": [
+          "Count set bits separately at each position modulo three",
+          "XOR all IDs and then XOR the result with itself twice more",
+          "Keep only the total sum modulo three"
+        ],
+        "reasons": [
+          "Each triplicate contributes zero modulo three in every column. The residual bits reconstruct the unique ID without carries.",
+          "Three copies have odd parity and survive XOR. Repeating the aggregate three times preserves that contamination.",
+          "This leaves just three residues. Many possible singletons share the same residue, losing their higher bits."
+        ]
+      }
+    ],
+    "preview": "What if every duplicate occurs thrice?",
+    "follow": {
+      "question": "For a result with the 32nd bit set, how can a nonnegative 32-bit pattern become its signed two’s-complement value?",
+      "correct": "Subtract 2 raised to 32",
+      "incorrect": "Negate the unsigned magnitude directly",
+      "reason": "The upper half of the unsigned range represents values offset by one full word modulus."
+    }
+  },
+  {
+    "id": 190,
+    "slug": "reverse-bits",
+    "title": "Reverse Bits",
+    "difficulty": "Easy",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Blind 75",
+      "Grind 169",
+      "Top Interview 150"
+    ],
+    "url": "https://leetcode.com/problems/reverse-bits/",
+    "topic": "Bit manipulation",
+    "subpattern": "Bit operations",
+    "summary": "Reverse all bits of a fixed-width unsigned integer including leading zeros.",
+    "decision": "Process exactly the specified bit width",
+    "trap": "Stop as soon as the remaining value becomes zero",
+    "why": "Leading zeros become trailing positions. Stopping early leaves collected bits too far right.",
+    "practiceDecision": true,
+    "preview": "Where do leading zero bits go?",
+    "follow": {
+      "question": "How can many repeated fixed-width bit reversals reuse preprocessing?",
+      "correct": "Reverse bytes by lookup and reverse the byte order as well",
+      "incorrect": "Reverse bits inside bytes without reordering bytes",
+      "reason": "The highest original byte must become the lowest reversed byte. Local and global positions both change."
+    }
+  },
+  {
+    "id": 191,
+    "slug": "number-of-1-bits",
+    "title": "Number of 1 Bits",
+    "difficulty": "Easy",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Blind 75",
+      "Grind 169",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/number-of-1-bits/",
+    "topic": "Bit manipulation",
+    "subpattern": "Bit operations",
+    "summary": "Count set bits in an unsigned integer, taking one iteration per set bit.",
+    "decision": "Repeatedly clear the lowest set bit with x AND (x − 1)",
+    "trap": "Repeatedly isolate the lowest bit with x AND (−x) and assign it back",
+    "why": "Isolation leaves a power of two unchanged forever. Subtraction flips trailing zeros and clears the selected bit under AND.",
+    "practiceDecision": true,
+    "preview": "How do you erase just one set bit?",
+    "follow": {
+      "question": "For a word with k ones, how many successful iterations does clearing a single lowest set bit require?",
+      "correct": "k",
+      "incorrect": "The position of the highest one plus one in every case",
+      "reason": "The loop removes one set bit regardless of the number of intervening zeros. A sparse word can finish early."
+    }
+  },
+  {
+    "id": 201,
+    "slug": "bitwise-and-of-numbers-range",
+    "title": "Bitwise AND of Numbers Range",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "Top Interview 150"
+    ],
+    "url": "https://leetcode.com/problems/bitwise-and-of-numbers-range/",
+    "topic": "Bit manipulation",
+    "subpattern": "Bit operations",
+    "summary": "Compute bitwise AND of all integers in a nonnegative inclusive interval.",
+    "decision": "Keep only the common high prefix of the endpoints and zero the rest",
+    "trap": "AND just the two endpoints",
+    "why": "Between 5 and 7, 6 clears the low bit. Every position below the highest differing bit crosses a zero.",
+    "practiceDecision": true,
+    "preview": "Which bits survive an entire interval?",
+    "follow": {
+      "question": "What is the AND of a nonnegative interval crossing from below a power of two to that power itself?",
+      "correct": "Zero",
+      "incorrect": "The lower endpoint",
+      "reason": "The power of two has no lower set bits. Earlier numbers lack its high bit, so no bit survives both."
+    }
+  },
+  {
+    "id": 231,
+    "slug": "power-of-two",
+    "title": "Power of Two",
+    "difficulty": "Easy",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/power-of-two/",
+    "topic": "Bit manipulation",
+    "subpattern": "Bit operations",
+    "summary": "Decide whether a signed fixed-width integer is a positive power of two.",
+    "decision": "Require positivity and zero after clearing one lowest set bit",
+    "trap": "Check only whether x AND (x − 1) equals zero",
+    "why": "Zero also passes the bit test. Positivity ensures exactly one set bit was present.",
+    "practiceDecision": true,
+    "preview": "Can zero pass a power-of-two test?",
+    "follow": {
+      "question": "If positivity is already guaranteed, how many set bits may a power of two have?",
+      "correct": "Exactly one",
+      "incorrect": "At most two",
+      "reason": "Each set bit contributes a distinct power. Two positions yield a sum strictly between successive powers of two."
+    }
+  },
+  {
+    "id": 260,
+    "slug": "single-number-iii",
+    "title": "Single Number III",
+    "difficulty": "Medium",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/single-number-iii/",
+    "topic": "Bit manipulation",
+    "subpattern": "Parity cancellation",
+    "summary": "Two distinct IDs occur once and all others twice. Recover both in constant space.",
+    "decision": "Split by any set bit of the combined XOR and XOR each group",
+    "trap": "Split by an arbitrary fixed bit",
+    "why": "The survivors must differ at a set bit of their XOR. A fixed bit could place both in one group.",
+    "practiceDecision": false,
+    "reviews": [
+      {
+        "id": "single-number-iii-split",
+        "level": 2,
+        "kind": "Construction",
+        "preview": "How do you separate two unpaired IDs?",
+        "prompt": "Exactly two distinct fixed-width IDs occur once and all others occur twice. You may scan twice. Let d be the XOR of all IDs. How can you split the second scan into two groups so each group’s XOR reveals one singleton?",
+        "answers": [
+          "Choose any set bit of d and group by that bit",
+          "Choose any zero bit of d and group by that bit",
+          "Split by whether the ID is numerically below d"
+        ],
+        "reasons": [
+          "After pairs cancel, d is the XOR of the singletons. A set bit separates them while both copies of every pair stay together.",
+          "The singletons agree there. Both fall into the same group, leaving their XOR unresolved.",
+          "XOR is not an ordering threshold. For singletons 4 and 5, d is 1 and both are above it."
+        ]
+      }
+    ],
+    "preview": "How do two singletons get separated?",
+    "follow": {
+      "question": "Why is a distinguishing set bit guaranteed to exist after duplicate cancellation?",
+      "correct": "The two singleton values are distinct",
+      "incorrect": "The number of entries is even",
+      "reason": "Distinct patterns differ somewhere. Even length alone also permits entirely paired data with zero XOR."
+    },
+    "code": "def solve(a):\n    d = 0\n    for x in a: d ^= x\n    bit = d & -d\n    x = 0\n    for v in a:\n        if v & bit: x ^= v\n    return sorted([x,d ^ x])",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(a):\n    d = 0\n    for x in a: d ^= x\n    bit = d & -d\n    x = 0\n    for v in a:\n        if v & bit: x ^= v\n    return sorted([x,___])",
+      "correct": "d ^ x",
+      "incorrect": "d - x",
+      "reason": "The combined XOR cancels a known singleton to recover the other. Arithmetic subtraction assumes an ordinary sum."
+    },
+    "example": {
+      "input": [
+        [
+          3,
+          7,
+          8,
+          8
+        ]
+      ],
+      "expected": [
+        3,
+        7
+      ]
+    }
+  },
+  {
+    "id": 268,
+    "slug": "missing-number",
+    "title": "Missing Number",
+    "difficulty": "Easy",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Blind 75",
+      "Grind 169",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/missing-number/",
+    "topic": "Bit manipulation",
+    "subpattern": "Parity cancellation",
+    "summary": "Exactly one integer from zero through n is absent among n distinct entries.",
+    "decision": "XOR every allowed value and every observed value",
+    "trap": "XOR the observations alone",
+    "why": "Matched values must cancel against the complete range. Observations alone retain the range’s own XOR contribution.",
+    "practiceDecision": true,
+    "preview": "Can the missing value be zero?",
+    "follow": {
+      "question": "What if zero is the missing number in the range from zero through n?",
+      "correct": "Cancellation still returns zero",
+      "incorrect": "An extra presence flag is needed",
+      "reason": "All nonzero values cancel against their reference copies. The guaranteed single omission makes zero a valid answer."
+    },
+    "code": "def solve(a):\n    answer = len(a)\n    for i,x in enumerate(a): answer ^= i ^ x\n    return answer",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(a):\n    answer = ___\n    for i,x in enumerate(a): answer ^= i ^ x\n    return answer",
+      "correct": "len(a)",
+      "incorrect": "0",
+      "reason": "Enumeration supplies indices zero through n minus one. Seed the missing reference endpoint n before cancellation."
+    },
+    "example": {
+      "input": [
+        [
+          0,
+          1,
+          3
+        ]
+      ],
+      "expected": 2
+    }
+  },
+  {
+    "id": 338,
+    "slug": "counting-bits",
+    "title": "Counting Bits",
+    "difficulty": "Easy",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Blind 75",
+      "Grind 169",
+      "LeetCode 75"
+    ],
+    "url": "https://leetcode.com/problems/counting-bits/",
+    "topic": "Bit manipulation",
+    "subpattern": "Bit operations",
+    "summary": "Compute set-bit counts for every integer from zero through n in linear time.",
+    "decision": "Reuse the count for the number shifted right once and add the dropped bit",
+    "trap": "Add one to the preceding integer’s count",
+    "why": "Carries can erase several ones. Right shift removes exactly one known bit.",
+    "practiceDecision": true,
+    "preview": "Which smaller number supplies a bit count?",
+    "follow": {
+      "question": "Which smaller index shares all set bits of positive i except its lowest one?",
+      "correct": "i AND (i − 1)",
+      "incorrect": "i − 1 for every i",
+      "reason": "Subtracting one alone also turns trailing zeros into ones. AND removes those newly introduced bits."
+    },
+    "code": "def solve(n):\n    dp = [0]*(n+1)\n    for i in range(1,n+1): dp[i] = dp[i//2] + i%2\n    return dp",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(n):\n    dp = [0]*(n+1)\n    for i in range(1,n+1): dp[i] = dp[i//2] + ___\n    return dp",
+      "correct": "i%2",
+      "incorrect": "1",
+      "reason": "A right shift discards a one only on odd values. Even numbers inherit the count unchanged."
+    },
+    "example": {
+      "input": [
+        4
+      ],
+      "expected": [
+        0,
+        1,
+        1,
+        2,
+        1
+      ]
+    }
+  },
+  {
+    "id": 371,
+    "slug": "sum-of-two-integers",
+    "title": "Sum of Two Integers",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Blind 75"
+    ],
+    "url": "https://leetcode.com/problems/sum-of-two-integers/",
+    "topic": "Bit manipulation",
+    "subpattern": "Bit operations",
+    "summary": "Add two fixed-width integers without arithmetic addition, keeping only the low word.",
+    "decision": "XOR for partial sum and shift common set bits left as carries, repeating until none remain",
+    "trap": "Combine the XOR and first carry with OR once",
+    "why": "A carry can collide with another one and propagate farther. Repeating resolves each higher column.",
+    "practiceDecision": true,
+    "preview": "Can a carry generate another carry?",
+    "follow": {
+      "question": "Why mask intermediate values when simulating fixed-width addition on negative Python integers?",
+      "correct": "To prevent sign extension from allowing carries beyond the intended word",
+      "incorrect": "To round the inputs toward zero",
+      "reason": "Python integers have unbounded sign extension. A word mask discards higher carries and fixes the representation width."
+    }
+  },
+  {
+    "id": 1318,
+    "slug": "minimum-flips-to-make-a-or-b-equal-to-c",
+    "title": "Minimum Flips to Make a OR b Equal to c",
+    "difficulty": "Medium",
+    "sources": [
+      "LeetCode 75"
+    ],
+    "url": "https://leetcode.com/problems/minimum-flips-to-make-a-or-b-equal-to-c/",
+    "topic": "Bit manipulation",
+    "subpattern": "Bit operations",
+    "summary": "Minimize individual bit flips in two unsigned integers so their OR equals a third.",
+    "decision": "For a target zero count both set source bits separately",
+    "trap": "Count differing positions between the current OR and target",
+    "why": "Two source ones require two flips to create a zero. A missing target one needs just one flip.",
+    "practiceDecision": true,
+    "preview": "Can one wrong bit require two flips?",
+    "follow": {
+      "question": "When the target bit is one and both input bits are zero, what minimum change is sufficient?",
+      "correct": "Flip either one input bit",
+      "incorrect": "Flip both input bits",
+      "reason": "OR needs one contributing one. Flipping both pays twice for the same requirement."
+    }
+  },
+  {
+    "id": 1863,
+    "slug": "sum-of-all-subset-xor-totals",
+    "title": "Sum of All Subset XOR Totals",
+    "difficulty": "Easy",
+    "sources": [
+      "NeetCode 250"
+    ],
+    "url": "https://leetcode.com/problems/sum-of-all-subset-xor-totals/",
+    "topic": "Bit manipulation",
+    "subpattern": "Parity cancellation",
+    "summary": "Sum XOR values across every subset of n positive-width integers with n at least one.",
+    "decision": "Multiply the bitwise OR by two raised to n minus one",
+    "trap": "Multiply the whole-array XOR by the same factor",
+    "why": "For each present bit, toggling membership of one supporting item pairs subsets of opposite parity. Even full-array parity can still contribute.",
+    "practiceDecision": true,
+    "preview": "How often does a bit survive subset XOR?",
+    "follow": {
+      "question": "If the empty subset is excluded, how does the total XOR sum change?",
+      "correct": "It stays the same",
+      "incorrect": "Subtract one from the sum",
+      "reason": "The empty subset contributes zero. Removing it changes the number of terms but not their sum."
+    }
+  },
+  {
+    "id": 2220,
+    "slug": "minimum-bit-flips-to-convert-number",
+    "title": "Minimum Bit Flips to Convert Number",
+    "difficulty": "Easy",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/minimum-bit-flips-to-convert-number/",
+    "topic": "Bit manipulation",
+    "subpattern": "Parity cancellation",
+    "summary": "Find the minimum individual bit flips converting one unsigned word into another.",
+    "decision": "Count set bits in their XOR",
+    "trap": "Take the absolute difference of the two set-bit counts",
+    "why": "Equal counts can occupy different positions. XOR marks each exact disagreement.",
+    "practiceDecision": true,
+    "preview": "Which bit positions need flipping?",
+    "follow": {
+      "question": "If one word has k differing positions from another, can any sequence of fewer than k single-bit flips suffice?",
+      "correct": "No, each differing position must be touched",
+      "incorrect": "Yes, a flip can propagate a carry",
+      "reason": "A bit toggle changes one position independently. It does not perform arithmetic addition."
+    }
+  },
+  {
+    "id": 3133,
+    "slug": "minimum-array-end",
+    "title": "Minimum Array End",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250"
+    ],
+    "url": "https://leetcode.com/problems/minimum-array-end/",
+    "topic": "Bit manipulation",
+    "subpattern": "Bit operations",
+    "summary": "Find the smallest possible last value of a strictly increasing sequence of n positive integers whose bitwise AND is a positive mask.",
+    "decision": "Deposit the bits of n − 1 into the mask’s zero positions from low to high",
+    "trap": "OR the mask directly with n − 1",
+    "why": "Required one bits cannot encode rank. Free positions enumerate ordered supersets without collisions, starting with the mask itself.",
+    "practiceDecision": true,
+    "preview": "Where do rank bits fit around a mask?",
+    "follow": {
+      "question": "Which value can be placed first in the smallest increasing sequence with a required positive AND mask?",
+      "correct": "The mask itself",
+      "incorrect": "The mask plus one unconditionally",
+      "reason": "All entries must contain every required bit. Starting with exactly the mask also ensures no extra bit survives across the sequence."
+    }
+  }
+]

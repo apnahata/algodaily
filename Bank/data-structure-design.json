@@ -1,0 +1,208 @@
+[
+  {
+    "id": 146,
+    "slug": "lru-cache",
+    "title": "LRU Cache",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Grind 169",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/lru-cache/",
+    "topic": "Data structure design",
+    "subpattern": "Mutable structures",
+    "summary": "Maintain a fixed-capacity cache with expected constant-time reads and writes, evicting the least recently accessed key.",
+    "decision": "Map keys to doubly linked nodes and move hits to the recent end",
+    "trap": "Keep insertion order unchanged on reads",
+    "why": "A frequently read old key must survive newer untouched keys. Direct node references allow constant-time splicing.",
+    "practiceDecision": true,
+    "preview": "Should a read change eviction order?",
+    "follow": {
+      "question": "When updating an existing cache key at full capacity, should another key be evicted?",
+      "correct": "No, update the value and refresh recency",
+      "incorrect": "Yes, every write consumes another slot",
+      "reason": "The existing identity already owns a slot. Eviction is needed only to add a new identity when full."
+    }
+  },
+  {
+    "id": 155,
+    "slug": "min-stack",
+    "title": "Min Stack",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Grind 169",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/min-stack/",
+    "topic": "Data structure design",
+    "subpattern": "Mutable structures",
+    "summary": "Support push, pop and minimum in worst-case constant time on a linked stack.",
+    "decision": "Store the minimum through each node alongside its value",
+    "trap": "Track one minimum and reset it to the new top when popped",
+    "why": "The next smallest value can be buried. Per-depth snapshots restore the precise earlier minimum.",
+    "practiceDecision": true,
+    "preview": "How can a pop restore an earlier minimum?",
+    "follow": {
+      "question": "A separate minimum stack stores only values that improve or tie the current minimum. Why retain ties?",
+      "correct": "One minimum may survive after an equal copy is popped",
+      "incorrect": "Equal minima can always be discarded without counts",
+      "reason": "Two equal minima represent two different depths. Removing one must not reveal an older larger minimum."
+    }
+  },
+  {
+    "id": 225,
+    "slug": "implement-stack-using-queues",
+    "title": "Implement Stack using Queues",
+    "difficulty": "Easy",
+    "sources": [
+      "NeetCode 250",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/implement-stack-using-queues/",
+    "topic": "Data structure design",
+    "subpattern": "Mutable structures",
+    "summary": "Implement a last-in-first-out stack with a single FIFO queue and constant-time pop.",
+    "decision": "After pushing, rotate all older items behind the newcomer",
+    "trap": "Rotate one item after every push",
+    "why": "The new item starts behind every older item. One rotation cannot expose it in a longer queue.",
+    "practiceDecision": true,
+    "preview": "Can one queue mimic newest-first order?",
+    "follow": {
+      "question": "After rotating the older items on each push, what does removing the stack top cost in a constant-time FIFO queue?",
+      "correct": "One dequeue",
+      "incorrect": "Another full rotation",
+      "reason": "Push already moved the newest item to the front and preserved the order of older items behind it."
+    }
+  },
+  {
+    "id": 232,
+    "slug": "implement-queue-using-stacks",
+    "title": "Implement Queue using Stacks",
+    "difficulty": "Easy",
+    "sources": [
+      "NeetCode 250",
+      "Grind 169",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/implement-queue-using-stacks/",
+    "topic": "Data structure design",
+    "subpattern": "Mutable structures",
+    "summary": "Implement a FIFO queue with two stacks and amortized constant work.",
+    "decision": "Transfer incoming items only when the outgoing stack is empty",
+    "trap": "Transfer new items onto the outgoing stack before every removal",
+    "why": "A partial old batch must leave first. Reversing each batch once restores arrival order.",
+    "practiceDecision": true,
+    "preview": "When should two stacks transfer items?",
+    "follow": {
+      "question": "If the outgoing stack is nonempty, which element is next to leave the queue?",
+      "correct": "Its top, even if new items have arrived",
+      "incorrect": "The newest item on the incoming stack",
+      "reason": "The outgoing batch is older and already reversed. New arrivals wait behind every remaining member of that batch."
+    }
+  },
+  {
+    "id": 380,
+    "slug": "insert-delete-getrandom-o1",
+    "title": "Insert Delete GetRandom O(1)",
+    "difficulty": "Medium",
+    "sources": [
+      "Grind 169",
+      "Top Interview 150"
+    ],
+    "url": "https://leetcode.com/problems/insert-delete-getrandom-o1/",
+    "topic": "Data structure design",
+    "subpattern": "Mutable structures",
+    "summary": "Support expected constant-time insert, delete and uniform random selection from distinct values.",
+    "decision": "Map values to dense array positions and fill deleted slots with the last value",
+    "trap": "Leave empty positions and retry random indices until occupied",
+    "why": "A sparse array may need many retries. Keeping indices dense and updating the moved value’s map entry preserves uniform sampling.",
+    "practiceDecision": true,
+    "preview": "How does deletion preserve uniform sampling?",
+    "follow": {
+      "question": "When deleting the last array entry, which special case avoids recreating a removed mapping?",
+      "correct": "Skip the move or delete its map entry after updating the moved key",
+      "incorrect": "Delete its mapping first and always restore the moved key afterward",
+      "reason": "The moved key and deleted key coincide at the tail. An unconditional late write would make an absent value appear present."
+    }
+  },
+  {
+    "id": 460,
+    "slug": "lfu-cache",
+    "title": "LFU Cache",
+    "difficulty": "Hard",
+    "sources": [
+      "NeetCode 250",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/lfu-cache/",
+    "topic": "Data structure design",
+    "subpattern": "Mutable structures",
+    "summary": "Evict the least frequently accessed key, breaking ties by least recent use, with expected constant work per operation.",
+    "decision": "Maintain ordered key lists per frequency and the minimum occupied frequency",
+    "trap": "Maintain an unordered set per frequency only",
+    "why": "Frequency alone cannot break ties. A linked bucket exposes its oldest member directly.",
+    "practiceDecision": true,
+    "preview": "Which equally frequent key leaves first?",
+    "follow": {
+      "question": "What frequency should become the minimum immediately after inserting a genuinely new key counted once?",
+      "correct": "One",
+      "incorrect": "The previous minimum plus one",
+      "reason": "A new key has one recorded access even if every old key has a long history."
+    }
+  },
+  {
+    "id": 622,
+    "slug": "design-circular-queue",
+    "title": "Design Circular Queue",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250"
+    ],
+    "url": "https://leetcode.com/problems/design-circular-queue/",
+    "topic": "Data structure design",
+    "subpattern": "Mutable structures",
+    "summary": "Implement a fixed-size circular queue using all allocated slots.",
+    "decision": "Store a count along with the wrapped front and insertion positions",
+    "trap": "Use equal front and insertion positions to indicate empty without extra state",
+    "why": "After a full lap both indices coincide again. Count distinguishes a completely full ring.",
+    "practiceDecision": true,
+    "preview": "When does an empty ring look full?",
+    "follow": {
+      "question": "With front index f, size s and capacity c greater than zero, where should a new item go when space exists?",
+      "correct": "Index (f + s) modulo c",
+      "incorrect": "Index (f + s − 1) modulo c",
+      "reason": "The last occupied offset is s − 1. The new item goes immediately after it with wraparound."
+    }
+  },
+  {
+    "id": 895,
+    "slug": "maximum-frequency-stack",
+    "title": "Maximum Frequency Stack",
+    "difficulty": "Hard",
+    "sources": [
+      "NeetCode 250",
+      "Grind 169"
+    ],
+    "url": "https://leetcode.com/problems/maximum-frequency-stack/",
+    "topic": "Data structure design",
+    "subpattern": "Mutable structures",
+    "summary": "Remove a most frequent item, breaking ties by most recent occurrence, with expected amortized constant-time operations.",
+    "decision": "Push each occurrence onto a stack for its new frequency and pop from the maximum nonempty level",
+    "trap": "Keep one latest timestamp per distinct value and discard earlier occurrences",
+    "why": "After a pop the previous occurrence’s recency matters again. Layered stacks retain that history.",
+    "practiceDecision": true,
+    "preview": "How do tied frequencies recover recency?",
+    "follow": {
+      "question": "If the maximum frequency stack becomes empty after a pop, why can the maximum drop by just one?",
+      "correct": "The popped item still has one fewer occurrence unless the structure is empty",
+      "incorrect": "All other items must have equal frequency",
+      "reason": "Earlier frequency layers retain that item’s previous occurrences. Even the last removal transitions naturally from one to zero."
+    }
+  }
+]

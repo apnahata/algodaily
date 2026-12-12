@@ -1,0 +1,295 @@
+[
+  {
+    "id": 332,
+    "slug": "reconstruct-itinerary",
+    "title": "Reconstruct Itinerary",
+    "difficulty": "Hard",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150"
+    ],
+    "url": "https://leetcode.com/problems/reconstruct-itinerary/",
+    "topic": "Advanced graphs",
+    "subpattern": "Eulerian paths",
+    "summary": "Use every directed flight ticket once from JFK and return the lexicographically earliest valid itinerary, assuming one exists.",
+    "decision": "Explore smallest outgoing destinations and append airports when their outgoing tickets are exhausted, then reverse",
+    "trap": "Commit the smallest available destination directly to output",
+    "why": "An early dead end may belong at the end. Postorder splices completed trails while preserving ticket use.",
+    "practiceDecision": true,
+    "preview": "Can the earliest flight lead to a dead end?",
+    "follow": {
+      "question": "Why must repeated identical tickets be stored as separate edges?",
+      "correct": "Each ticket represents a separate required traversal",
+      "incorrect": "Duplicated destinations are always redundant",
+      "reason": "An itinerary consumes edges rather than distinct city pairs. Deduplication can shorten the route illegally."
+    }
+  },
+  {
+    "id": 743,
+    "slug": "network-delay-time",
+    "title": "Network Delay Time",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/network-delay-time/",
+    "topic": "Advanced graphs",
+    "subpattern": "Priority relaxation",
+    "summary": "A signal starts at one vertex of a directed network with nonnegative delays. Find when all vertices receive it, or report impossibility.",
+    "decision": "Take the maximum finite shortest arrival after checking all vertices were reached",
+    "trap": "Sum the shortest arrival times",
+    "why": "Signals propagate concurrently. The last first arrival determines completion, and unreachable vertices prevent it.",
+    "practiceDecision": true,
+    "reviews": [
+      {
+        "id": "rotting-oranges-3",
+        "level": 3,
+        "kind": "Correctness",
+        "preview": "When is a weighted route final?",
+        "prompt": "A directed transit network charges either 1 or 8 credits per ride. You need minimum total fare from station S to station T. You maintain tentative costs and relax outgoing rides. When can you safely stop with a finite answer?",
+        "answers": [
+          "When T is removed as the cheapest unsettled station",
+          "When T is first reached in hop order",
+          "When T first enters a minimum-cost heap"
+        ],
+        "reasons": [
+          "All ride costs are positive. Any unresolved cheaper route would first cross an unsettled station with a smaller cost, contradicting the minimum.",
+          "One direct ride costing 8 loses to two rides costing 1 each.",
+          "The direct ride can insert T at 8 before the intermediate station at cost 1 improves it."
+        ]
+      }
+    ],
+    "preview": "When has the last signal arrived?",
+    "follow": {
+      "question": "What must a priority-queue solver do with an entry whose saved arrival is larger than the current best for that node?",
+      "correct": "Skip it as stale",
+      "incorrect": "Replace the current best with the saved arrival",
+      "reason": "An improved path was already found. Expanding the outdated entry repeats work and must not undo the improvement."
+    }
+  },
+  {
+    "id": 778,
+    "slug": "swim-in-rising-water",
+    "title": "Swim in Rising Water",
+    "difficulty": "Hard",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/swim-in-rising-water/",
+    "topic": "Advanced graphs",
+    "subpattern": "Priority relaxation",
+    "summary": "Cross an elevation grid when cells open at their elevation time. Minimize arrival threshold from corner to corner.",
+    "decision": "Prioritize paths by the highest elevation encountered so far",
+    "trap": "Prioritize paths by the sum of elevations",
+    "why": "The threshold must clear every cell simultaneously. A longer low path may have a larger sum but open earlier.",
+    "practiceDecision": true,
+    "preview": "Does the longest climb set the water level?",
+    "follow": {
+      "question": "If the starting elevation exceeds every other cell’s elevation, what is the earliest feasible threshold on an otherwise open square grid?",
+      "correct": "The starting elevation",
+      "incorrect": "Zero because no move has occurred",
+      "reason": "The starting cell must itself be accessible. Once it opens all lower cells are also accessible."
+    }
+  },
+  {
+    "id": 787,
+    "slug": "cheapest-flights-within-k-stops",
+    "title": "Cheapest Flights Within K Stops",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Grind 169",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/cheapest-flights-within-k-stops/",
+    "topic": "Advanced graphs",
+    "subpattern": "Bounded Bellman Ford",
+    "summary": "Find minimum airfare from source to destination with at most k intermediate stops.",
+    "decision": "Run k + 1 relaxation rounds reading only the preceding round’s prices",
+    "trap": "Update a single price array in place during each round",
+    "why": "In-place updates may traverse several flights in one pass. A snapshot enforces one additional edge per round.",
+    "practiceDecision": true,
+    "preview": "How many flights fit a stop limit?",
+    "follow": {
+      "question": "For V cities and E flights, with at most k stops, what time covers each full price-array copy and scan per round?",
+      "correct": "O((k + 1)(V + E))",
+      "incorrect": "O(V + E + k)",
+      "reason": "Each of k + 1 edge budgets requires another snapshot and another scan. Those costs multiply."
+    }
+  },
+  {
+    "id": 1192,
+    "slug": "critical-connections-in-a-network",
+    "title": "Critical Connections in a Network",
+    "difficulty": "Hard",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/critical-connections-in-a-network/",
+    "topic": "Advanced graphs",
+    "subpattern": "Bridges",
+    "summary": "Find bridges in a connected simple undirected network. A bridge disconnects the graph when removed.",
+    "decision": "Mark a DFS tree edge when the child’s lowest reachable discovery time exceeds the parent’s discovery time",
+    "trap": "Also mark equality as a bridge",
+    "why": "Equality means an alternate edge path reaches the parent. Only a strict gap prevents bypassing the tree edge.",
+    "practiceDecision": true,
+    "preview": "When can an edge be bypassed?",
+    "follow": {
+      "question": "With V vertices and E edges in adjacency lists, what is the time for a complete traversal marking each vertex once?",
+      "correct": "Θ(V + E)",
+      "incorrect": "Θ(V²) even on sparse input",
+      "reason": "Each list is scanned once. Undirected edges appear twice, which preserves the linear bound in vertices plus edges."
+    }
+  },
+  {
+    "id": 1334,
+    "slug": "find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance",
+    "title": "Find the City With the Smallest Number of Neighbors at a Threshold Distance",
+    "difficulty": "Medium",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance/",
+    "topic": "Advanced graphs",
+    "subpattern": "Transitive closure",
+    "summary": "In a weighted undirected graph find the city with fewest other cities reachable within a threshold, preferring larger indices on ties.",
+    "decision": "Compute all-pairs shortest distances and count only other vertices within the limit",
+    "trap": "Count direct edges below the threshold",
+    "why": "Several short edges may reach a city without a direct link. The threshold applies to total path cost.",
+    "practiceDecision": true,
+    "preview": "Which cities are within travel budget?",
+    "follow": {
+      "question": "When two cities have the same minimum reachable count, how should a left-to-right scan implement the larger-index preference?",
+      "correct": "Replace the saved city on equality too",
+      "incorrect": "Update only for strict improvement",
+      "reason": "A later tied city has a larger index. Retaining the first tie reverses the requested order."
+    }
+  },
+  {
+    "id": 1462,
+    "slug": "course-schedule-iv",
+    "title": "Course Schedule IV",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250"
+    ],
+    "url": "https://leetcode.com/problems/course-schedule-iv/",
+    "topic": "Advanced graphs",
+    "subpattern": "Transitive closure",
+    "summary": "Answer many indirect prerequisite queries on a directed acyclic course graph.",
+    "decision": "Build transitive reachability through intermediate vertices",
+    "trap": "Assume every earlier vertex in one topological order is required",
+    "why": "Independent courses also appear in some order. Only a directed path proves a requirement.",
+    "practiceDecision": true,
+    "preview": "Does an earlier course imply dependency?",
+    "follow": {
+      "question": "Why put the intermediate vertex loop outside the two endpoint loops in transitive closure?",
+      "correct": "Each phase extends the allowed set of intermediate vertices",
+      "incorrect": "Every vertex can be used only once across the whole graph",
+      "reason": "A phase combines reachability already established through earlier intermediates. A single arbitrary edge pass can miss long chains."
+    }
+  },
+  {
+    "id": 1489,
+    "slug": "find-critical-and-pseudo-critical-edges-in-minimum-spanning-tree",
+    "title": "Find Critical and Pseudo-Critical Edges in Minimum Spanning Tree",
+    "difficulty": "Hard",
+    "sources": [
+      "NeetCode 250"
+    ],
+    "url": "https://leetcode.com/problems/find-critical-and-pseudo-critical-edges-in-minimum-spanning-tree/",
+    "topic": "Advanced graphs",
+    "subpattern": "Spanning trees",
+    "summary": "Identify edges in every minimum spanning tree of a connected weighted graph.",
+    "decision": "Exclude each edge and test whether optimal cost rises or connectivity fails",
+    "trap": "Label every edge from one minimum spanning tree critical",
+    "why": "Equal-cost alternatives may replace an edge. Exclusion directly tests necessity across all optima.",
+    "practiceDecision": true,
+    "preview": "How can you prove an edge is essential?",
+    "follow": {
+      "question": "For E edges in a connected graph, after sorting once, what work covers rerunning a union-find spanning-tree scan excluding each edge in turn?",
+      "correct": "O(E² α(V)) for V vertices",
+      "incorrect": "O(E log E) for the complete test",
+      "reason": "Reusing the sort helps but each of E exclusions can still inspect all other edges. α is the inverse Ackermann function."
+    }
+  },
+  {
+    "id": 1584,
+    "slug": "min-cost-to-connect-all-points",
+    "title": "Min Cost to Connect All Points",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150"
+    ],
+    "url": "https://leetcode.com/problems/min-cost-to-connect-all-points/",
+    "topic": "Advanced graphs",
+    "subpattern": "Spanning trees",
+    "summary": "Connect planar points with minimum total Manhattan cable length, allowing any pair.",
+    "decision": "Grow a tree by the cheapest edge from any connected point to an unconnected point",
+    "trap": "Extend only from the most recently connected point",
+    "why": "The minimum crossing edge is safe by the cut property. Its connected endpoint may be much older.",
+    "practiceDecision": true,
+    "preview": "Can a cheaper cable start farther back?",
+    "follow": {
+      "question": "How can dense Manhattan spanning-tree construction avoid storing all pairwise edges?",
+      "correct": "Track each outside point’s best cost to the current tree",
+      "incorrect": "Keep only the single cheapest edge ever seen",
+      "reason": "Each added point updates one cost per outsider. Recomputing distances on demand needs only linear auxiliary storage."
+    }
+  },
+  {
+    "id": 1631,
+    "slug": "path-with-minimum-effort",
+    "title": "Path With Minimum Effort",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/path-with-minimum-effort/",
+    "topic": "Advanced graphs",
+    "subpattern": "Priority relaxation",
+    "summary": "Minimize the largest absolute height change on any orthogonal grid path between opposite corners.",
+    "decision": "Relax a neighbor using the maximum of current effort and new edge difference",
+    "trap": "Add the new edge difference to current effort",
+    "why": "Several modest steps can beat one large jump despite a higher sum. Extending a path never lowers its bottleneck.",
+    "practiceDecision": true,
+    "preview": "Can more steps reduce peak effort?",
+    "follow": {
+      "question": "For N cells of bounded degree, what time budget covers a binary-heap traversal with stale entries skipped?",
+      "correct": "O(N log(N + 1))",
+      "incorrect": "O(N) for arbitrary priorities",
+      "reason": "There are only linearly many neighbor edges, but heap insertions and removals can cross logarithmically many levels."
+    }
+  },
+  {
+    "id": 1976,
+    "slug": "number-of-ways-to-arrive-at-destination",
+    "title": "Number of Ways to Arrive at Destination",
+    "difficulty": "Medium",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/number-of-ways-to-arrive-at-destination/",
+    "topic": "Advanced graphs",
+    "subpattern": "Priority relaxation",
+    "summary": "Count shortest routes from one source to a destination in a positive-weight road graph.",
+    "decision": "Replace path count on strict distance improvement and add counts on equal distance",
+    "trap": "Add counts on every improvement including strictly shorter distances",
+    "why": "A shorter route invalidates previous longer routes. Equal-cost predecessors alone contribute additional optimal paths.",
+    "practiceDecision": true,
+    "preview": "When do shortest route counts reset?",
+    "follow": {
+      "question": "Why do strictly positive travel times simplify shortest-path counting in increasing distance order?",
+      "correct": "Every optimal predecessor has strictly smaller distance",
+      "incorrect": "Every optimal route has the same number of edges",
+      "reason": "Positive weights order predecessors before successors. Equal travel time can still arise from different edge counts."
+    }
+  }
+]

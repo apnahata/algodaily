@@ -1,0 +1,2112 @@
+[
+  {
+    "id": 5,
+    "slug": "longest-palindromic-substring",
+    "title": "Longest Palindromic Substring",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Blind 75",
+      "Grind 169",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/longest-palindromic-substring/",
+    "topic": "Dynamic programming",
+    "subpattern": "Palindrome intervals",
+    "summary": "Find a longest contiguous palindrome in a string.",
+    "decision": "Expand around characters and gaps",
+    "trap": "Expand only around characters",
+    "why": "Every palindrome mirrors around one center. Even lengths such as abba have no central character.",
+    "practiceDecision": true,
+    "preview": "Where can an even palindrome be centered?",
+    "code": "def solve(s):\n    best = ''\n    for c in range(2*len(s)-1):\n        i, j = c//2, (c+1)//2\n        while i >= 0 and j < len(s) and s[i] == s[j]:\n            i -= 1\n            j += 1\n        if j-i-1 > len(best): best = s[i+1:j]\n    return best",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(s):\n    best = ''\n    for c in range(2*len(s)-1):\n        i, j = c//2, (c+1)//2\n        while i >= 0 and j < len(s) and s[i] == s[j]:\n            i -= 1\n            j += 1\n        if j-i-1 > len(best): best = ___\n    return best",
+      "correct": "s[i+1:j]",
+      "incorrect": "s[i:j+1]",
+      "reason": "The loop exits with both indices one step outside the verified palindrome. Only the inner half-open slice is certified."
+    },
+    "example": {
+      "input": [
+        "cbbd"
+      ],
+      "expected": "bb"
+    },
+    "follow": {
+      "question": "What input forces center expansion to inspect quadratically many matching pairs?",
+      "correct": "A long repeated single letter",
+      "incorrect": "Text with every symbol distinct",
+      "reason": "Many centers can expand to a boundary on repeated text. Unique symbols stop almost immediately."
+    }
+  },
+  {
+    "id": 10,
+    "slug": "regular-expression-matching",
+    "title": "Regular Expression Matching",
+    "difficulty": "Hard",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150"
+    ],
+    "url": "https://leetcode.com/problems/regular-expression-matching/",
+    "topic": "Dynamic programming",
+    "subpattern": "Prefix alignment",
+    "summary": "Match an entire string against a valid pattern where dot matches one character and star repeats the previous atom zero or more times.",
+    "decision": "Skip the atom-star pair or consume a matching character while keeping the pair",
+    "trap": "Consume a character and advance past the pair immediately",
+    "why": "The same pair may need to absorb many characters or none. Both possibilities lead to smaller suffix states.",
+    "practiceDecision": true,
+    "preview": "Can a star match no characters?",
+    "follow": {
+      "question": "Which patterns can match an empty string under atom-star semantics?",
+      "correct": "Only empty patterns or sequences of starred atoms",
+      "incorrect": "Any pattern containing at least one star",
+      "reason": "Every required literal or dot needs a character. A star can erase only its own preceding atom."
+    }
+  },
+  {
+    "id": 44,
+    "slug": "wildcard-matching",
+    "title": "Wildcard Matching",
+    "difficulty": "Hard",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/wildcard-matching/",
+    "topic": "Dynamic programming",
+    "subpattern": "Prefix alignment",
+    "summary": "Match an entire string where question mark covers one symbol and star covers any sequence, including empty.",
+    "decision": "For star, skip it or consume one character while staying on it",
+    "trap": "Always assign star the entire remaining text",
+    "why": "A following literal may need part of the suffix. The two transitions cover all star lengths including zero.",
+    "practiceDecision": true,
+    "preview": "How much text should a star consume?",
+    "follow": {
+      "question": "How do two consecutive unrestricted wildcard stars compare with one star?",
+      "correct": "They describe the same set of strings",
+      "incorrect": "Two stars require at least two characters",
+      "reason": "Each star accepts the empty string as well as any sequence. One can take everything and the other nothing."
+    }
+  },
+  {
+    "id": 53,
+    "slug": "maximum-subarray",
+    "title": "Maximum Subarray",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Blind 75",
+      "Grind 169",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/maximum-subarray/",
+    "topic": "Dynamic programming",
+    "subpattern": "Rolling recurrence",
+    "summary": "Find the maximum sum of a nonempty contiguous block of signed integers.",
+    "decision": "At each value choose between starting there and extending the best block ending just before it",
+    "trap": "Allow the global best to start at zero",
+    "why": "The best block has an endpoint. In all-negative data even the best endpoint is negative, so zero represents an illegal empty choice.",
+    "practiceDecision": true,
+    "preview": "Can the best range be negative?",
+    "follow": {
+      "question": "If the best contiguous prefix ending yesterday is negative, should it extend a block starting today?",
+      "correct": "No, starting fresh gives a higher sum",
+      "incorrect": "Yes, longer blocks always offer more possibilities",
+      "reason": "Adding a negative prefix worsens every continuation by exactly the same amount."
+    },
+    "code": "def solve(a):\n    end = best = a[0]\n    for x in a[1:]:\n        end = max(x,end+x)\n        best = max(best,end)\n    return best",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(a):\n    end = best = a[0]\n    for x in a[1:]:\n        end = max(x,end+x)\n        best = ___\n    return best",
+      "correct": "max(best,end)",
+      "incorrect": "end",
+      "reason": "The best block may end well before the final entry. A separate historical maximum preserves it."
+    },
+    "example": {
+      "input": [
+        [
+          4,
+          -6,
+          1
+        ]
+      ],
+      "expected": 4
+    }
+  },
+  {
+    "id": 62,
+    "slug": "unique-paths",
+    "title": "Unique Paths",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Blind 75",
+      "Grind 169",
+      "LeetCode 75",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/unique-paths/",
+    "topic": "Dynamic programming",
+    "subpattern": "Grid recurrence",
+    "summary": "Count paths from top left to bottom right moving only right or down on an open rectangular grid.",
+    "decision": "Add the ways from above and left after seeding the start",
+    "trap": "Multiply the predecessor counts",
+    "why": "Paths arrive by exactly one final edge. Alternatives add, while multiplication combines independent stages.",
+    "practiceDecision": true,
+    "preview": "How do two incoming path counts combine?",
+    "code": "def solve(rows, cols):\n    ways = [1]*cols\n    for r in range(1,rows):\n        for c in range(1,cols): ways[c] += ways[c-1]\n    return ways[-1]",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(rows, cols):\n    ways = [1]*cols\n    for r in range(1,rows):\n        for c in ___: ways[c] += ways[c-1]\n    return ways[-1]",
+      "correct": "range(1,cols)",
+      "incorrect": "range(cols-1,0,-1)",
+      "reason": "The left contribution must already belong to this row. Scanning backward reads two previous-row values."
+    },
+    "example": {
+      "input": [
+        3,
+        3
+      ],
+      "expected": 6
+    },
+    "follow": {
+      "question": "With movement only down or right, which predecessor array length is enough after choosing scan orientation?",
+      "correct": "The smaller grid dimension",
+      "incorrect": "The full number of cells",
+      "reason": "Only one preceding row or column is needed. Transposing the order lets the shorter dimension hold that frontier."
+    }
+  },
+  {
+    "id": 63,
+    "slug": "unique-paths-ii",
+    "title": "Unique Paths II",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/unique-paths-ii/",
+    "topic": "Dynamic programming",
+    "subpattern": "Grid recurrence",
+    "summary": "Count rightward and downward paths through a rectangular grid with blocked cells.",
+    "decision": "Zero the running path count at every obstacle",
+    "trap": "Skip updating blocked cells in a rolling row",
+    "why": "An unchanged slot still carries routes from above through the obstacle. Zero cuts that flow.",
+    "practiceDecision": true,
+    "preview": "Can a blocked cell pass old paths through?",
+    "code": "def solve(grid):\n    ways = [0]*len(grid[0])\n    ways[0] = 1\n    for row in grid:\n        for j,blocked in enumerate(row):\n            if blocked: ways[j] = 0\n            elif j > 0: ways[j] += ways[j-1]\n    return ways[-1]",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(grid):\n    ways = [0]*len(grid[0])\n    ways[0] = 1\n    for row in grid:\n        for j,blocked in enumerate(row):\n            if blocked: ways[j] = 0\n            elif ___: ways[j] += ways[j-1]\n    return ways[-1]",
+      "correct": "j > 0",
+      "incorrect": "j > 0 and ways[j] > 0",
+      "reason": "A cell blocked from above may still be reachable from the left. Only column zero lacks a left neighbor."
+    },
+    "example": {
+      "input": [
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      ],
+      "expected": 1
+    },
+    "follow": {
+      "question": "If the start itself is blocked, how many valid paths exist?",
+      "correct": "Zero",
+      "incorrect": "One for reaching the starting position",
+      "reason": "The start must be usable. A seed count cannot override a blocked cell."
+    }
+  },
+  {
+    "id": 64,
+    "slug": "minimum-path-sum",
+    "title": "Minimum Path Sum",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "Top Interview 150"
+    ],
+    "url": "https://leetcode.com/problems/minimum-path-sum/",
+    "topic": "Dynamic programming",
+    "subpattern": "Grid recurrence",
+    "summary": "Minimize the sum of visited costs crossing a grid rightward and downward from top left to bottom right.",
+    "decision": "Add each cost to its cheaper reachable predecessor",
+    "trap": "Always step to the cheaper immediate neighbor",
+    "why": "A cheap step can force expensive later cells. Prefix optima include the entire cost to reach each option.",
+    "practiceDecision": true,
+    "preview": "Is the cheaper next cell always better?",
+    "code": "def solve(grid):\n    dp = [float('inf')]*len(grid[0])\n    dp[0] = 0\n    for row in grid:\n        for j,x in enumerate(row):\n            dp[j] = x + min(dp[j], dp[j-1] if j else float('inf'))\n    return dp[-1]",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(grid):\n    dp = [float('inf')]*len(grid[0])\n    dp[0] = 0\n    for row in grid:\n        for j,x in enumerate(row):\n            dp[j] = x + min(dp[j], ___)\n    return dp[-1]",
+      "correct": "dp[j-1] if j else float('inf')",
+      "incorrect": "dp[j-1] if j else 0",
+      "reason": "A missing left neighbor must never win. Zero would create a free restart at the first column of every row."
+    },
+    "example": {
+      "input": [
+        [
+          [
+            5,
+            9
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      ],
+      "expected": 7
+    },
+    "follow": {
+      "question": "Would negative costs invalidate a right-and-down minimum-path recurrence?",
+      "correct": "No, moves still form an acyclic order",
+      "incorrect": "Yes, every negative entry creates a cycle",
+      "reason": "Every move increases the sum of coordinates. Predecessor optima are final regardless of cost sign."
+    }
+  },
+  {
+    "id": 70,
+    "slug": "climbing-stairs",
+    "title": "Climbing Stairs",
+    "difficulty": "Easy",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Blind 75",
+      "Grind 169",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/climbing-stairs/",
+    "topic": "Dynamic programming",
+    "subpattern": "Rolling recurrence",
+    "summary": "Count ordered ways to climb n steps using jumps of one or two.",
+    "decision": "Add counts one and two steps back, counting one empty route to zero",
+    "trap": "Seed zero ways at ground level and one at step one",
+    "why": "A direct two-step jump starts from the empty route. Omitting it loses every path beginning with two.",
+    "practiceDecision": true,
+    "preview": "How many routes reach the ground?",
+    "follow": {
+      "question": "If step order stops mattering, how many ways remain for n steps of size one or two?",
+      "correct": "floor(n/2) + 1",
+      "incorrect": "The same count as ordered paths for every n",
+      "reason": "Choose the number of twos. The remaining distance fixes the number of ones uniquely."
+    },
+    "code": "def solve(n):\n    a,b = 1,1\n    for _ in range(2,n+1):\n        a,b = b,a+b\n    return b",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(n):\n    a,b = 1,1\n    for _ in range(2,n+1):\n        a,b = ___\n    return b",
+      "correct": "b,a+b",
+      "incorrect": "a,a+b",
+      "reason": "The next recurrence needs yesterday’s total in the older slot. Keeping the initial value loses growth after a few steps."
+    },
+    "example": {
+      "input": [
+        5
+      ],
+      "expected": 8
+    }
+  },
+  {
+    "id": 72,
+    "slug": "edit-distance",
+    "title": "Edit Distance",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "LeetCode 75",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/edit-distance/",
+    "topic": "Dynamic programming",
+    "subpattern": "Prefix alignment",
+    "summary": "Minimize single-character insertions, deletions and replacements converting one string into another.",
+    "decision": "On mismatch add one to the best of above, left and diagonal prefix costs",
+    "trap": "Consider only above and left on mismatch",
+    "why": "Replacing a single differing character costs one. Inserting and deleting costs two.",
+    "practiceDecision": true,
+    "preview": "When does substitution beat deletion?",
+    "code": "def solve(a, b):\n    prev = list(range(len(b)+1))\n    for i,x in enumerate(a,1):\n        row = [i]\n        for j,y in enumerate(b,1):\n            row.append(prev[j-1] if x == y else 1+min(prev[j],prev[j-1],row[-1]))\n        prev = row\n    return prev[-1]",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(a, b):\n    prev = list(range(len(b)+1))\n    for i,x in enumerate(a,1):\n        row = [i]\n        for j,y in enumerate(b,1):\n            row.append(___ if x == y else 1+min(prev[j],prev[j-1],row[-1]))\n        prev = row\n    return prev[-1]",
+      "correct": "prev[j-1]",
+      "incorrect": "prev[j]",
+      "reason": "Matching symbols consume one position in both inputs at zero extra cost. The above cell consumes only one axis."
+    },
+    "example": {
+      "input": [
+        "horse",
+        "ros"
+      ],
+      "expected": 3
+    },
+    "follow": {
+      "question": "What edit cost initializes the table for an empty source and a target of length j?",
+      "correct": "j",
+      "incorrect": "Zero",
+      "reason": "Every missing character must be inserted. No replacement or deletion can create the initial length."
+    }
+  },
+  {
+    "id": 91,
+    "slug": "decode-ways",
+    "title": "Decode Ways",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Blind 75",
+      "Grind 169"
+    ],
+    "url": "https://leetcode.com/problems/decode-ways/",
+    "topic": "Dynamic programming",
+    "subpattern": "Rolling recurrence",
+    "summary": "Count decodings of a digit string using decimal codes 1 through 26 without leading zeros.",
+    "decision": "Add single-digit contributions for nonzero digits and pairs from 10 through 26",
+    "trap": "Reject the whole string whenever a zero appears",
+    "why": "Zero cannot stand alone but can finish 10 or 20. Each valid final token contributes its own prefix count.",
+    "practiceDecision": true,
+    "preview": "When can zero belong to a code?",
+    "follow": {
+      "question": "How should a leading zero affect the count of valid nonempty decodings?",
+      "correct": "It makes the count zero",
+      "incorrect": "It may combine with the following digit",
+      "reason": "Legal two-digit tokens begin with one or two. Zero cannot open either kind of token."
+    },
+    "code": "def solve(s):\n    a,b = 1,1\n    for i,c in enumerate(s):\n        ways = b if c != '0' else 0\n        if i and '10' <= s[i-1:i+1] <= '26': ways += a\n        a,b = b,ways\n    return b",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(s):\n    a,b = 1,1\n    for i,c in enumerate(s):\n        ways = b if c != '0' else 0\n        if i and ___: ways += a\n        a,b = b,ways\n    return b",
+      "correct": "'10' <= s[i-1:i+1] <= '26'",
+      "incorrect": "int(s[i-1:i+1]) <= 26",
+      "reason": "A pair starting in zero is not a token. Two fixed-width digits compare correctly against the legal interval."
+    },
+    "example": {
+      "input": [
+        "106"
+      ],
+      "expected": 1
+    }
+  },
+  {
+    "id": 97,
+    "slug": "interleaving-string",
+    "title": "Interleaving String",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Top Interview 150"
+    ],
+    "url": "https://leetcode.com/problems/interleaving-string/",
+    "topic": "Dynamic programming",
+    "subpattern": "Prefix alignment",
+    "summary": "Can two strings be interwoven into a target while preserving both internal orders and using all characters?",
+    "decision": "Track how many characters came from each source and allow either matching predecessor",
+    "trap": "Always take from the first source on a tie",
+    "why": "With sources a and ab, target aba requires the second source first. Prefix lengths determine the next target position.",
+    "practiceDecision": true,
+    "preview": "What if both strings match the next letter?",
+    "code": "def solve(a, b, t):\n    from functools import lru_cache\n    if len(a)+len(b) != len(t): return False\n    @lru_cache(None)\n    def f(i,j):\n        if i+j == len(t): return True\n        c = t[i+j]\n        return (i<len(a) and a[i]==c and f(i+1,j)) or (j<len(b) and b[j]==c and f(i,j+1))\n    return f(0,0)",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(a, b, t):\n    from functools import lru_cache\n    if len(a)+len(b) != len(t): return False\n    @lru_cache(None)\n    def f(i,j):\n        if i+j == len(t): return True\n        c = t[___]\n        return (i<len(a) and a[i]==c and f(i+1,j)) or (j<len(b) and b[j]==c and f(i,j+1))\n    return f(0,0)",
+      "correct": "i+j",
+      "incorrect": "max(i,j)",
+      "reason": "Every step consumes one source character and one target character. The consumed total is the sum of source offsets."
+    },
+    "example": {
+      "input": [
+        "ab",
+        "cd",
+        "abcd"
+      ],
+      "expected": true
+    },
+    "follow": {
+      "question": "When the target length differs from the two input lengths added together, what can be concluded?",
+      "correct": "Reject without constructing the table",
+      "incorrect": "Proceed because unmatched characters may be skipped",
+      "reason": "Interleaving consumes every character once. Skips would solve a different subsequence problem."
+    }
+  },
+  {
+    "id": 115,
+    "slug": "distinct-subsequences",
+    "title": "Distinct Subsequences",
+    "difficulty": "Hard",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/distinct-subsequences/",
+    "topic": "Dynamic programming",
+    "subpattern": "Prefix alignment",
+    "summary": "Count index selections in a source spelling a fixed target in order.",
+    "decision": "On equal final symbols add counts for using and skipping the source symbol",
+    "trap": "Always consume both matching symbols",
+    "why": "In aa targeting a, either occurrence works. Skipping a match can produce a distinct selection.",
+    "practiceDecision": true,
+    "preview": "Should equal letters always be consumed?",
+    "code": "def solve(s, t):\n    ways = [1]+[0]*len(t)\n    for c in s:\n        for j in range(len(t),0,-1):\n            if c == t[j-1]: ways[j] += ways[j-1]\n    return ways[-1]",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(s, t):\n    ways = [1]+[0]*len(t)\n    for c in s:\n        for j in ___:\n            if c == t[j-1]: ways[j] += ways[j-1]\n    return ways[-1]",
+      "correct": "range(len(t),0,-1)",
+      "incorrect": "range(1,len(t)+1)",
+      "reason": "Descending updates prevent the current source symbol from supplying two target positions in one pass."
+    },
+    "example": {
+      "input": [
+        "a",
+        "aa"
+      ],
+      "expected": 0
+    },
+    "follow": {
+      "question": "How many ways can any source produce an empty target by choosing positions?",
+      "correct": "One",
+      "incorrect": "Zero",
+      "reason": "The empty selection is one valid choice. It seeds the recurrence for matching the first target symbol."
+    }
+  },
+  {
+    "id": 118,
+    "slug": "pascals-triangle",
+    "title": "Pascal's Triangle",
+    "difficulty": "Easy",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/pascals-triangle/",
+    "topic": "Dynamic programming",
+    "subpattern": "Grid recurrence",
+    "summary": "Generate the first n rows of the triangle of binomial coefficients starting with one.",
+    "decision": "Set both edges to one and add the two parents for interior entries",
+    "trap": "Copy the larger adjacent parent into each interior entry",
+    "why": "Choosing a subset splits into including or excluding the newest element. Both disjoint counts contribute.",
+    "practiceDecision": true,
+    "preview": "How do adjacent parents build the next row?",
+    "code": "def solve(n):\n    rows = [[1]] if n else []\n    for i in range(1,n):\n        last = rows[-1]\n        rows.append([a+b for a,b in zip([0]+last,last+[0])])\n    return rows",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(n):\n    rows = [[1]] if n else []\n    for i in range(1,n):\n        last = rows[-1]\n        rows.append([a+b for a,b in ___])\n    return rows",
+      "correct": "zip([0]+last,last+[0])",
+      "incorrect": "zip(last+[0],last+[0])",
+      "reason": "Offset the two parent rows by one place. Padding on the same side doubles a single parent instead of combining neighbors."
+    },
+    "example": {
+      "input": [
+        3
+      ],
+      "expected": [
+        [
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          1
+        ]
+      ]
+    },
+    "follow": {
+      "question": "Why can generating n full rows never take only linear time in n?",
+      "correct": "The returned triangle contains n(n + 1)/2 entries",
+      "incorrect": "Only the final row counts toward the output",
+      "reason": "All rows are requested. Materializing their combined size already forces quadratic work."
+    }
+  },
+  {
+    "id": 119,
+    "slug": "pascals-triangle-ii",
+    "title": "Pascal's Triangle II",
+    "difficulty": "Easy",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/pascals-triangle-ii/",
+    "topic": "Dynamic programming",
+    "subpattern": "Grid recurrence",
+    "summary": "Compute row n of binomial coefficients using one array seeded with one at position zero.",
+    "decision": "Update positions from right to left by adding their left neighbor",
+    "trap": "Update left to right using the newly written neighbor",
+    "why": "Both summands must belong to the previous row. Descending order keeps the left source unchanged.",
+    "practiceDecision": true,
+    "preview": "Which direction preserves the old row?",
+    "follow": {
+      "question": "If only row n is needed, can the entire triangle be omitted?",
+      "correct": "Yes, one row updated in place suffices",
+      "incorrect": "No, every preceding row must remain accessible",
+      "reason": "The recurrence consults only the preceding row. Older rows no longer affect any update."
+    }
+  },
+  {
+    "id": 120,
+    "slug": "triangle",
+    "title": "Triangle",
+    "difficulty": "Medium",
+    "sources": [
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/triangle/",
+    "topic": "Dynamic programming",
+    "subpattern": "Grid recurrence",
+    "summary": "Minimize a top-to-bottom path through n triangular rows, moving to either adjacent child.",
+    "decision": "Work upward adding the cheaper child suffix to each cell",
+    "trap": "Descend by choosing the smaller immediate child",
+    "why": "An expensive child can lead to a cheap suffix. Bottom-up totals account for that future.",
+    "practiceDecision": true,
+    "preview": "Can a costly child lead to a cheap route?",
+    "code": "def solve(rows):\n    dp = rows[-1][:]\n    for row in rows[-2::-1]:\n        for j,x in enumerate(row):\n            dp[j] = x + min(dp[j],dp[j+1])\n    return dp[0]",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(rows):\n    dp = rows[-1][:]\n    for row in rows[-2::-1]:\n        for j,x in enumerate(row):\n            dp[j] = x + ___\n    return dp[0]",
+      "correct": "min(dp[j],dp[j+1])",
+      "incorrect": "min(dp)",
+      "reason": "Only two children are reachable. A global minimum may come from another branch or an already updated slot."
+    },
+    "example": {
+      "input": [
+        [
+          [
+            1
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            1,
+            9,
+            9
+          ]
+        ]
+      ],
+      "expected": 11
+    },
+    "follow": {
+      "question": "For n triangular rows, what space can a bottom-up solver use without modifying input?",
+      "correct": "O(n) working entries",
+      "incorrect": "Constant space by keeping only the smallest value in each row",
+      "reason": "Different parents need different adjacent child costs. The current frontier contains at most n positions."
+    }
+  },
+  {
+    "id": 123,
+    "slug": "best-time-to-buy-and-sell-stock-iii",
+    "title": "Best Time to Buy and Sell Stock III",
+    "difficulty": "Hard",
+    "sources": [
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iii/",
+    "topic": "Dynamic programming",
+    "subpattern": "State machines",
+    "summary": "Maximize profit from at most two nonoverlapping stock trades with one share at a time.",
+    "decision": "Track the best balance after each of two buys and sells",
+    "trap": "Lock in the best single trade before seeking a second",
+    "why": "For 1,5,2,8 the best single span blocks two profitable trades. Stage balances preserve both choices.",
+    "practiceDecision": true,
+    "preview": "Can the best single trade block two?",
+    "follow": {
+      "question": "If prices decline throughout, which completed-trade profit must remain feasible?",
+      "correct": "Zero",
+      "incorrect": "The least negative pair difference only",
+      "reason": "At most two trades permits making none. The initial cash state protects that choice."
+    }
+  },
+  {
+    "id": 132,
+    "slug": "palindrome-partitioning-ii",
+    "title": "Palindrome Partitioning II",
+    "difficulty": "Hard",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/palindrome-partitioning-ii/",
+    "topic": "Dynamic programming",
+    "subpattern": "Palindrome intervals",
+    "summary": "Minimize cuts splitting a nonempty string into palindromic pieces.",
+    "decision": "Precompute palindrome intervals and minimize over all palindromic final pieces",
+    "trap": "Always choose the longest palindromic prefix",
+    "why": "For aaba, a followed by aba beats aa followed by two singles. The best prefix cost depends on the cut.",
+    "practiceDecision": true,
+    "preview": "Which final piece minimizes cuts?",
+    "follow": {
+      "question": "If a table stores the minimum number of palindromic pieces for a nonempty prefix, how does that convert to cuts?",
+      "correct": "Subtract one from the piece count",
+      "incorrect": "Use the piece count directly",
+      "reason": "Cuts occur between pieces. A whole palindrome needs one piece and no cuts."
+    }
+  },
+  {
+    "id": 139,
+    "slug": "word-break",
+    "title": "Word Break",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Blind 75",
+      "Grind 169",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/word-break/",
+    "topic": "Dynamic programming",
+    "subpattern": "String segmentation",
+    "summary": "Decide if a string can be split entirely into reusable nonempty dictionary words.",
+    "decision": "Mark a prefix reachable if some reachable earlier cut leaves a dictionary word",
+    "trap": "Consume the longest available word each time",
+    "why": "With ab, a and bc, choosing ab strands c in abc. A reachable-prefix table retains the alternative.",
+    "practiceDecision": true,
+    "preview": "Can a long first word strand a suffix?",
+    "code": "def solve(s, words):\n    words = set(words)\n    ok = [True]+[False]*len(s)\n    for i in range(1,len(s)+1):\n        ok[i] = any(ok[j] and s[j:i] in words for j in range(i))\n    return ok[-1]",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(s, words):\n    words = set(words)\n    ok = [True]+[False]*len(s)\n    for i in range(1,len(s)+1):\n        ok[i] = any(___ for j in range(i))\n    return ok[-1]",
+      "correct": "ok[j] and s[j:i] in words",
+      "incorrect": "s[j:i] in words",
+      "reason": "A suffix word only completes a valid decomposition when all preceding text is also reachable."
+    },
+    "example": {
+      "input": [
+        "xcat",
+        [
+          "cat"
+        ]
+      ],
+      "expected": false
+    },
+    "follow": {
+      "question": "For n text characters and maximum word length L, what expected bound covers trying up to L cuts per position using fresh substring copies and hashes?",
+      "correct": "O(nL²)",
+      "incorrect": "O(nL) including copying",
+      "reason": "A position can try lengths one through L. Their total copied length is quadratic in L."
+    }
+  },
+  {
+    "id": 140,
+    "slug": "word-break-ii",
+    "title": "Word Break II",
+    "difficulty": "Hard",
+    "sources": [
+      "NeetCode 250"
+    ],
+    "url": "https://leetcode.com/problems/word-break-ii/",
+    "topic": "Dynamic programming",
+    "subpattern": "String segmentation",
+    "summary": "List every complete decomposition of a string into nonempty dictionary words.",
+    "decision": "Cache all valid continuations for each suffix",
+    "trap": "Cache one successful continuation per suffix",
+    "why": "A prefix can attach to many different valid endings. Keeping only one solves existence but loses sentences.",
+    "practiceDecision": true,
+    "preview": "Can a suffix have multiple valid endings?",
+    "follow": {
+      "question": "If S returned sentences contain C characters in total, what cost is unavoidable when materializing them?",
+      "correct": "Ω(C)",
+      "incorrect": "O(S) regardless of sentence length",
+      "reason": "A compact search graph does not avoid writing each returned character."
+    }
+  },
+  {
+    "id": 152,
+    "slug": "maximum-product-subarray",
+    "title": "Maximum Product Subarray",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Blind 75",
+      "Grind 169",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/maximum-product-subarray/",
+    "topic": "Dynamic programming",
+    "subpattern": "Rolling recurrence",
+    "summary": "Find the largest product of a nonempty contiguous range of signed numbers.",
+    "decision": "Track the minimum and maximum products ending at each position",
+    "trap": "Keep only the maximum ending product",
+    "why": "A negative multiplier turns the most negative product into the largest positive candidate. Also consider restarting.",
+    "practiceDecision": true,
+    "preview": "Can a negative product become the best?",
+    "follow": {
+      "question": "What role does zero play in maximum-product scanning?",
+      "correct": "It can be the optimum and separates nonzero products",
+      "incorrect": "It can simply be removed before processing",
+      "reason": "Removing zero would connect entries that were never contiguous. Zero also beats any negative singleton."
+    },
+    "code": "def solve(a):\n    hi = lo = best = a[0]\n    for x in a[1:]:\n        options = [x,x*hi,x*lo]\n        hi,lo = max(options),min(options)\n        best = max(best,hi)\n    return best",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(a):\n    hi = lo = best = a[0]\n    for x in a[1:]:\n        options = ___\n        hi,lo = max(options),min(options)\n        best = max(best,hi)\n    return best",
+      "correct": "[x,x*hi,x*lo]",
+      "incorrect": "[x*hi,x*lo]",
+      "reason": "Starting fresh matters after zero or a bad prefix. Every product ending here either starts here or extends a previous one."
+    },
+    "example": {
+      "input": [
+        [
+          0,
+          3,
+          -1
+        ]
+      ],
+      "expected": 3
+    }
+  },
+  {
+    "id": 188,
+    "slug": "best-time-to-buy-and-sell-stock-iv",
+    "title": "Best Time to Buy and Sell Stock IV",
+    "difficulty": "Hard",
+    "sources": [
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iv/",
+    "topic": "Dynamic programming",
+    "subpattern": "State machines",
+    "summary": "Maximize profit on a price series with at most k completed trades and one share at a time.",
+    "decision": "Track holding and cash states for each trade budget",
+    "trap": "Keep only the best cash and holding balance across all budgets",
+    "why": "A lower balance with trades remaining may win later. Budget changes future feasible actions.",
+    "practiceDecision": true,
+    "preview": "When does remaining trade budget matter?",
+    "follow": {
+      "question": "With n trading days, when can the trade limit be dropped under no fees or rest rules?",
+      "correct": "When k is at least floor(n/2)",
+      "incorrect": "Whenever k exceeds one",
+      "reason": "A profitable nonoverlapping trade can be represented by a distinct buy and sell day. At most half as many full profitable runs are needed."
+    }
+  },
+  {
+    "id": 198,
+    "slug": "house-robber",
+    "title": "House Robber",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Blind 75",
+      "Grind 169",
+      "LeetCode 75",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/house-robber/",
+    "topic": "Dynamic programming",
+    "subpattern": "Rolling recurrence",
+    "summary": "Maximize the sum of nonadjacent rewards along a line.",
+    "decision": "Compare skipping with taking plus the optimum two places back",
+    "trap": "Always choose the largest remaining reward and discard its neighbors",
+    "why": "In 5,8,5 both ends together win. A prefix recurrence preserves both compatible choices.",
+    "practiceDecision": false,
+    "reviews": [
+      {
+        "id": "house-robber-2",
+        "level": 1,
+        "kind": "Recurrence",
+        "preview": "Which earlier shifts can fund today’s choice?",
+        "prompt": "A freelancer may take any set of paid shifts on a line of days, except consecutive days. Each day has one positive fee. Let best(i) be the maximum earned through day i, with zero before day 1. If day i is taken, what do you add to its fee?",
+        "answers": [
+          "best(i − 2)",
+          "best(i − 1)",
+          "Only the fee on day i − 2"
+        ],
+        "reasons": [
+          "Yesterday is forbidden. Every feasible schedule through two days ago is compatible, including one that skips that day.",
+          "That optimum may include yesterday and violate the rest rule.",
+          "Several earlier nonadjacent shifts may contribute, and the day two days ago may be worth skipping."
+        ]
+      },
+      {
+        "id": "house-robber-3",
+        "level": 2,
+        "kind": "Space",
+        "preview": "Can the shift planner forget old totals?",
+        "prompt": "For n daily fees, maximize payment without working consecutive days. Only the amount is needed. Each new optimum is the larger of skipping today or adding today’s fee to the optimum two days back. Which summary of earlier days suffices in a single forward pass?",
+        "answers": [
+          "The two most recent prefix optima",
+          "Only the most recent optimum",
+          "The best total and the largest individual fee"
+        ],
+        "reasons": [
+          "Compute the new total before dropping the older one. No future transition refers to earlier prefixes, so storage is constant.",
+          "Prefixes [5, 8] and [1, 8] both give 8. Appending 5 yields different optima because the older values differ.",
+          "Those same two prefixes share both summaries yet have different compatible earnings for tomorrow."
+        ]
+      }
+    ],
+    "preview": "Which earlier rewards remain compatible?",
+    "follow": {
+      "question": "If the selected positions must be reconstructed, what does a simple forward two-total implementation lack?",
+      "correct": "The history of take-or-skip decisions",
+      "incorrect": "The final maximum amount",
+      "reason": "Rolling values compute the amount but overwrite earlier choices. Retain decisions or recompute for reconstruction."
+    },
+    "code": "def solve(a):\n    older = best = 0\n    for x in a:\n        older,best = best,max(best,older+x)\n    return best",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(a):\n    older = best = 0\n    for x in a:\n        older,best = best,___\n    return best",
+      "correct": "max(best,older+x)",
+      "incorrect": "max(older,best+x)",
+      "reason": "Taking x must bypass the adjacent position. The most recent optimum may already include it."
+    },
+    "example": {
+      "input": [
+        [
+          2,
+          9,
+          3
+        ]
+      ],
+      "expected": 9
+    }
+  },
+  {
+    "id": 213,
+    "slug": "house-robber-ii",
+    "title": "House Robber II",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Blind 75",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/house-robber-ii/",
+    "topic": "Dynamic programming",
+    "subpattern": "Rolling recurrence",
+    "summary": "Select maximum nonadjacent rewards on a ring of at least three positions.",
+    "decision": "Solve twice, excluding one endpoint of the linearization each time",
+    "trap": "Exclude the cheaper endpoint permanently",
+    "why": "For 5,1,100,6 the cheaper endpoint pairs with 100. Every valid plan omits some endpoint but either may be optimal.",
+    "practiceDecision": false,
+    "reviews": [
+      {
+        "id": "house-robber-ring",
+        "level": 3,
+        "kind": "Reduction",
+        "preview": "What if the first and last shifts clash?",
+        "prompt": "A repeating roster has n ≥ 3 days with nonnegative fees. Pick days of maximum total fee with no adjacent days, including the last and first as neighbors. A linear solver handles any ordinary contiguous segment. Which two runs suffice?",
+        "answers": [
+          "Exclude the first day in one run and the last in the other, then take the maximum",
+          "Always exclude the cheaper endpoint, then solve once",
+          "Solve the line and drop the cheaper endpoint if both were selected"
+        ],
+        "reasons": [
+          "Every valid selection omits at least one endpoint. Each reduced segment removes the wraparound conflict, and overlap between the two cases is harmless.",
+          "For [5, 1, 100, 6], keeping 5 permits 100. Excluding 5 sacrifices the best pair.",
+          "For [6, 5, 5, 6] the line picks both ends. Dropping one yields 6, while reoptimizing yields 11."
+        ]
+      }
+    ],
+    "preview": "What if first and last rewards conflict?",
+    "follow": {
+      "question": "What special case is needed when applying the two-segment ring reduction to a single nonnegative reward?",
+      "correct": "Return that reward",
+      "incorrect": "Solve the two empty excluded segments and return zero",
+      "reason": "The sole position does not compete with a distinct neighbor. Excluding it in every case loses a legal choice."
+    },
+    "code": "def solve(a):\n    def line(nums):\n        old = best = 0\n        for x in nums: old,best = best,max(best,old+x)\n        return best\n    if len(a)==1: return a[0]\n    return max(line(a[1:]),line(a[:-1]))",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(a):\n    def line(nums):\n        old = best = 0\n        for x in nums: old,best = best,max(best,old+x)\n        return best\n    if len(a)==1: return a[0]\n    return ___",
+      "correct": "max(line(a[1:]),line(a[:-1]))",
+      "incorrect": "max(line(a[1:]),line(a[:-2]))",
+      "reason": "Excluding the last should still allow its predecessor. Removing both can discard the best partner for the first reward."
+    },
+    "example": {
+      "input": [
+        [
+          5,
+          1,
+          9,
+          2
+        ]
+      ],
+      "expected": 14
+    }
+  },
+  {
+    "id": 221,
+    "slug": "maximal-square",
+    "title": "Maximal Square",
+    "difficulty": "Medium",
+    "sources": [
+      "Grind 169",
+      "Top Interview 150"
+    ],
+    "url": "https://leetcode.com/problems/maximal-square/",
+    "topic": "Dynamic programming",
+    "subpattern": "Grid recurrence",
+    "summary": "Find the largest all-one square in a binary matrix.",
+    "decision": "At a one extend the minimum square side from above, left and upper left",
+    "trap": "Use only the smaller of above and left plus one",
+    "why": "A missing upper-left corner breaks the larger square even when both adjacent cells are one.",
+    "practiceDecision": true,
+    "preview": "Why check a square’s diagonal corner?",
+    "follow": {
+      "question": "If a DP cell stores the largest all-one square side ending there, what must be returned for an area query?",
+      "correct": "The square of the maximum stored side",
+      "incorrect": "The sum of all stored sides",
+      "reason": "Squaring converts one side into area. Summing sides counts square occurrences instead."
+    }
+  },
+  {
+    "id": 279,
+    "slug": "perfect-squares",
+    "title": "Perfect Squares",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250"
+    ],
+    "url": "https://leetcode.com/problems/perfect-squares/",
+    "topic": "Dynamic programming",
+    "subpattern": "Knapsack",
+    "summary": "Minimize the number of positive perfect squares summing to n with reuse.",
+    "decision": "Minimize over every possible final square plus the optimum remainder",
+    "trap": "Repeatedly subtract the largest fitting square",
+    "why": "For 12 three fours beat nine and three ones. The largest square can leave an inefficient remainder.",
+    "practiceDecision": true,
+    "preview": "Does taking the largest square work?",
+    "follow": {
+      "question": "For each amount through n, test all positive squares no larger than that amount. What is the total number of tests?",
+      "correct": "Θ(n√n)",
+      "incorrect": "Θ(n log n)",
+      "reason": "Even the upper half of the amounts each permit proportionally to √n candidate squares."
+    }
+  },
+  {
+    "id": 300,
+    "slug": "longest-increasing-subsequence",
+    "title": "Longest Increasing Subsequence",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Blind 75",
+      "Grind 169",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/longest-increasing-subsequence/",
+    "topic": "Dynamic programming",
+    "subpattern": "Subsequence endpoints",
+    "summary": "Find the length of a strictly increasing subsequence in unsorted data.",
+    "decision": "Replace the first tail at least as large as the incoming value",
+    "trap": "Replace only the first strictly larger tail",
+    "why": "Equal values cannot extend a strict subsequence. A smaller tail of the same length leaves more future options.",
+    "practiceDecision": true,
+    "preview": "Should equal values extend a rising run?",
+    "code": "def solve(a):\n    from bisect import bisect_left,bisect_right\n    tails = []\n    for x in a:\n        i = bisect_left(tails,x)\n        if i == len(tails): tails.append(x)\n        else: tails[i] = x\n    return len(tails)",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(a):\n    from bisect import bisect_left,bisect_right\n    tails = []\n    for x in a:\n        i = ___\n        if i == len(tails): tails.append(x)\n        else: tails[i] = x\n    return len(tails)",
+      "correct": "bisect_left(tails,x)",
+      "incorrect": "bisect_right(tails,x)",
+      "reason": "An equal tail must be replaced rather than extended. The right boundary implements nondecreasing subsequences."
+    },
+    "example": {
+      "input": [
+        [
+          2,
+          2,
+          2
+        ]
+      ],
+      "expected": 1
+    },
+    "follow": {
+      "question": "Can the final array of minimal tails always be returned as an actual longest subsequence?",
+      "correct": "No, its entries may come from incompatible positions",
+      "incorrect": "Yes, sorted tails imply correct input order",
+      "reason": "For 3,5,1 the tails become 1,5, but 1 occurred after 5. Reconstruction requires predecessor history."
+    }
+  },
+  {
+    "id": 309,
+    "slug": "best-time-to-buy-and-sell-stock-with-cooldown",
+    "title": "Best Time to Buy and Sell Stock with Cooldown",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/",
+    "topic": "Dynamic programming",
+    "subpattern": "State machines",
+    "summary": "Maximize trading profit with one share at a time and a mandatory rest day after each sale.",
+    "decision": "Allow a purchase only from cash already available before yesterday’s sale",
+    "trap": "Use yesterday’s best cash directly for buying",
+    "why": "That cash may come from selling yesterday. A separate rest state enforces the forbidden day.",
+    "practiceDecision": true,
+    "preview": "When is cash available after a sale?",
+    "follow": {
+      "question": "Can a single purchase be held across multiple days without triggering the cooldown?",
+      "correct": "Yes, only selling starts the rest period",
+      "incorrect": "No, the cooldown begins after buying",
+      "reason": "Continuing to hold is an independent transition. The restriction applies to repurchasing after a completed sale."
+    }
+  },
+  {
+    "id": 312,
+    "slug": "burst-balloons",
+    "title": "Burst Balloons",
+    "difficulty": "Hard",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/burst-balloons/",
+    "topic": "Dynamic programming",
+    "subpattern": "Interval recurrence",
+    "summary": "Removing a balloon earns its value times its current neighbors, with outside value one. Maximize total reward.",
+    "decision": "Choose the last removal inside each interval with fixed outside neighbors",
+    "trap": "Choose the first removal and treat both remaining halves as independent",
+    "why": "Early removal makes the halves adjacent. A final removal keeps the separator intact while both subproblems are solved.",
+    "practiceDecision": true,
+    "preview": "Which balloon should be considered last?",
+    "follow": {
+      "question": "What numbers should pad the outer ends of the balloon array under the outside-neighbor rule?",
+      "correct": "One at each end",
+      "incorrect": "Zero at each end",
+      "reason": "An absent neighbor contributes the multiplicative identity. Zero would suppress rewards for boundary removals."
+    }
+  },
+  {
+    "id": 322,
+    "slug": "coin-change",
+    "title": "Coin Change",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Blind 75",
+      "Grind 169",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/coin-change/",
+    "topic": "Dynamic programming",
+    "subpattern": "Knapsack",
+    "summary": "Minimize coins needed for a positive amount with unlimited positive denominations.",
+    "decision": "Try each possible last coin against a reachable smaller amount",
+    "trap": "Take the largest fitting coin repeatedly",
+    "why": "With 1,3,4 and amount 6 two threes beat 4 plus two ones. Every valid payment has some last coin.",
+    "practiceDecision": true,
+    "preview": "Why might the largest coin fail?",
+    "code": "def solve(coins, amount):\n    dp = [0]+[amount+1]*amount\n    for v in range(1,amount+1):\n        for c in coins:\n            if c <= v: dp[v] = min(dp[v],dp[v-c]+1)\n    return dp[-1] if dp[-1]<=amount else -1",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(coins, amount):\n    dp = [0]+[amount+1]*amount\n    for v in range(1,amount+1):\n        for c in coins:\n            if ___: dp[v] = min(dp[v],dp[v-c]+1)\n    return dp[-1] if dp[-1]<=amount else -1",
+      "correct": "c <= v",
+      "incorrect": "c < v",
+      "reason": "Taking a coin worth exactly the remaining amount uses the zero-amount base case. Strict comparison prevents every first transition."
+    },
+    "example": {
+      "input": [
+        [
+          2,
+          3
+        ],
+        6
+      ],
+      "expected": 2
+    },
+    "follow": {
+      "question": "What sentinel can safely represent an unreachable amount A using positive integer coin values?",
+      "correct": "A + 1",
+      "incorrect": "Zero",
+      "reason": "Even all unit coins use at most A coins. Zero is a genuine optimum for the empty amount and would corrupt minimum comparisons."
+    }
+  },
+  {
+    "id": 329,
+    "slug": "longest-increasing-path-in-a-matrix",
+    "title": "Longest Increasing Path in a Matrix",
+    "difficulty": "Hard",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Grind 169"
+    ],
+    "url": "https://leetcode.com/problems/longest-increasing-path-in-a-matrix/",
+    "topic": "Dynamic programming",
+    "subpattern": "Memoized paths",
+    "summary": "Find the longest strictly increasing orthogonal path in a numeric grid.",
+    "decision": "Cache longest remaining length by starting cell",
+    "trap": "Permanently skip a cell reached from any previous start",
+    "why": "Strict increases prevent cycles. Many starts can reuse the same suffix length and need its value.",
+    "practiceDecision": true,
+    "preview": "Can two increasing paths reuse a suffix?",
+    "follow": {
+      "question": "Why would allowing equal-height moves invalidate a cell-only recursive memo without cycle handling?",
+      "correct": "Two equal neighbors could refer back to each other",
+      "incorrect": "A grid has no possible cycles",
+      "reason": "Strict values supplied a topological order. Equal moves remove that guarantee and a simple-path version needs additional history."
+    }
+  },
+  {
+    "id": 343,
+    "slug": "integer-break",
+    "title": "Integer Break",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250"
+    ],
+    "url": "https://leetcode.com/problems/integer-break/",
+    "topic": "Dynamic programming",
+    "subpattern": "Knapsack",
+    "summary": "Split an integer n ≥ 2 into at least two positive integers for maximum product.",
+    "decision": "Try each first part and allow the remainder either whole or further split",
+    "trap": "Force every remainder above one to split again",
+    "why": "A remainder of three is better intact than as one times two. Only the original number must split.",
+    "practiceDecision": true,
+    "preview": "When should a factor stay whole?",
+    "follow": {
+      "question": "Why is the direct split DP quadratic for target n?",
+      "correct": "Each smaller total tests linearly many first parts",
+      "incorrect": "Every split recursively re-solves all smaller totals from scratch",
+      "reason": "Memoized totals are reused. The remaining work sums the candidate counts over all totals."
+    }
+  },
+  {
+    "id": 368,
+    "slug": "largest-divisible-subset",
+    "title": "Largest Divisible Subset",
+    "difficulty": "Medium",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/largest-divisible-subset/",
+    "topic": "Dynamic programming",
+    "subpattern": "Subsequence endpoints",
+    "summary": "Find a largest subset of distinct positive integers where either value divides the other in every pair.",
+    "decision": "Sort and extend the best chain ending at each divisor, storing predecessors",
+    "trap": "Append every value divisible by the smallest value",
+    "why": "Two multiples of one divisor need not divide each other. Divisibility along a chain is transitive.",
+    "practiceDecision": true,
+    "preview": "Do two multiples form a divisible chain?",
+    "follow": {
+      "question": "What extra information supports returning the actual divisor chain from per-index lengths?",
+      "correct": "One predecessor for each improved length",
+      "incorrect": "Only the largest final length",
+      "reason": "Following chosen predecessor links reconstructs compatible values. Length alone does not identify them."
+    }
+  },
+  {
+    "id": 377,
+    "slug": "combination-sum-iv",
+    "title": "Combination Sum IV",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "Grind 169"
+    ],
+    "url": "https://leetcode.com/problems/combination-sum-iv/",
+    "topic": "Dynamic programming",
+    "subpattern": "Knapsack",
+    "summary": "Count ordered sequences of reusable positive numbers summing to a target.",
+    "decision": "Process totals upward and try every possible last number inside each total",
+    "trap": "Process each number once as the outer loop over increasing totals",
+    "why": "A fixed number order counts multisets. Ending with 1 or 2 gives distinct sequences even with the same values.",
+    "practiceDecision": true,
+    "preview": "Does reversing two choices count again?",
+    "follow": {
+      "question": "Why does allowing a reusable zero break the finite count of ordered sequences for a reachable target?",
+      "correct": "Arbitrarily many zero choices can be inserted",
+      "incorrect": "Zero can appear only as the last item",
+      "reason": "Zero leaves the remaining target unchanged and can be repeated without bound. Positivity ensures progress."
+    }
+  },
+  {
+    "id": 416,
+    "slug": "partition-equal-subset-sum",
+    "title": "Partition Equal Subset Sum",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Grind 169",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/partition-equal-subset-sum/",
+    "topic": "Dynamic programming",
+    "subpattern": "Knapsack",
+    "summary": "Partition positive integers into two groups with equal sums.",
+    "decision": "For even total update reachable sums downward once per item toward half the total",
+    "trap": "Update sums upward for each single-use item",
+    "why": "Upward updates can reuse the current item. The complementary group automatically has equal sum when half is reachable.",
+    "practiceDecision": true,
+    "reviews": [
+      {
+        "id": "partition-equal-subset-sum-half",
+        "level": 1,
+        "kind": "Reduction",
+        "preview": "When can two shipments weigh the same?",
+        "prompt": "Partition all positive integer package weights into two groups of equal total weight. No package may be split. Let S be total weight. Which condition is necessary and sufficient?",
+        "answers": [
+          "S is even and some subset sums to S/2",
+          "S is even and no package exceeds S/2",
+          "A sorted prefix totals S/2"
+        ],
+        "reasons": [
+          "The unchosen packages automatically sum to the remaining half. Conversely any equal partition supplies such a subset.",
+          "For [2, 2, 2] both tests pass but no subset totals 3.",
+          "The two groups need not be contiguous in sorted order. With [1, 2, 3, 4], pair 1 with 4."
+        ]
+      },
+      {
+        "id": "partition-equal-subset-sum-direction",
+        "level": 2,
+        "kind": "Invariant",
+        "preview": "How do you keep one coupon from counting twice?",
+        "prompt": "For integer target T, let can[s] mean that processed positive coupons can total s. Initially only zero is reachable. For a new single-use coupon worth x ≤ T, update can[s] in place using can[s − x]. Which order preserves single use?",
+        "answers": [
+          "Visit T down to x",
+          "Visit x up to T",
+          "Visit only sums that were already reachable"
+        ],
+        "reasons": [
+          "The smaller source entry has not yet changed for this coupon. Each transition reads the previous round.",
+          "With one coupon of 3, reaching 3 could immediately create 6. This solves the reusable version.",
+          "The task needs new reachable destinations. Starting with zero alone would never create a positive destination."
+        ]
+      },
+      {
+        "id": "partition-equal-subset-sum-scale",
+        "level": 3,
+        "kind": "Complexity",
+        "preview": "What if the target has twelve digits?",
+        "prompt": "There are 36 single-use positive integer vouchers, each at most 10¹². Decide whether some subset totals 10¹². You can store about a million machine-word sums and cannot enumerate all 2³⁶ subsets. Which approach gives a predictable bound within that storage?",
+        "answers": [
+          "Split into halves, store one half’s sorted subset sums and binary search complements from the other",
+          "Allocate a Boolean bit for each total up to the target",
+          "Keep every attainable sum at most the target in a hash set"
+        ],
+        "reasons": [
+          "Each half has only 2¹⁸ subsets. Any solution splits into two complementary sums. Sorting and searching depend on voucher count, not target magnitude.",
+          "Even packed bits require about 125 GB. The usual target-based DP is impractical at this scale.",
+          "Distinct sums can still grow exponentially. The first 36 powers of two all fit below this target."
+        ]
+      }
+    ],
+    "preview": "Can one coupon reach a target twice?",
+    "code": "def solve(a):\n    s = sum(a)\n    if s%2: return False\n    t = s//2\n    can = [True]+[False]*t\n    for x in a:\n        for i in range(t,x-1,-1): can[i] = can[i] or can[i-x]\n    return can[t]",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(a):\n    s = sum(a)\n    if s%2: return False\n    t = s//2\n    can = [True]+[False]*t\n    for x in a:\n        for i in ___: can[i] = can[i] or can[i-x]\n    return can[t]",
+      "correct": "range(t,x-1,-1)",
+      "incorrect": "range(x,t+1)",
+      "reason": "Descending targets read the previous item layer. Ascending targets can manufacture multiple copies of the current item."
+    },
+    "example": {
+      "input": [
+        [
+          1,
+          2,
+          5
+        ]
+      ],
+      "expected": false
+    },
+    "follow": {
+      "question": "If n numbers total S, why is a half-sum reachability DP called pseudopolynomial?",
+      "correct": "Its running time scales with the numeric value S",
+      "incorrect": "Its running time depends only on the number of input bits in S",
+      "reason": "A value encoded with b bits can be exponential in b. Iterating through all totals can therefore be expensive."
+    }
+  },
+  {
+    "id": 494,
+    "slug": "target-sum",
+    "title": "Target Sum",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/target-sum/",
+    "topic": "Dynamic programming",
+    "subpattern": "Knapsack",
+    "summary": "Assign each nonnegative integer a plus or minus sign to hit a target and count assignments.",
+    "decision": "Carry counts of ways reaching each total into a new layer",
+    "trap": "Keep only a set of reachable totals",
+    "why": "Different sign choices can reach the same total. A zero doubles the number of assignments without changing reachability.",
+    "practiceDecision": true,
+    "preview": "How do signed zeros affect counts?",
+    "code": "def solve(a, target):\n    from collections import Counter\n    ways = Counter({0:1})\n    for x in a:\n        new = Counter()\n        for s,count in ways.items():\n            new[s+x] += count\n            new[s-x] += count\n        ways = new\n    return ways[target]",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(a, target):\n    from collections import Counter\n    ways = Counter({0:1})\n    for x in a:\n        new = Counter()\n        for s,count in ways.items():\n            new[s+x] += count\n            ___\n        ways = new\n    return ways[target]",
+      "correct": "new[s-x] += count",
+      "incorrect": "new[s-x] = count",
+      "reason": "Different assignments can land on one total. Zero in particular sends both signs to the same key, so both contributions must accumulate."
+    },
+    "example": {
+      "input": [
+        [
+          0,
+          1
+        ],
+        1
+      ],
+      "expected": 2
+    },
+    "follow": {
+      "question": "If all input values sum to S and the target is T, what sum must the positive-sign group achieve?",
+      "correct": "Half of S + T",
+      "incorrect": "S − T",
+      "reason": "Writing P for the positive group gives P − (S − P) = T. An odd numerator makes a solution impossible."
+    }
+  },
+  {
+    "id": 509,
+    "slug": "fibonacci-number",
+    "title": "Fibonacci Number",
+    "difficulty": "Easy",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/fibonacci-number/",
+    "topic": "Dynamic programming",
+    "subpattern": "Rolling recurrence",
+    "summary": "Compute term n of the sequence starting 0,1 with each later term the preceding two summed.",
+    "decision": "Roll two previous terms forward together",
+    "trap": "Keep only the last term and its index as the next addend",
+    "why": "The recurrence needs the previous value, not its position. Both old values must survive until the sum is formed.",
+    "practiceDecision": true,
+    "preview": "How many past terms must survive?",
+    "follow": {
+      "question": "For very large n with exact integers, why is counting only the number of additions incomplete?",
+      "correct": "The bit length of the terms grows with n",
+      "incorrect": "The term count becomes exponential even with rolling updates",
+      "reason": "Rolling computation performs linearly many additions. Individual additions cease to be constant cost as numbers grow."
+    }
+  },
+  {
+    "id": 516,
+    "slug": "longest-palindromic-subsequence",
+    "title": "Longest Palindromic Subsequence",
+    "difficulty": "Medium",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/longest-palindromic-subsequence/",
+    "topic": "Dynamic programming",
+    "subpattern": "Interval recurrence",
+    "summary": "Find a longest palindromic subsequence length, allowing deletions.",
+    "decision": "For unequal ends take the better result from dropping either endpoint",
+    "trap": "Drop both mismatched ends together",
+    "why": "Only one endpoint must be excluded. In aab dropping b retains both As.",
+    "practiceDecision": true,
+    "preview": "Can a palindrome skip mismatches?",
+    "follow": {
+      "question": "What base value should a one-character interval carry?",
+      "correct": "One",
+      "incorrect": "Zero",
+      "reason": "A single symbol already mirrors itself. Zero belongs to an empty interval."
+    }
+  },
+  {
+    "id": 518,
+    "slug": "coin-change-ii",
+    "title": "Coin Change II",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/coin-change-ii/",
+    "topic": "Dynamic programming",
+    "subpattern": "Knapsack",
+    "summary": "Count combinations of reusable distinct positive denominations reaching an amount, ignoring order.",
+    "decision": "Process coins outside and amounts upward inside",
+    "trap": "Process amounts outside and try every last coin",
+    "why": "A fixed coin order creates each multiset once. Choosing the last coin separately counts permutations.",
+    "practiceDecision": true,
+    "preview": "When does coin order stop mattering?",
+    "code": "def solve(coins, amount):\n    ways = [1]+[0]*amount\n    for c in coins:\n        for v in range(c,amount+1): ways[v] += ways[v-c]\n    return ways[amount]",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(coins, amount):\n    ways = [1]+[0]*amount\n    for c in coins:\n        for v in ___: ways[v] += ways[v-c]\n    return ways[amount]",
+      "correct": "range(c,amount+1)",
+      "incorrect": "range(amount,c-1,-1)",
+      "reason": "Rising amounts allow the same coin to participate again. Descending amounts enforce single use instead."
+    },
+    "example": {
+      "input": [
+        [
+          2
+        ],
+        4
+      ],
+      "expected": 1
+    },
+    "follow": {
+      "question": "What number of combinations should initialize amount zero with no coins processed?",
+      "correct": "One",
+      "incorrect": "Zero",
+      "reason": "Choosing nothing forms the empty multiset once. Subsequent additions build on that identity."
+    }
+  },
+  {
+    "id": 583,
+    "slug": "delete-operation-for-two-strings",
+    "title": "Delete Operation for Two Strings",
+    "difficulty": "Medium",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/delete-operation-for-two-strings/",
+    "topic": "Dynamic programming",
+    "subpattern": "Prefix alignment",
+    "summary": "Minimize deletions from two strings until they become equal.",
+    "decision": "Preserve a longest common subsequence and delete everything else",
+    "trap": "Preserve only a longest common substring",
+    "why": "Deletions can close gaps. Each matched character saves a deletion from both strings.",
+    "practiceDecision": true,
+    "preview": "Which letters survive two deletion plans?",
+    "follow": {
+      "question": "If the longest common subsequence length is L for strings of lengths m and n, how many deletions suffice?",
+      "correct": "m + n − 2L",
+      "incorrect": "m + n − L",
+      "reason": "Each retained match saves one character in each input. Delete only the unmatched positions from both."
+    }
+  },
+  {
+    "id": 647,
+    "slug": "palindromic-substrings",
+    "title": "Palindromic Substrings",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Blind 75"
+    ],
+    "url": "https://leetcode.com/problems/palindromic-substrings/",
+    "topic": "Dynamic programming",
+    "subpattern": "Palindrome intervals",
+    "summary": "Count palindromic substrings by position, including repeats.",
+    "decision": "Expand around both odd and even centers and count each successful expansion",
+    "trap": "Count only the longest palindrome at each center",
+    "why": "Nested shorter radii are distinct substrings. Each has one unique center and radius.",
+    "practiceDecision": true,
+    "preview": "How many palindromes share a center?",
+    "follow": {
+      "question": "If every character is identical, how quickly can the number of palindromic substrings grow with length n?",
+      "correct": "Quadratically",
+      "incorrect": "Linearly",
+      "reason": "Every pair of interval boundaries gives a palindrome. The count reaches n(n + 1)/2 even though only n odd centers exist."
+    }
+  },
+  {
+    "id": 673,
+    "slug": "number-of-longest-increasing-subsequence",
+    "title": "Number of Longest Increasing Subsequence",
+    "difficulty": "Medium",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/number-of-longest-increasing-subsequence/",
+    "topic": "Dynamic programming",
+    "subpattern": "Subsequence endpoints",
+    "summary": "Count longest strictly increasing subsequences by index choice.",
+    "decision": "Store length and count per endpoint, summing counts only on equal best extensions",
+    "trap": "Keep just the smallest possible tail per length",
+    "why": "One best tail preserves achievable length but loses distinct paths ending at other values.",
+    "practiceDecision": true,
+    "preview": "Can different subsequences share a tail?",
+    "follow": {
+      "question": "When a new predecessor gives a strictly longer subsequence than all previous predecessors, what happens to the count?",
+      "correct": "Replace it with that predecessor’s count",
+      "incorrect": "Add it to every shorter count",
+      "reason": "Only optimal lengths contribute. Addition is reserved for tied best lengths."
+    }
+  },
+  {
+    "id": 714,
+    "slug": "best-time-to-buy-and-sell-stock-with-transaction-fee",
+    "title": "Best Time to Buy and Sell Stock with Transaction Fee",
+    "difficulty": "Medium",
+    "sources": [
+      "LeetCode 75",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-transaction-fee/",
+    "topic": "Dynamic programming",
+    "subpattern": "State machines",
+    "summary": "Trade one share at a time with unlimited transactions and a fixed fee per completed trade.",
+    "decision": "Update cash and holding states charging the fee once on sale",
+    "trap": "Take every positive daily gain after separately deducting a fee",
+    "why": "Holding across multiple rises may pay only one fee. Splitting the run can destroy a profitable trade.",
+    "practiceDecision": true,
+    "preview": "When is a trading fee charged?",
+    "follow": {
+      "question": "Can the fee be charged on purchase instead of sale when only final cash with no holdings matters?",
+      "correct": "Yes, if charged exactly once per completed transaction",
+      "incorrect": "No, the two accounting conventions must yield different final profits",
+      "reason": "Each completed transaction has one purchase and one sale. Moving its single fee changes intermediate balances only."
+    }
+  },
+  {
+    "id": 746,
+    "slug": "min-cost-climbing-stairs",
+    "title": "Min Cost Climbing Stairs",
+    "difficulty": "Easy",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "LeetCode 75"
+    ],
+    "url": "https://leetcode.com/problems/min-cost-climbing-stairs/",
+    "topic": "Dynamic programming",
+    "subpattern": "Rolling recurrence",
+    "summary": "Pay each landed stair’s cost, starting at stair zero or one and moving one or two steps to the free top.",
+    "decision": "Minimize the two possible final paid landing totals",
+    "trap": "Require stepping on the last priced stair",
+    "why": "The penultimate stair can jump over the final cost. The top itself charges nothing.",
+    "practiceDecision": true,
+    "preview": "Can the last priced step be skipped?",
+    "follow": {
+      "question": "With exactly two priced steps and permission to start on either, which initial cost is avoidable?",
+      "correct": "The larger cost, by starting on the cheaper step and jumping to the top",
+      "incorrect": "Neither cost",
+      "reason": "Starting at the first permits a two-step jump. Starting at the second permits a one-step jump."
+    }
+  },
+  {
+    "id": 790,
+    "slug": "domino-and-tromino-tiling",
+    "title": "Domino and Tromino Tiling",
+    "difficulty": "Medium",
+    "sources": [
+      "LeetCode 75"
+    ],
+    "url": "https://leetcode.com/problems/domino-and-tromino-tiling/",
+    "topic": "Dynamic programming",
+    "subpattern": "State machines",
+    "summary": "Tile a two-row board of width n using dominoes and L-shaped trominoes.",
+    "decision": "Track complete prefixes and prefixes missing one corner",
+    "trap": "Count only transitions appending a vertical or two horizontal dominoes",
+    "why": "A tromino can create a staggered frontier later repaired by another piece. Full rectangles alone miss those transitions.",
+    "practiceDecision": true,
+    "preview": "What happens when a tile leaves a gap?",
+    "follow": {
+      "question": "When can top-gap and bottom-gap tiling states share one count by symmetry?",
+      "correct": "When the two rows and allowed tiles are reflection symmetric",
+      "incorrect": "Even if only the top row contains blocked cells",
+      "reason": "Reflecting a partial tiling must preserve legality. Asymmetric obstacles break the correspondence."
+    }
+  },
+  {
+    "id": 877,
+    "slug": "stone-game",
+    "title": "Stone Game",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250"
+    ],
+    "url": "https://leetcode.com/problems/stone-game/",
+    "topic": "Dynamic programming",
+    "subpattern": "Optimal play",
+    "summary": "Two players take either end of a row of piles, maximizing their own total. Determine the first player’s optimal score advantage.",
+    "decision": "Maximize the chosen pile minus the opponent’s best remaining advantage",
+    "trap": "Take whichever exposed pile is larger",
+    "why": "A move may expose a huge pile. Subtracting the opponent’s optimal reply accounts for alternating roles.",
+    "practiceDecision": true,
+    "preview": "Can the larger end lose the game?",
+    "follow": {
+      "question": "How many different remaining rows can arise from n piles when only endpoints are removed?",
+      "correct": "O(n²) contiguous intervals",
+      "incorrect": "All 2ⁿ subsets can remain",
+      "reason": "Every move trims one boundary. A pair of indices determines the remaining game regardless of history."
+    }
+  },
+  {
+    "id": 918,
+    "slug": "maximum-sum-circular-subarray",
+    "title": "Maximum Sum Circular Subarray",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "Top Interview 150"
+    ],
+    "url": "https://leetcode.com/problems/maximum-sum-circular-subarray/",
+    "topic": "Dynamic programming",
+    "subpattern": "Rolling recurrence",
+    "summary": "Maximize a nonempty contiguous sum on a circular array using each index at most once.",
+    "decision": "Compare the ordinary best with total minus minimum block, guarding against an empty complement",
+    "trap": "Always allow total minus the minimum block",
+    "why": "When all entries are negative the minimum can be the entire array. Its zero-length complement is illegal.",
+    "practiceDecision": true,
+    "preview": "Can a wraparound segment be empty?",
+    "follow": {
+      "question": "How can an optimal circular segment using both endpoints be represented on the original line?",
+      "correct": "As everything except an interior contiguous gap",
+      "incorrect": "As two independently chosen maximum subarrays anywhere",
+      "reason": "A wrapped segment consists of a prefix and suffix. Its excluded middle must be one contiguous interval."
+    },
+    "code": "def solve(a):\n    hi = lo = best = worst = a[0]\n    for x in a[1:]:\n        hi,lo = max(x,hi+x),min(x,lo+x)\n        best,worst = max(best,hi),min(worst,lo)\n    return best if best < 0 else max(best,sum(a)-worst)",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(a):\n    hi = lo = best = worst = a[0]\n    for x in a[1:]:\n        hi,lo = max(x,hi+x),min(x,lo+x)\n        best,worst = max(best,hi),min(worst,lo)\n    return best if ___ else max(best,sum(a)-worst)",
+      "correct": "best < 0",
+      "incorrect": "sum(a) < 0",
+      "reason": "A negative total can coexist with profitable endpoints. Only an entirely negative array requires excluding the empty complement in this comparison."
+    },
+    "example": {
+      "input": [
+        [
+          3,
+          -10,
+          4
+        ]
+      ],
+      "expected": 7
+    }
+  },
+  {
+    "id": 931,
+    "slug": "minimum-falling-path-sum",
+    "title": "Minimum Falling Path Sum",
+    "difficulty": "Medium",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/minimum-falling-path-sum/",
+    "topic": "Dynamic programming",
+    "subpattern": "Grid recurrence",
+    "summary": "Find the cheapest top-to-bottom path with each row step moving at most one column.",
+    "decision": "Add each cell to the minimum valid predecessor among three nearby columns",
+    "trap": "Use the global minimum from the previous row",
+    "why": "A distant column may be unreachable in one step. Only local predecessors satisfy the move limit.",
+    "practiceDecision": true,
+    "preview": "Which columns can reach a falling cell?",
+    "follow": {
+      "question": "What boundary value should replace a missing diagonal predecessor during minimization?",
+      "correct": "Positive infinity",
+      "incorrect": "Zero",
+      "reason": "A nonexistent move must never win, including when every real predecessor has positive cost."
+    }
+  },
+  {
+    "id": 978,
+    "slug": "longest-turbulent-subarray",
+    "title": "Longest Turbulent Subarray",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250"
+    ],
+    "url": "https://leetcode.com/problems/longest-turbulent-subarray/",
+    "topic": "Dynamic programming",
+    "subpattern": "Rolling recurrence",
+    "summary": "Find a longest contiguous stretch whose adjacent comparisons alternate strictly up and down.",
+    "decision": "Extend on a sign flip, reset to length two for a repeated strict direction and one for equality",
+    "trap": "Allow equal adjacent values to continue the run",
+    "why": "Equality supplies no direction. A strict pair can restart a stretch even when the previous comparison pointed the same way.",
+    "practiceDecision": true,
+    "preview": "Does equality break an alternating run?",
+    "follow": {
+      "question": "How should a single-element nonempty input be handled when no comparison exists?",
+      "correct": "It forms a valid length-one stretch",
+      "incorrect": "It has no valid stretch",
+      "reason": "No neighboring comparisons contradict the alternation condition for one element."
+    }
+  },
+  {
+    "id": 1043,
+    "slug": "partition-array-for-maximum-sum",
+    "title": "Partition Array for Maximum Sum",
+    "difficulty": "Medium",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/partition-array-for-maximum-sum/",
+    "topic": "Dynamic programming",
+    "subpattern": "Knapsack",
+    "summary": "Partition a positive array into blocks of length at most k. Replace every block by its maximum repeated throughout and maximize the sum.",
+    "decision": "Try every last block length and add its length times maximum to the preceding optimum",
+    "trap": "Always take blocks of length k from the left",
+    "why": "Shortening a block may place a large value in a more profitable following block. Boundaries interact.",
+    "practiceDecision": true,
+    "preview": "Can a shorter block improve a partition?",
+    "follow": {
+      "question": "When extending a candidate final block from length one up to k, how can its maximum be maintained in constant work per extension?",
+      "correct": "Compare its current maximum with the newly included value",
+      "incorrect": "Compare the newly included value only with its adjacent neighbor",
+      "reason": "A previous maximum may lie deep inside the block. Carrying it forward avoids rescanning every candidate."
+    }
+  },
+  {
+    "id": 1048,
+    "slug": "longest-string-chain",
+    "title": "Longest String Chain",
+    "difficulty": "Medium",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/longest-string-chain/",
+    "topic": "Dynamic programming",
+    "subpattern": "String segmentation",
+    "summary": "Find the longest word chain where each step inserts exactly one character anywhere.",
+    "decision": "Process words by length and test every one-character deletion as a predecessor",
+    "trap": "Test only prefixes one character shorter",
+    "why": "The added character could be internal. All possible predecessors are already processed by increasing length.",
+    "practiceDecision": true,
+    "preview": "Which deletion reveals a word predecessor?",
+    "follow": {
+      "question": "For n words of maximum length L, what expected upper bound covers all one-deletion candidates after sorting if strings are copied?",
+      "correct": "O(nL²)",
+      "incorrect": "O(nL)",
+      "reason": "There are up to L deletion positions. Constructing each shorter key costs up to L characters."
+    }
+  },
+  {
+    "id": 1049,
+    "slug": "last-stone-weight-ii",
+    "title": "Last Stone Weight II",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/last-stone-weight-ii/",
+    "topic": "Dynamic programming",
+    "subpattern": "Knapsack",
+    "summary": "Choose pairs of positive stones to replace by their absolute difference until at most one remains. Minimize the residual.",
+    "decision": "Seek a subset sum closest to half the total from below",
+    "trap": "Always smash the two largest remaining stones",
+    "why": "Differences correspond to opposing signed groups. For 8,7,6,5,4 the groups 8+7 and 6+5+4 balance, while largest-first leaves 2.",
+    "practiceDecision": true,
+    "preview": "Can stone collisions mimic a partition?",
+    "follow": {
+      "question": "For total weight S and chosen lighter group sum x, how is the final group imbalance computed?",
+      "correct": "S − 2x",
+      "incorrect": "S − x",
+      "reason": "The heavier group weighs S minus x. Subtract the lighter group again to measure the residual."
+    }
+  },
+  {
+    "id": 1092,
+    "slug": "shortest-common-supersequence",
+    "title": "Shortest Common Supersequence",
+    "difficulty": "Hard",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/shortest-common-supersequence/",
+    "topic": "Dynamic programming",
+    "subpattern": "Prefix alignment",
+    "summary": "Construct a shortest string containing both inputs as subsequences.",
+    "decision": "Merge unmatched runs around a longest common subsequence, emitting shared symbols once",
+    "trap": "Append one input after removing every symbol occurring in the other",
+    "why": "Order and multiplicity constrain sharing. Each aligned match saves one character in the merged result.",
+    "practiceDecision": true,
+    "preview": "Which letters can two strings share?",
+    "follow": {
+      "question": "For input lengths m and n with longest common subsequence length L, what is the shortest common supersequence length?",
+      "correct": "m + n − L",
+      "incorrect": "m + n − 2L",
+      "reason": "Shared characters occur once in the merged output. Each match saves exactly one duplicated position."
+    }
+  },
+  {
+    "id": 1137,
+    "slug": "n-th-tribonacci-number",
+    "title": "N-th Tribonacci Number",
+    "difficulty": "Easy",
+    "sources": [
+      "NeetCode 250",
+      "LeetCode 75"
+    ],
+    "url": "https://leetcode.com/problems/n-th-tribonacci-number/",
+    "topic": "Dynamic programming",
+    "subpattern": "Rolling recurrence",
+    "summary": "Compute term n of a sequence starting 0,1,1 whose next term sums the previous three.",
+    "decision": "Shift three old values only after computing the next term",
+    "trap": "Replace the oldest term before summing the window",
+    "why": "Each update needs the outgoing value one final time. Premature overwrite changes the recurrence.",
+    "practiceDecision": true,
+    "preview": "How many terms drive the next value?",
+    "follow": {
+      "question": "For computing only the final term with fixed-size arithmetic, how many previous terms must the direct recurrence retain?",
+      "correct": "Three",
+      "incorrect": "All earlier terms",
+      "reason": "Older terms have no direct role once the newest three are known."
+    }
+  },
+  {
+    "id": 1140,
+    "slug": "stone-game-ii",
+    "title": "Stone Game II",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250"
+    ],
+    "url": "https://leetcode.com/problems/stone-game-ii/",
+    "topic": "Dynamic programming",
+    "subpattern": "Optimal play",
+    "summary": "Players alternately take one through twice M leading piles, updating M to the larger of M and the number taken. Initially M is one. Maximize first-player stones.",
+    "decision": "Cache by remaining position and M, subtracting the opponent’s best from the suffix total",
+    "trap": "Cache only by remaining position",
+    "why": "The same suffix can offer different legal move counts. M changes both immediate choices and future replies.",
+    "practiceDecision": true,
+    "preview": "Can identical piles offer different moves?",
+    "follow": {
+      "question": "When may the current player take all remaining positive piles immediately?",
+      "correct": "When the remaining count is at most twice M",
+      "incorrect": "Only when exactly M piles remain",
+      "reason": "All legal pile values are positive, so taking every remaining stone achieves the largest attainable suffix reward."
+    }
+  },
+  {
+    "id": 1143,
+    "slug": "longest-common-subsequence",
+    "title": "Longest Common Subsequence",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Blind 75",
+      "LeetCode 75",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/longest-common-subsequence/",
+    "topic": "Dynamic programming",
+    "subpattern": "Prefix alignment",
+    "summary": "Find the longest common subsequence length of two strings with gaps allowed.",
+    "decision": "On unequal final characters drop one from either input and keep the better result",
+    "trap": "On mismatch reset the length to zero",
+    "why": "Resetting requires contiguity. A subsequence can retain earlier matches across gaps.",
+    "practiceDecision": true,
+    "reviews": [
+      {
+        "id": "longest-common-subsequence-gaps",
+        "level": 1,
+        "kind": "Modeling",
+        "preview": "Can matching events have gaps?",
+        "prompt": "Two event logs contain repeated labels. Find the longest sequence appearing in both in the same order, allowing unrelated events between matches. Which model preserves exactly those rules?",
+        "answers": [
+          "Longest common subsequence",
+          "Longest common contiguous block",
+          "Intersection of label frequencies"
+        ],
+        "reasons": [
+          "Deleting any events from each log preserves order and permits gaps. Each matched occurrence is consumed once.",
+          "A, X, B and A, B can match both A and B only by skipping X.",
+          "A, B and B, A share both labels but cannot match them both in order."
+        ]
+      },
+      {
+        "id": "longest-common-subsequence-skip",
+        "level": 2,
+        "kind": "Recurrence",
+        "preview": "Which mismatch can a log alignment skip?",
+        "prompt": "D(i,j) is the longest common subsequence length for the first i events of log A and first j events of log B. Gaps are allowed. If both prefixes are nonempty and their last labels differ, which recurrence is always correct?",
+        "answers": [
+          "max(D(i − 1,j), D(i,j − 1))",
+          "D(i − 1,j − 1)",
+          "1 + D(i − 1,j − 1)"
+        ],
+        "reasons": [
+          "Both final events cannot participate together. At least one must be skipped, and either shorter solution is legal in the original prefixes.",
+          "Dropping both may lose a match. For A B and A, only B needs to be skipped.",
+          "This awards a point for a mismatch. Different labels cannot extend a common sequence."
+        ]
+      },
+      {
+        "id": "longest-common-subsequence-diagonal",
+        "level": 3,
+        "kind": "Implementation",
+        "preview": "Which value disappears in a one-row DP?",
+        "prompt": "Compute longest common subsequence length with one array. Rows and columns represent prefix lengths of two strings. Before a row starts, dp[j] holds the previous row’s answer for column j. Scan left to right. A match needs the old diagonal plus one, and a mismatch takes the larger of left and above. What must be saved before overwriting dp[j]?",
+        "answers": [
+          "Its old value, as the diagonal for column j + 1",
+          "Its new value, as the next diagonal",
+          "Only dp[j + 1] from the old row"
+        ],
+        "reasons": [
+          "The next cell needs the previous row at j. Read that value before assignment and carry it forward, starting each row with diagonal zero.",
+          "That value already includes the current row’s symbol. Using it diagonally may match one occurrence twice.",
+          "That is the next cell’s above value. It stays available anyway, while the needed old dp[j] disappears."
+        ]
+      }
+    ],
+    "preview": "What survives a mismatch in two logs?",
+    "code": "def solve(a, b):\n    prev = [0]*(len(b)+1)\n    for x in a:\n        row = [0]\n        for j,y in enumerate(b,1):\n            row.append(prev[j-1]+1 if x==y else max(prev[j],row[-1]))\n        prev = row\n    return prev[-1]",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(a, b):\n    prev = [0]*(len(b)+1)\n    for x in a:\n        row = [0]\n        for j,y in enumerate(b,1):\n            row.append(prev[j-1]+1 if x==y else ___)\n        prev = row\n    return prev[-1]",
+      "correct": "max(prev[j],row[-1])",
+      "incorrect": "max(prev[j],prev[j-1])",
+      "reason": "Skipping a character of the second string stays in the current row. The diagonal could lose a match already made by this row."
+    },
+    "example": {
+      "input": [
+        "ab",
+        "abc"
+      ],
+      "expected": 2
+    },
+    "follow": {
+      "question": "If only the length is required for strings of sizes m and n, which memory bound is achievable with rolling rows?",
+      "correct": "O(min(m,n) + 1)",
+      "incorrect": "A full m by n table is required",
+      "reason": "The recurrence needs only the current row and its predecessor. Put the shorter sequence across columns."
+    }
+  },
+  {
+    "id": 1277,
+    "slug": "count-square-submatrices-with-all-ones",
+    "title": "Count Square Submatrices with All Ones",
+    "difficulty": "Medium",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/count-square-submatrices-with-all-ones/",
+    "topic": "Dynamic programming",
+    "subpattern": "Grid recurrence",
+    "summary": "Count every all-one square of every side length in a binary matrix.",
+    "decision": "Sum the largest valid square side ending at each bottom-right corner",
+    "trap": "Count only one square per positive corner",
+    "why": "A maximum side of s certifies exactly s nested squares at that corner. Each square has one such corner.",
+    "practiceDecision": true,
+    "preview": "How many squares end at one corner?",
+    "follow": {
+      "question": "What is the total number of all-one squares on a full 2 by 2 grid intended to illustrate?",
+      "correct": "Four unit squares and one larger square both contribute",
+      "incorrect": "Only the four smallest squares contribute",
+      "reason": "The largest side at the bottom right contributes both a unit and a larger square. Every size participates."
+    }
+  },
+  {
+    "id": 1312,
+    "slug": "minimum-insertion-steps-to-make-a-string-palindrome",
+    "title": "Minimum Insertion Steps to Make a String Palindrome",
+    "difficulty": "Hard",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/minimum-insertion-steps-to-make-a-string-palindrome/",
+    "topic": "Dynamic programming",
+    "subpattern": "Interval recurrence",
+    "summary": "Minimize single-character insertions needed to turn a string into a palindrome.",
+    "decision": "Subtract the longest palindromic subsequence length from the original length",
+    "trap": "Subtract the longest palindromic substring length",
+    "why": "Existing mirrored characters can be separated by gaps. Each unmatched original character needs one inserted partner.",
+    "practiceDecision": true,
+    "preview": "What can stay when making a palindrome?",
+    "follow": {
+      "question": "What insertion cost belongs to a one-character interval?",
+      "correct": "Zero",
+      "incorrect": "One",
+      "reason": "A single character already satisfies symmetry. No missing partner is required for the center."
+    }
+  },
+  {
+    "id": 1406,
+    "slug": "stone-game-iii",
+    "title": "Stone Game III",
+    "difficulty": "Hard",
+    "sources": [
+      "NeetCode 250"
+    ],
+    "url": "https://leetcode.com/problems/stone-game-iii/",
+    "topic": "Dynamic programming",
+    "subpattern": "Optimal play",
+    "summary": "Players take one through three leading stones with signed scores until none remain. Determine the winner.",
+    "decision": "Maximize the sum taken minus the next player’s optimal suffix advantage",
+    "trap": "Allow taking zero stones when every move loses points",
+    "why": "Passing is illegal. Even a negative best difference must be retained when all choices lose.",
+    "practiceDecision": true,
+    "preview": "Can a player skip a negative move?",
+    "follow": {
+      "question": "What does a zero optimal difference at the initial state mean?",
+      "correct": "Both players end with equal scores",
+      "incorrect": "No stones can be taken",
+      "reason": "A nonempty game can end in a tie. The difference records relative scores, not remaining moves."
+    }
+  },
+  {
+    "id": 1463,
+    "slug": "cherry-pickup-ii",
+    "title": "Cherry Pickup II",
+    "difficulty": "Hard",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/cherry-pickup-ii/",
+    "topic": "Dynamic programming",
+    "subpattern": "Grid recurrence",
+    "summary": "Two robots descend a grid from opposite top corners, shifting at most one column per row. Shared rewards count once. Maximize total.",
+    "decision": "Cache by row and both columns, counting a shared cell once",
+    "trap": "Optimize each robot independently and subtract duplicate rewards afterward",
+    "why": "A route can change to avoid wasted overlap. Joint positions capture the value of coordination.",
+    "practiceDecision": true,
+    "preview": "Can two robots collect one reward twice?",
+    "follow": {
+      "question": "On R rows and C columns, what time covers all pairs of robot columns per row with at most nine joint transitions each?",
+      "correct": "O(RC²)",
+      "incorrect": "O(RC)",
+      "reason": "Two independent column positions form a product state. Nine moves per state is a constant."
+    }
+  },
+  {
+    "id": 1547,
+    "slug": "minimum-cost-to-cut-a-stick",
+    "title": "Minimum Cost to Cut a Stick",
+    "difficulty": "Hard",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/minimum-cost-to-cut-a-stick/",
+    "topic": "Dynamic programming",
+    "subpattern": "Interval recurrence",
+    "summary": "Each required cut costs the current stick segment’s length. Choose an order minimizing total cost.",
+    "decision": "Choose the first cut in each bounded segment then optimize the two sides independently",
+    "trap": "Always cut nearest the midpoint",
+    "why": "Cut locations can cluster unevenly. The first cut fixes both new boundaries, and trying every split accounts for future costs.",
+    "practiceDecision": true,
+    "preview": "Which cut determines future costs?",
+    "follow": {
+      "question": "For c internal cuts, after sorting, what worst-case time does trying every first cut in every bounded interval take?",
+      "correct": "Θ(c³)",
+      "incorrect": "Θ(c²)",
+      "reason": "There are quadratic boundary pairs and linearly many candidate first cuts in long segments."
+    }
+  },
+  {
+    "id": 2707,
+    "slug": "extra-characters-in-a-string",
+    "title": "Extra Characters in a String",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250"
+    ],
+    "url": "https://leetcode.com/problems/extra-characters-in-a-string/",
+    "topic": "Dynamic programming",
+    "subpattern": "String segmentation",
+    "summary": "Minimize uncovered characters when selecting disjoint dictionary words in a string.",
+    "decision": "Compare skipping one character at cost one with taking each fitting word at no added cost",
+    "trap": "Commit the longest matching word whenever possible",
+    "why": "A shorter word can unlock a better suffix. Prefix or suffix costs preserve that alternative.",
+    "practiceDecision": true,
+    "preview": "When should one letter remain uncovered?",
+    "follow": {
+      "question": "What should the cost be for an empty suffix when minimizing uncovered characters?",
+      "correct": "Zero",
+      "incorrect": "One for terminating the last word",
+      "reason": "An empty suffix contains no uncovered character. Word boundaries carry no additional cost."
+    }
+  }
+]

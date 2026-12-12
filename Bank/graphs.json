@@ -1,0 +1,1030 @@
+[
+  {
+    "id": 126,
+    "slug": "word-ladder-ii",
+    "title": "Word Ladder II",
+    "difficulty": "Hard",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/word-ladder-ii/",
+    "topic": "Graphs",
+    "subpattern": "Shortest unweighted paths",
+    "summary": "Return every shortest one-letter transformation between words using a dictionary.",
+    "decision": "Record all predecessor edges reaching a word at its minimum depth",
+    "trap": "Keep only the first parent of every discovered word",
+    "why": "Different shortest routes can merge. Keeping all same-depth parents yields a directed acyclic reconstruction graph.",
+    "practiceDecision": true,
+    "preview": "How do two shortest routes share an end?",
+    "follow": {
+      "question": "If P shortest routes each contain L words, what storage is required just to return every route as word references?",
+      "correct": "Θ(PL)",
+      "incorrect": "Θ(L) even for many routes",
+      "reason": "Shared predecessor data may compress the search. Explicit output still lists every word on each route."
+    }
+  },
+  {
+    "id": 127,
+    "slug": "word-ladder",
+    "title": "Word Ladder",
+    "difficulty": "Hard",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Grind 169",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/word-ladder/",
+    "topic": "Graphs",
+    "subpattern": "Shortest unweighted paths",
+    "summary": "Find the fewest single-letter changes between equal-length words through an allowed lowercase dictionary.",
+    "decision": "Explore one-change neighbors in distance layers",
+    "trap": "Always change a letter to its target value",
+    "why": "A legal detour may temporarily break an already correct letter. Equal edge costs make first discovery optimal.",
+    "practiceDecision": true,
+    "preview": "Can a word change move away from its goal?",
+    "follow": {
+      "question": "If the ladder length counts words rather than edits, what length belongs to a route using d edits?",
+      "correct": "d + 1",
+      "incorrect": "d",
+      "reason": "The starting word counts before any transformation. Every edit contributes one more word."
+    }
+  },
+  {
+    "id": 130,
+    "slug": "surrounded-regions",
+    "title": "Surrounded Regions",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/surrounded-regions/",
+    "topic": "Graphs",
+    "subpattern": "Flood fill",
+    "summary": "Flip open grid cells to blocked unless connected orthogonally to an open boundary cell.",
+    "decision": "Mark all open cells reachable from the boundary before flipping others",
+    "trap": "Preserve only open cells directly touching the boundary",
+    "why": "A winding corridor can connect distant cells to safety. Reachability is transitive.",
+    "practiceDecision": true,
+    "preview": "Can a winding corridor reach safety?",
+    "follow": {
+      "question": "Should an open corner cell be protected if both interior neighbors are blocked?",
+      "correct": "Yes, it is already on the boundary",
+      "incorrect": "No, a path must contain at least one move",
+      "reason": "Boundary contact is sufficient. The protection search includes its starting cells."
+    }
+  },
+  {
+    "id": 133,
+    "slug": "clone-graph",
+    "title": "Clone Graph",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Blind 75",
+      "Grind 169",
+      "Top Interview 150"
+    ],
+    "url": "https://leetcode.com/problems/clone-graph/",
+    "topic": "Graphs",
+    "subpattern": "Reachability",
+    "summary": "Deep-copy a connected undirected graph with cycles.",
+    "decision": "Register each clone by original identity before copying neighbors",
+    "trap": "Register a clone only after finishing all neighbors",
+    "why": "A back edge may revisit a node still under construction. An early mapping both stops recursion and preserves shared references.",
+    "practiceDecision": true,
+    "preview": "When is a graph clone safe to revisit?",
+    "follow": {
+      "question": "How many distinct new node objects does a correct clone of a V-vertex connected graph require?",
+      "correct": "Exactly V",
+      "incorrect": "One per traversed edge",
+      "reason": "Multiple incoming edges must converge on the same cloned identity. A per-edge clone would split shared vertices."
+    }
+  },
+  {
+    "id": 200,
+    "slug": "number-of-islands",
+    "title": "Number of Islands",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Blind 75",
+      "Grind 169",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/number-of-islands/",
+    "topic": "Graphs",
+    "subpattern": "Flood fill",
+    "summary": "Count orthogonally connected groups of land in a binary grid.",
+    "decision": "Start a traversal only at unvisited land and consume its entire component",
+    "trap": "Count land cells lacking land immediately above and left",
+    "why": "Two apparent starts can join in a later row. Flooding follows every connection before counting another group.",
+    "practiceDecision": true,
+    "preview": "When are two land patches connected?",
+    "follow": {
+      "question": "How do diagonal-only land contacts affect the count under four-direction movement?",
+      "correct": "They remain separate absent another connection",
+      "incorrect": "A shared corner always joins components",
+      "reason": "The permitted moves change exactly one coordinate by one. A diagonal changes both."
+    }
+  },
+  {
+    "id": 207,
+    "slug": "course-schedule",
+    "title": "Course Schedule",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Blind 75",
+      "Grind 169",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/course-schedule/",
+    "topic": "Graphs",
+    "subpattern": "Topological order",
+    "summary": "Decide whether every course can finish under directed prerequisite constraints.",
+    "decision": "Remove zero-indegree courses until exhausted and compare processed count with total",
+    "trap": "Check that at least one course initially has no prerequisite",
+    "why": "A disconnected cycle can coexist with a free course. A remaining blocked set contains a cycle.",
+    "practiceDecision": true,
+    "reviews": [
+      {
+        "id": "course-schedule-ready",
+        "level": 1,
+        "kind": "Construction",
+        "preview": "Which builds can start immediately?",
+        "prompt": "A project has n build steps and directed edges u → v meaning u must finish before v starts. All prerequisites are mandatory. With unlimited workers and no completed steps, which steps can start immediately?",
+        "answers": [
+          "Every step with zero incoming edges",
+          "Every step with zero outgoing edges",
+          "One step per connected group, ignoring edge directions"
+        ],
+        "reasons": [
+          "Incoming edges count blockers. Isolated steps also qualify, since nothing must finish before them.",
+          "These steps have no dependents but can still require many inputs.",
+          "Two independent libraries may both feed the same final build and can start together."
+        ]
+      },
+      {
+        "id": "course-schedule-blocked",
+        "level": 2,
+        "kind": "Diagnosis",
+        "preview": "Are all blocked tasks part of a cycle?",
+        "prompt": "Repeatedly remove tasks with no unfinished prerequisites from a finite dependency graph. When no more are ready, some tasks remain. What must be true about that remainder?",
+        "answers": [
+          "It contains a directed cycle and may include downstream tasks",
+          "Every remaining task belongs to a cycle",
+          "A missing starting task in a disconnected acyclic component could explain it"
+        ],
+        "reasons": [
+          "Every remaining task has a remaining predecessor. Following predecessors must repeat a node. A task waiting on that cycle can also be stranded.",
+          "If A and B require one another and C requires B, C remains without a path back to B.",
+          "Every finite nonempty acyclic component has a source, which this process would remove."
+        ]
+      }
+    ],
+    "preview": "When is a prerequisite truly cleared?",
+    "code": "def solve(n, pairs):\n    from collections import deque\n    adj = [[] for _ in range(n)]\n    d = [0]*n\n    for v,u in pairs:\n        adj[u].append(v)\n        d[v] += 1\n    q = deque(i for i in range(n) if d[i]==0)\n    done = 0\n    while q:\n        u = q.popleft()\n        done += 1\n        for v in adj[u]:\n            d[v] -= 1\n            if d[v] == 0: q.append(v)\n    return done == n",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(n, pairs):\n    from collections import deque\n    adj = [[] for _ in range(n)]\n    d = [0]*n\n    for v,u in pairs:\n        adj[u].append(v)\n        d[v] += 1\n    q = deque(i for i in range(n) if d[i]==0)\n    done = 0\n    while q:\n        u = q.popleft()\n        done += 1\n        for v in adj[u]:\n            d[v] -= 1\n            if ___: q.append(v)\n    return done == n",
+      "correct": "d[v] == 0",
+      "incorrect": "d[v] <= 1",
+      "reason": "A course with one outstanding blocker is still unavailable. Releasing it early can enqueue it twice when the final blocker clears."
+    },
+    "example": {
+      "input": [
+        3,
+        [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      ],
+      "expected": true
+    },
+    "follow": {
+      "question": "Do isolated courses affect how many nodes must be counted for a successful schedule?",
+      "correct": "Yes, each is immediately ready and must be counted",
+      "incorrect": "No, omit every course absent from the edges",
+      "reason": "The vertex list includes courses with no prerequisites or dependents. They still require a place in the schedule."
+    }
+  },
+  {
+    "id": 210,
+    "slug": "course-schedule-ii",
+    "title": "Course Schedule II",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Grind 169",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/course-schedule-ii/",
+    "topic": "Graphs",
+    "subpattern": "Topological order",
+    "summary": "Return a valid ordering of courses given all mandatory prerequisites, or indicate impossibility.",
+    "decision": "Release a dependent only once its final incoming edge disappears",
+    "trap": "Release it when the first prerequisite finishes",
+    "why": "Every prerequisite must precede it. A remaining count records outstanding requirements.",
+    "practiceDecision": false,
+    "reviews": [
+      {
+        "id": "course-schedule-deadline",
+        "level": 3,
+        "kind": "Critical",
+        "preview": "When can a build with many inputs finish?",
+        "prompt": "Build steps form a directed acyclic graph. Each step runs once for a fixed duration, begins only after all direct prerequisites finish, and has unlimited parallel workers available. In topological order, how do you compute the earliest finish of a step with prerequisites?",
+        "answers": [
+          "Its duration plus the maximum prerequisite finish",
+          "Its duration plus the sum of prerequisite finishes",
+          "Its duration plus the finish of the prerequisite with the longest individual duration"
+        ],
+        "reasons": [
+          "The latest prerequisite sets a lower bound on start time. Unlimited workers allow starting immediately then, attaining that bound.",
+          "Parallel branches may overlap and share earlier work. Summing counts that time more than once.",
+          "A short prerequisite at the end of a long chain can finish after a long independent task."
+        ]
+      }
+    ],
+    "preview": "What makes a course ready to schedule?",
+    "follow": {
+      "question": "If two courses are simultaneously ready, which must be scheduled first when any valid order is allowed?",
+      "correct": "Either one",
+      "incorrect": "The one with more dependents is mandatory",
+      "reason": "Neither has an unmet dependency. Choosing among ready vertices can change the resulting order without making it invalid."
+    }
+  },
+  {
+    "id": 310,
+    "slug": "minimum-height-trees",
+    "title": "Minimum Height Trees",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "Grind 169"
+    ],
+    "url": "https://leetcode.com/problems/minimum-height-trees/",
+    "topic": "Graphs",
+    "subpattern": "Topological order",
+    "summary": "Find all roots minimizing height in an undirected tree.",
+    "decision": "Remove whole leaf layers until at most two nodes remain",
+    "trap": "Choose vertices with highest degree",
+    "why": "The center lies halfway along a longest path. Layer removal shortens both ends equally, while a high-degree hub may be off center.",
+    "practiceDecision": true,
+    "preview": "Where should a tree be rooted?",
+    "follow": {
+      "question": "Why handle one- and two-vertex trees before another leaf-removal round?",
+      "correct": "Both sizes already consist entirely of centers",
+      "incorrect": "They cannot have valid roots",
+      "reason": "A singleton is its own center. Two adjacent vertices have equal minimum height, and removing both would lose the answer."
+    }
+  },
+  {
+    "id": 399,
+    "slug": "evaluate-division",
+    "title": "Evaluate Division",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "LeetCode 75",
+      "Top Interview 150"
+    ],
+    "url": "https://leetcode.com/problems/evaluate-division/",
+    "topic": "Graphs",
+    "subpattern": "Reachability",
+    "summary": "Given consistent nonzero ratios between named variables, answer one ratio query through intermediate variables.",
+    "decision": "Add reciprocal edges and multiply weights along a connecting path",
+    "trap": "Follow only edges in the supplied direction",
+    "why": "Knowing a divided by b also determines b divided by a. Products telescope as intermediate variables cancel.",
+    "practiceDecision": true,
+    "preview": "Can a ratio path run backward?",
+    "follow": {
+      "question": "What should a ratio query x divided by x return when x never appeared and the contract reports unknown variables as undefined?",
+      "correct": "Undefined",
+      "incorrect": "One unconditionally",
+      "reason": "Identity applies only after the name is known in the graph. Check existence before the same-source shortcut."
+    }
+  },
+  {
+    "id": 417,
+    "slug": "pacific-atlantic-water-flow",
+    "title": "Pacific Atlantic Water Flow",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Blind 75",
+      "Grind 169"
+    ],
+    "url": "https://leetcode.com/problems/pacific-atlantic-water-flow/",
+    "topic": "Graphs",
+    "subpattern": "Flood fill",
+    "summary": "Find cells that can drain downhill or level to both the top-left border set and bottom-right border set of a height grid.",
+    "decision": "Traverse uphill or level from each border set and intersect reached cells",
+    "trap": "Traverse downhill from the borders",
+    "why": "Reversing a valid drainage path reverses its height inequality. The intersection certifies both routes.",
+    "practiceDecision": true,
+    "preview": "Which direction traces drainage backward?",
+    "follow": {
+      "question": "Can a reversed drainage search traverse a plateau in either direction?",
+      "correct": "Yes, equality works both ways",
+      "incorrect": "No, every reverse step must rise strictly",
+      "reason": "Level flow is allowed originally. Preserve equality and mark visits to avoid cycling."
+    }
+  },
+  {
+    "id": 433,
+    "slug": "minimum-genetic-mutation",
+    "title": "Minimum Genetic Mutation",
+    "difficulty": "Medium",
+    "sources": [
+      "Top Interview 150"
+    ],
+    "url": "https://leetcode.com/problems/minimum-genetic-mutation/",
+    "topic": "Graphs",
+    "subpattern": "Shortest unweighted paths",
+    "summary": "Change one gene symbol per step, requiring each new fixed-length gene to be in a bank. Minimize steps.",
+    "decision": "Search legal one-change neighbors by distance from the starting gene",
+    "trap": "Require every move to decrease distance to the target string",
+    "why": "An allowed intermediate gene may change a correct position temporarily. Layer order minimizes moves without that restriction.",
+    "practiceDecision": true,
+    "preview": "Must every gene edit get closer?",
+    "follow": {
+      "question": "How many one-step substitutions exist before bank filtering for a length-L gene over four symbols?",
+      "correct": "3L",
+      "incorrect": "4ᴸ",
+      "reason": "Choose one position and one of three different letters. The full state space is much larger than one neighborhood."
+    }
+  },
+  {
+    "id": 542,
+    "slug": "01-matrix",
+    "title": "01 Matrix",
+    "difficulty": "Medium",
+    "sources": [
+      "Grind 169",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/01-matrix/",
+    "topic": "Graphs",
+    "subpattern": "Shortest unweighted paths",
+    "summary": "Find each binary grid cell’s orthogonal distance to its nearest zero. At least one zero exists.",
+    "decision": "Start a single wave from every zero at distance zero",
+    "trap": "Search from one zero and retain its first distances",
+    "why": "All sources must compete at equal initial cost. A later source may sit directly beside an otherwise distant cell.",
+    "practiceDecision": true,
+    "preview": "How many zero cells start the search?",
+    "follow": {
+      "question": "When all zeros start in the queue, when can an adjacent one’s distance be finalized?",
+      "correct": "On first discovery",
+      "incorrect": "Only after every source explores it separately",
+      "reason": "All sources share distance zero and the queue expands by increasing distance. Later discoveries cannot improve the first."
+    }
+  },
+  {
+    "id": 547,
+    "slug": "number-of-provinces",
+    "title": "Number of Provinces",
+    "difficulty": "Medium",
+    "sources": [
+      "LeetCode 75",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/number-of-provinces/",
+    "topic": "Graphs",
+    "subpattern": "Disjoint sets",
+    "summary": "Count connected groups in a symmetric city adjacency matrix including isolated cities.",
+    "decision": "Initialize one component per city and decrement only when two roots differ",
+    "trap": "Decrement for every link above the diagonal",
+    "why": "A cycle adds a link without joining distinct groups. Only successful merges change the component count.",
+    "practiceDecision": true,
+    "preview": "Can an extra road join an existing group?",
+    "follow": {
+      "question": "If cities are supplied as an n by n adjacency matrix, what is the worst-case time to inspect all possible undirected links once?",
+      "correct": "Θ(n²)",
+      "incorrect": "Θ(n) even for sparse connections",
+      "reason": "The triangle above the diagonal has n(n − 1)/2 entries. Empty matrix cells still require inspection."
+    }
+  },
+  {
+    "id": 684,
+    "slug": "redundant-connection",
+    "title": "Redundant Connection",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150"
+    ],
+    "url": "https://leetcode.com/problems/redundant-connection/",
+    "topic": "Graphs",
+    "subpattern": "Disjoint sets",
+    "summary": "One extra edge was added to an undirected tree. Return the latest input edge removable to restore a tree.",
+    "decision": "Return the edge whose endpoints already share a component when scanned forward",
+    "trap": "Return the first edge touching a previously seen vertex",
+    "why": "Touching a known vertex may simply extend the tree. Closing an existing path identifies the last cycle edge.",
+    "practiceDecision": false,
+    "reviews": [
+      {
+        "id": "redundant-connection-online",
+        "level": 1,
+        "kind": "Strategy",
+        "preview": "Which new cables join separate networks?",
+        "prompt": "Undirected cables are installed one at a time between fixed sites. No cable is removed. After each installation report whether it connects previously disconnected groups. Which approach avoids rescanning cables and uses storage proportional to sites?",
+        "answers": [
+          "Compare component representatives before merging",
+          "Compare just the endpoints’ immediate neighbors",
+          "Run a fresh graph traversal before each insertion"
+        ],
+        "reasons": [
+          "Each group has a representative. Distinct roots mean the cable bridges two groups, so one union updates connectivity.",
+          "Sites at opposite ends of a long chain can be connected without sharing any neighbor.",
+          "Reachability is correct but may revisit every old cable, and storing all cables can exceed linear space in sites."
+        ]
+      },
+      {
+        "id": "redundant-connection-roots",
+        "level": 2,
+        "kind": "Debugging",
+        "preview": "Why can two connected sites look different?",
+        "prompt": "A disjoint-set forest represents network components. Roots point to themselves. Union attaches one root below another without updating every descendant. A query compares the immediate parents of two sites. What is the efficient fix?",
+        "answers": [
+          "Follow both chains to their roots and compare those roots",
+          "Compare the sizes stored for the two roots",
+          "Compress only the first site’s path and compare immediate parents"
+        ],
+        "reasons": [
+          "Different branches can have different immediate parents while ending at one root. Path compression can shorten later queries without changing membership.",
+          "Distinct components can have identical sizes. Size is a balancing aid, not an identity.",
+          "The second site may still be several links below the same root and look unrelated."
+        ]
+      },
+      {
+        "id": "redundant-connection-offline",
+        "level": 3,
+        "kind": "Reduction",
+        "preview": "How can cable deletions become additions?",
+        "prompt": "You know the entire event log for a network of initially active undirected cables. Events delete a named active cable once or query whether two sites are connected. No new cables appear. How can ordinary union-find answer all queries efficiently?",
+        "answers": [
+          "Build the final network, walk events backward and union each deleted cable as it returns",
+          "Start with all cables and detach a child root for each deletion",
+          "Start empty and reverse only the deletions"
+        ],
+        "reasons": [
+          "Reversing time turns every change into a merge. Each reversed query sees its original graph. Reverse the collected answers to restore order.",
+          "A union tree records merges, not physical edges. Another route around a cycle may keep both sides connected.",
+          "Cables never deleted still connect sites in the final graph. Omitting them can break every earlier answer."
+        ]
+      }
+    ],
+    "preview": "Which added cable completes a cycle?",
+    "follow": {
+      "question": "Why does union by size attach the smaller root under the larger one?",
+      "correct": "Every time a node’s depth increases its component size at least doubles",
+      "incorrect": "Every newly attached node immediately becomes a direct child of the overall root",
+      "reason": "Only the smaller root is reparented. Doubling bounds the number of depth increases before compression."
+    }
+  },
+  {
+    "id": 695,
+    "slug": "max-area-of-island",
+    "title": "Max Area of Island",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150"
+    ],
+    "url": "https://leetcode.com/problems/max-area-of-island/",
+    "topic": "Graphs",
+    "subpattern": "Flood fill",
+    "summary": "Find the largest orthogonally connected land area in a grid.",
+    "decision": "Count newly visited cells throughout each component",
+    "trap": "Take the area of each component’s bounding rectangle",
+    "why": "Concave shapes and holes leave water inside the box. Only reached land contributes.",
+    "practiceDecision": true,
+    "preview": "Can a bounding box overcount land?",
+    "follow": {
+      "question": "When should a land cell be marked in a queue-based area count that increments on enqueue?",
+      "correct": "Before other queued neighbors can enqueue it again",
+      "incorrect": "Only after all its neighbors have been processed",
+      "reason": "Two frontier cells may share one unvisited neighbor. Immediate marking prevents double contributions."
+    }
+  },
+  {
+    "id": 721,
+    "slug": "accounts-merge",
+    "title": "Accounts Merge",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "Grind 169",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/accounts-merge/",
+    "topic": "Graphs",
+    "subpattern": "Disjoint sets",
+    "summary": "Merge accounts connected through shared emails, including indirect links, with sorted output emails.",
+    "decision": "Union account identities through common emails and group by final roots",
+    "trap": "Merge every account sharing a display name",
+    "why": "Names need not be unique. Shared emails are the evidence and chains of such links are transitive.",
+    "practiceDecision": true,
+    "preview": "Can equal names identify an account?",
+    "follow": {
+      "question": "If E unique emails finish in one merged group, what worst-case cost is added by comparison sorting that group with constant-time key comparisons?",
+      "correct": "Θ(E log E)",
+      "incorrect": "Θ(E)",
+      "reason": "Connectivity operations do not order email addresses. Comparison sorting still has its own lower bound."
+    }
+  },
+  {
+    "id": 733,
+    "slug": "flood-fill",
+    "title": "Flood Fill",
+    "difficulty": "Easy",
+    "sources": [
+      "Grind 169",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/flood-fill/",
+    "topic": "Graphs",
+    "subpattern": "Flood fill",
+    "summary": "Recolor all orthogonally connected pixels sharing a seed’s original color using recoloring as the visited mark.",
+    "decision": "Return immediately when the replacement equals the original",
+    "trap": "Always recurse after assigning the replacement",
+    "why": "Without a color change adjacent cells can revisit one another indefinitely. An unchanged image already satisfies the request.",
+    "practiceDecision": true,
+    "preview": "What if the fill color stays unchanged?",
+    "follow": {
+      "question": "What should be retained separately when overwriting a flood-fill seed?",
+      "correct": "Its original color",
+      "incorrect": "Only the new color",
+      "reason": "Neighbor eligibility depends on the component’s original color. Reading the modified seed no longer supplies it."
+    }
+  },
+  {
+    "id": 752,
+    "slug": "open-the-lock",
+    "title": "Open the Lock",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250"
+    ],
+    "url": "https://leetcode.com/problems/open-the-lock/",
+    "topic": "Graphs",
+    "subpattern": "Shortest unweighted paths",
+    "summary": "Open a four-wheel decimal lock from 0000 using single-wheel one-step turns and avoiding forbidden states.",
+    "decision": "Search legal combinations by increasing number of turns",
+    "trap": "Rotate each wheel independently along its shortest direction",
+    "why": "Forbidden intermediate states couple wheel choices. A longer local route may be necessary.",
+    "practiceDecision": true,
+    "preview": "Can a detour open the lock sooner?",
+    "follow": {
+      "question": "Generalize to w independent decimal wheels. How many distinct lock states can exist before forbidden states are removed?",
+      "correct": "10ʷ",
+      "incorrect": "10w",
+      "reason": "Every position can simultaneously take any digit. A state is a full tuple of wheel values."
+    }
+  },
+  {
+    "id": 785,
+    "slug": "is-graph-bipartite",
+    "title": "Is Graph Bipartite?",
+    "difficulty": "Medium",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/is-graph-bipartite/",
+    "topic": "Graphs",
+    "subpattern": "Two-coloring",
+    "summary": "Can every vertex of an undirected graph be assigned one of two colors with adjacent vertices different?",
+    "decision": "Start a coloring traversal from each uncolored component and reject equal-colored neighbors",
+    "trap": "Check only the component containing vertex zero",
+    "why": "A disconnected odd cycle would be missed. Every edge must satisfy opposite parity.",
+    "practiceDecision": true,
+    "preview": "Can an unseen component break coloring?",
+    "follow": {
+      "question": "Which visited edge proves a conflict in the tentative two-coloring?",
+      "correct": "An edge between vertices assigned the same color",
+      "incorrect": "Any edge to an already visited vertex",
+      "reason": "Even cycles revisit vertices without violating parity. Only matching colors across an edge contradict the required partition."
+    }
+  },
+  {
+    "id": 802,
+    "slug": "find-eventual-safe-states",
+    "title": "Find Eventual Safe States",
+    "difficulty": "Medium",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/find-eventual-safe-states/",
+    "topic": "Graphs",
+    "subpattern": "Topological order",
+    "summary": "Find vertices of a directed graph from which every possible path eventually terminates.",
+    "decision": "Peel terminals and release predecessors only when all outgoing options are safe",
+    "trap": "Mark a vertex safe if any route reaches a terminal",
+    "why": "A different outgoing branch might reach a cycle. All alternatives must terminate.",
+    "practiceDecision": true,
+    "preview": "Is one safe route enough?",
+    "follow": {
+      "question": "If a directed graph consists solely of one cycle without exits, how many safe vertices exist?",
+      "correct": "None",
+      "incorrect": "All, because no new vertices can be reached",
+      "reason": "Following the cycle forever fails eventual termination. No terminal exists to start reverse elimination."
+    }
+  },
+  {
+    "id": 815,
+    "slug": "bus-routes",
+    "title": "Bus Routes",
+    "difficulty": "Hard",
+    "sources": [
+      "Grind 169"
+    ],
+    "url": "https://leetcode.com/problems/bus-routes/",
+    "topic": "Graphs",
+    "subpattern": "Shortest unweighted paths",
+    "summary": "Minimize buses boarded between two stops on repeating bus routes, allowing transfers.",
+    "decision": "Explore reachable routes in layers and expand each route at most once",
+    "trap": "Minimize the number of consecutive stop hops",
+    "why": "A long ride on one bus can beat two short rides. The paid unit is boarding, not passing a stop.",
+    "practiceDecision": true,
+    "preview": "Do fewer stops mean fewer bus rides?",
+    "follow": {
+      "question": "With L stop-route incidences, what expected time does scanning each route once and each stop’s incident list once require after indexing?",
+      "correct": "O(L)",
+      "incorrect": "Θ(L²) even with visited markers on both sides",
+      "reason": "Across all lists each incidence appears twice. Marking both kinds of objects avoids rescanning a busy interchange."
+    }
+  },
+  {
+    "id": 827,
+    "slug": "making-a-large-island",
+    "title": "Making A Large Island",
+    "difficulty": "Hard",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/making-a-large-island/",
+    "topic": "Graphs",
+    "subpattern": "Flood fill",
+    "summary": "Maximize connected land area by changing at most one water cell to land.",
+    "decision": "Label components and sum distinct neighboring component sizes plus one per candidate",
+    "trap": "Add the size for every neighboring land cell",
+    "why": "Several neighbors may belong to the same island. Count each component only once and retain the all-land baseline.",
+    "practiceDecision": true,
+    "preview": "Can one flip touch the same island twice?",
+    "follow": {
+      "question": "What should a grid of only water yield when one flip is permitted and the grid is nonempty?",
+      "correct": "One",
+      "incorrect": "Zero",
+      "reason": "A new cell contributes itself even with no neighboring components."
+    }
+  },
+  {
+    "id": 841,
+    "slug": "keys-and-rooms",
+    "title": "Keys and Rooms",
+    "difficulty": "Medium",
+    "sources": [
+      "LeetCode 75"
+    ],
+    "url": "https://leetcode.com/problems/keys-and-rooms/",
+    "topic": "Graphs",
+    "subpattern": "Reachability",
+    "summary": "Starting in room zero, each visited room grants reusable keys to other rooms. Can every room be reached?",
+    "decision": "Follow keys only from reachable rooms",
+    "trap": "Check that every locked room has a key somewhere",
+    "why": "Keys trapped behind mutually locked doors cannot be obtained. Reachability must begin at the unlocked room.",
+    "practiceDecision": true,
+    "preview": "Can locked rooms hide each other’s keys?",
+    "follow": {
+      "question": "How much traversal time suffices for n rooms containing a total of K key entries, including duplicates?",
+      "correct": "O(n + K)",
+      "incorrect": "O(n) regardless of duplicate entries",
+      "reason": "Each reachable room opens once, but its list may contain many repeated keys that still need inspection."
+    }
+  },
+  {
+    "id": 863,
+    "slug": "all-nodes-distance-k-in-binary-tree",
+    "title": "All Nodes Distance K in Binary Tree",
+    "difficulty": "Medium",
+    "sources": [
+      "Grind 169",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/all-nodes-distance-k-in-binary-tree/",
+    "topic": "Graphs",
+    "subpattern": "Shortest unweighted paths",
+    "summary": "Return nodes exactly k edges from a specified binary-tree node, allowing upward travel.",
+    "decision": "Build parent links and expand k layers while avoiding revisits",
+    "trap": "Search descendants at depth k only",
+    "why": "A shortest path may first climb to an ancestor and then descend into a sibling subtree.",
+    "practiceDecision": true,
+    "preview": "Can the nearest tree node be above you?",
+    "follow": {
+      "question": "What prevents a search with added parent edges from counting the same tree node at multiple distances?",
+      "correct": "Mark visited nodes by identity at discovery",
+      "incorrect": "Mark only the values already seen",
+      "reason": "Parent edges create immediate reverse paths. Distinct nodes can also share values, so value-based marking can suppress valid answers."
+    }
+  },
+  {
+    "id": 909,
+    "slug": "snakes-and-ladders",
+    "title": "Snakes and Ladders",
+    "difficulty": "Medium",
+    "sources": [
+      "Top Interview 150"
+    ],
+    "url": "https://leetcode.com/problems/snakes-and-ladders/",
+    "topic": "Graphs",
+    "subpattern": "Shortest unweighted paths",
+    "summary": "Minimize throws on a numbered board with rolls one through six and at most one forced jump per landing.",
+    "decision": "Treat a roll and its possible single jump as one edge",
+    "trap": "Follow every chain of jumps before ending a turn",
+    "why": "The rules allow one jump only. The next throw begins at its destination even if another jump starts there.",
+    "practiceDecision": true,
+    "preview": "Can two jumps use one roll?",
+    "follow": {
+      "question": "If the bottom row starts at square one and runs left to right, which rows reverse column direction?",
+      "correct": "Odd zero-based rows counted from the bottom",
+      "incorrect": "Even zero-based rows counted from the bottom",
+      "reason": "The first row is forward and the next is reversed. Counting from the top can invert parity on even boards."
+    }
+  },
+  {
+    "id": 947,
+    "slug": "most-stones-removed-with-same-row-or-column",
+    "title": "Most Stones Removed with Same Row or Column",
+    "difficulty": "Medium",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/most-stones-removed-with-same-row-or-column/",
+    "topic": "Graphs",
+    "subpattern": "Disjoint sets",
+    "summary": "Remove stones sharing a row or column with a remaining stone. Maximize removals.",
+    "decision": "Subtract the number of connected stone groups from the stone count",
+    "trap": "Subtract the number of distinct occupied rows",
+    "why": "Column links join separate rows. Each connected component keeps one stone and can shed a spanning tree from leaves inward.",
+    "practiceDecision": true,
+    "preview": "How many stones must remain?",
+    "follow": {
+      "question": "When rows and columns share one union-find map, what representation avoids accidental connections?",
+      "correct": "Tag each coordinate as a row or a column",
+      "incorrect": "Use the same integer for row i and column i",
+      "reason": "An equal numeric coordinate on different axes does not imply a common row or column. The two domains must stay separate."
+    }
+  },
+  {
+    "id": 994,
+    "slug": "rotting-oranges",
+    "title": "Rotting Oranges",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Grind 169",
+      "LeetCode 75",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/rotting-oranges/",
+    "topic": "Graphs",
+    "subpattern": "Shortest unweighted paths",
+    "summary": "Multiple rotten cells simultaneously infect fresh orthogonal neighbors each minute. Find completion time or impossibility.",
+    "decision": "Seed all initial sources at time zero and track unreached fresh cells",
+    "trap": "Complete each source’s spread sequentially and sum times",
+    "why": "Waves overlap. Completion depends on the latest earliest infection, not the total work across sources.",
+    "practiceDecision": false,
+    "reviews": [
+      {
+        "id": "rotting-oranges-2",
+        "level": 2,
+        "kind": "Construction",
+        "preview": "Map every room to its nearest exit",
+        "prompt": "An office grid has walls and multiple exits. A move to an open orthogonal neighbor costs one step. Compute each open cell’s minimum steps to any exit, leaving unreachable cells unmarked. Which initialization finds all distances in one linear-time traversal?",
+        "answers": [
+          "Enqueue all exits at distance zero and mark them immediately",
+          "Finish a full search from each exit and take minima",
+          "Finish one exit’s search before adding the next, keeping first visits"
+        ],
+        "reasons": [
+          "All distance-zero cells expand before distance one. The first wave to reach each cell follows a shortest path from some exit.",
+          "This is correct but may rescan the entire grid once per exit.",
+          "A distant exit can claim a room beside a later exit before the closer wave starts."
+        ]
+      }
+    ],
+    "preview": "When do spreading waves finish?",
+    "follow": {
+      "question": "If no fresh cells exist initially, what completion time applies even when there are no rotten sources?",
+      "correct": "Zero",
+      "incorrect": "Impossible",
+      "reason": "No infection is required. An empty queue signals failure only if fresh cells remain."
+    }
+  },
+  {
+    "id": 997,
+    "slug": "find-the-town-judge",
+    "title": "Find the Town Judge",
+    "difficulty": "Easy",
+    "sources": [
+      "NeetCode 250"
+    ],
+    "url": "https://leetcode.com/problems/find-the-town-judge/",
+    "topic": "Graphs",
+    "subpattern": "Reachability",
+    "summary": "Find a resident trusted by every other resident who trusts nobody, given distinct directed trust pairs without self-links.",
+    "decision": "Require incoming count equal to population minus one and outgoing count zero",
+    "trap": "Choose the resident with largest incoming count",
+    "why": "A popular resident can still trust others or lack one endorsement. Both conditions are mandatory.",
+    "practiceDecision": true,
+    "preview": "Can a popular resident still fail?",
+    "follow": {
+      "question": "What happens with exactly one resident and no trust pairs?",
+      "correct": "That resident qualifies",
+      "incorrect": "No candidate can qualify without an incoming edge",
+      "reason": "The required incoming count is population minus one, which is zero. The sole resident trusts nobody."
+    }
+  },
+  {
+    "id": 1020,
+    "slug": "number-of-enclaves",
+    "title": "Number of Enclaves",
+    "difficulty": "Medium",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/number-of-enclaves/",
+    "topic": "Graphs",
+    "subpattern": "Flood fill",
+    "summary": "Count land cells unable to reach a rectangular grid boundary by orthogonal land moves.",
+    "decision": "Erase all boundary-connected land and count remaining cells",
+    "trap": "Count components that avoid the boundary",
+    "why": "Each isolated region may contain many cells. The requested total weights regions by area.",
+    "practiceDecision": true,
+    "preview": "How many cells cannot escape?",
+    "follow": {
+      "question": "What happens on a one-row land grid?",
+      "correct": "No cell is enclosed",
+      "incorrect": "Only the two row endpoints can escape",
+      "reason": "Every cell belongs to a boundary row. Each already meets the escape condition."
+    }
+  },
+  {
+    "id": 1091,
+    "slug": "shortest-path-in-binary-matrix",
+    "title": "Shortest Path in Binary Matrix",
+    "difficulty": "Medium",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/shortest-path-in-binary-matrix/",
+    "topic": "Graphs",
+    "subpattern": "Shortest unweighted paths",
+    "summary": "Find the shortest clear path across a binary grid from top left to bottom right using eight directions and counting visited cells.",
+    "decision": "Reject blocked endpoints and seed the open start with length one",
+    "trap": "Count traversed edges starting at zero and return the count directly",
+    "why": "The starting cell also counts. A single open cell already forms a path of length one.",
+    "practiceDecision": true,
+    "reviews": [
+      {
+        "id": "rotting-oranges-1",
+        "level": 1,
+        "kind": "Strategy",
+        "preview": "How do you minimize relay hops?",
+        "prompt": "A message moves along directed links between servers. Each transmission takes one second, links may form cycles, and all neighbors are listed. Which traversal guarantees the earliest arrival from one source in linear time in servers plus links?",
+        "answers": [
+          "FIFO traversal marking each server when enqueued",
+          "Depth-first traversal stopping at first arrival",
+          "Always expand the discovered server with most outgoing links"
+        ],
+        "reasons": [
+          "Each queue layer adds one transmission. First discovery therefore gives minimum hops and each server expands once.",
+          "A long branch can reach the target before a direct link is explored.",
+          "High degree can lead down a detour. It gives no bound on distance from the source."
+        ]
+      }
+    ],
+    "preview": "Does the first grid cell count?",
+    "follow": {
+      "question": "Should a diagonal move be rejected solely because both neighboring orthogonal cells are blocked when only visited cells must be clear?",
+      "correct": "No",
+      "incorrect": "Yes",
+      "reason": "The eight-direction rule tests the landing cell. Adding a corner restriction changes the specified graph."
+    }
+  },
+  {
+    "id": 1319,
+    "slug": "number-of-operations-to-make-network-connected",
+    "title": "Number of Operations to Make Network Connected",
+    "difficulty": "Medium",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/number-of-operations-to-make-network-connected/",
+    "topic": "Graphs",
+    "subpattern": "Disjoint sets",
+    "summary": "Reconnect n computers by moving existing undirected cables. Find the minimum moves or report impossibility.",
+    "decision": "Require at least n − 1 cables then count components minus one",
+    "trap": "Return the number of isolated computers",
+    "why": "Entire nontrivial groups can be disconnected too. Surplus edges beyond a spanning forest can link those groups.",
+    "practiceDecision": true,
+    "preview": "How many spare cables join all groups?",
+    "follow": {
+      "question": "With c connected components already found, why is c − 1 a lower bound on cable moves?",
+      "correct": "One moved cable can join at most two components",
+      "incorrect": "A single cable can merge every component it passes physically",
+      "reason": "Only the two endpoints create connectivity. Each useful move reduces the component count by one at most."
+    }
+  },
+  {
+    "id": 1926,
+    "slug": "nearest-exit-from-entrance-in-maze",
+    "title": "Nearest Exit from Entrance in Maze",
+    "difficulty": "Medium",
+    "sources": [
+      "LeetCode 75"
+    ],
+    "url": "https://leetcode.com/problems/nearest-exit-from-entrance-in-maze/",
+    "topic": "Graphs",
+    "subpattern": "Shortest unweighted paths",
+    "summary": "Find the fewest orthogonal steps from a maze entrance to an open boundary cell other than the entrance.",
+    "decision": "Start at the entrance and accept the first different boundary cell reached in distance order",
+    "trap": "Return zero whenever the entrance itself is on the boundary",
+    "why": "The entrance is explicitly excluded. First arrival at another exit minimizes unit steps.",
+    "practiceDecision": true,
+    "preview": "Can the entrance also be the nearest exit?",
+    "follow": {
+      "question": "Can a queue search return the first exit found when adjacent moves have different positive costs?",
+      "correct": "No, a cheaper route can use more moves",
+      "incorrect": "Yes, the closest queue layer always wins",
+      "reason": "A queue orders by step count. With varying costs, expand by accumulated travel cost instead."
+    }
+  },
+  {
+    "id": 2392,
+    "slug": "build-a-matrix-with-conditions",
+    "title": "Build a Matrix With Conditions",
+    "difficulty": "Hard",
+    "sources": [
+      "NeetCode 250"
+    ],
+    "url": "https://leetcode.com/problems/build-a-matrix-with-conditions/",
+    "topic": "Graphs",
+    "subpattern": "Topological order",
+    "summary": "Place distinct labels once each on a square board with separate above-below and left-right requirements. Consider only computing row and column ranks.",
+    "decision": "Compute separate topological orders and intersect each label’s two ranks",
+    "trap": "Combine row and column dependencies into one order",
+    "why": "A label can be above another yet to its right. Opposite constraints across different axes are compatible.",
+    "practiceDecision": true,
+    "preview": "Can row and column orders disagree?",
+    "follow": {
+      "question": "What if the row dependencies contain a cycle but the column dependencies are acyclic?",
+      "correct": "No placement exists",
+      "incorrect": "Column order can break the row cycle",
+      "reason": "Each directed row requirement demands strict precedence. Returning to the starting label would require it to precede itself."
+    }
+  },
+  {
+    "id": 2709,
+    "slug": "greatest-common-divisor-traversal",
+    "title": "Greatest Common Divisor Traversal",
+    "difficulty": "Hard",
+    "sources": [
+      "NeetCode 250"
+    ],
+    "url": "https://leetcode.com/problems/greatest-common-divisor-traversal/",
+    "topic": "Graphs",
+    "subpattern": "Disjoint sets",
+    "summary": "Can all positive array entries connect by steps between indices whose values share a divisor above one?",
+    "decision": "Union indices sharing a prime factor and handle isolated ones",
+    "trap": "Require one prime dividing every entry",
+    "why": "A chain such as 2,6,3 connects through different factors. Pairwise edges need no global divisor.",
+    "practiceDecision": true,
+    "preview": "Can different factors connect all entries?",
+    "follow": {
+      "question": "For n values up to U, what worst-case trial-division work suffices to discover all prime factors before connectivity operations?",
+      "correct": "O(n√U)",
+      "incorrect": "O(n log U) with ordinary trial division",
+      "reason": "A large prime may require testing every divisor through its square root. Successful divisions alone do not bound the trial count."
+    }
+  }
+]

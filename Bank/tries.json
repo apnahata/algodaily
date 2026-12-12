@@ -1,0 +1,241 @@
+[
+  {
+    "id": 208,
+    "slug": "implement-trie-prefix-tree",
+    "title": "Implement Trie (Prefix Tree)",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Blind 75",
+      "Grind 169",
+      "LeetCode 75",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/implement-trie-prefix-tree/",
+    "topic": "Tries",
+    "subpattern": "Prefix trees",
+    "summary": "Support inserting words and distinguishing exact membership from prefix existence.",
+    "decision": "Mark terminal nodes independently of their children",
+    "trap": "Consider only leaves to be complete words",
+    "why": "A stored word may prefix a longer word. Both car and cart can be present.",
+    "practiceDecision": false,
+    "reviews": [
+      {
+        "id": "implement-trie-prefix-tree-terminal",
+        "level": 1,
+        "kind": "Boundary",
+        "preview": "Does a valid prefix imply a stored word?",
+        "prompt": "A dictionary stores lowercase words in a tree with one letter per edge. It must distinguish exact word queries from prefix queries. If “cart” is stored, how can the query for “car” tell whether that word was also inserted?",
+        "answers": [
+          "Check a word-ending marker at the reached node",
+          "Accept only nodes with no children",
+          "Accept whenever the full query path exists"
+        ],
+        "reasons": [
+          "A path confirms a prefix. A separate marker allows a word to end even when longer words continue.",
+          "A stored word can itself be the prefix of another stored word.",
+          "Inserting cart alone already creates the path for car."
+        ]
+      }
+    ],
+    "preview": "Is a prefix also a complete word?",
+    "follow": {
+      "question": "With expected constant-time child lookup, what worst-case time does inserting a word of length L take?",
+      "correct": "Θ(L)",
+      "incorrect": "Θ(1)",
+      "reason": "A map lookup handles one character. The operation walks all L characters even when many nodes are shared."
+    }
+  },
+  {
+    "id": 211,
+    "slug": "design-add-and-search-words-data-structure",
+    "title": "Design Add and Search Words Data Structure",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Blind 75",
+      "Grind 169",
+      "Top Interview 150"
+    ],
+    "url": "https://leetcode.com/problems/design-add-and-search-words-data-structure/",
+    "topic": "Tries",
+    "subpattern": "Prefix trees",
+    "summary": "Support dictionary queries where each dot stands for exactly one arbitrary character.",
+    "decision": "At a dot explore each child while advancing one pattern position",
+    "trap": "Use the first available child and commit",
+    "why": "Several children may exist but only one suffix may fit. Each branch consumes exactly one symbol.",
+    "practiceDecision": false,
+    "reviews": [
+      {
+        "id": "implement-trie-prefix-tree-wild",
+        "level": 2,
+        "kind": "Construction",
+        "preview": "How should a one-letter wildcard branch?",
+        "prompt": "A dictionary trie has one edge per lowercase letter and marks word endings. A query dot matches exactly one letter. The entire stored word must match. What should happen when a dot is encountered?",
+        "answers": [
+          "Try every letter child with the query advanced once, accepting any complete marked match",
+          "Choose the first child with a stored word somewhere below it",
+          "Stay at the current node or descend repeatedly before advancing"
+        ],
+        "reasons": [
+          "Each child models exactly one possible letter. Only the rest of the pattern can distinguish successful branches.",
+          "That word may have the wrong suffix. Another branch could be the only match.",
+          "This implements a variable-length wildcard and accepts words of the wrong length."
+        ]
+      }
+    ],
+    "preview": "How many letters may one dot consume?",
+    "follow": {
+      "question": "For a length-L query of dots over b possible letters, what is the size of the possible final frontier in a fully populated tree?",
+      "correct": "bᴸ",
+      "incorrect": "b × L",
+      "reason": "Each wildcard can independently branch to b children. Multiplying the choices at successive levels gives exponential width."
+    }
+  },
+  {
+    "id": 212,
+    "slug": "word-search-ii",
+    "title": "Word Search II",
+    "difficulty": "Hard",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Blind 75",
+      "Grind 169",
+      "Top Interview 150"
+    ],
+    "url": "https://leetcode.com/problems/word-search-ii/",
+    "topic": "Tries",
+    "subpattern": "Prefix trees",
+    "summary": "Find all dictionary words formed on a letter grid by orthogonal moves without reusing a cell per word.",
+    "decision": "Share prefix paths and abandon a branch when the prefix is absent",
+    "trap": "Abandon a branch as soon as a complete word is found",
+    "why": "One match can prefix another. Only a missing continuation proves the longer search impossible.",
+    "practiceDecision": false,
+    "reviews": [
+      {
+        "id": "implement-trie-prefix-tree-prune",
+        "level": 3,
+        "kind": "Invariant",
+        "preview": "When can a word-search branch be deleted?",
+        "prompt": "Find each distinct dictionary word once on a grid by walking neighboring letters. Searches from all cells share a trie. After reporting a word, clear its terminal marker. When is it safe to remove that node’s incoming edge permanently?",
+        "answers": [
+          "When the node has no terminal marker and no remaining children",
+          "As soon as a word ending there is reported",
+          "When this grid path has no matching unused neighbor"
+        ],
+        "reasons": [
+          "No unreported word can use this prefix. The same test can propagate upward as branches become empty.",
+          "Finding car must leave a path for cart if cart has not yet been found.",
+          "Another starting cell may reach the same prefix with different neighbors available."
+        ]
+      }
+    ],
+    "preview": "Does finding a word end the search?",
+    "follow": {
+      "question": "On an R by C grid with maximum dictionary word length L, which upper bound covers path exploration after building the trie?",
+      "correct": "O(RC × 4ᴸ)",
+      "incorrect": "O(RC × L) for all dictionaries",
+      "reason": "Every start can branch in several directions repeatedly. Prefix pruning helps typical boards but does not force a unique continuation."
+    }
+  },
+  {
+    "id": 336,
+    "slug": "palindrome-pairs",
+    "title": "Palindrome Pairs",
+    "difficulty": "Hard",
+    "sources": [
+      "Grind 169"
+    ],
+    "url": "https://leetcode.com/problems/palindrome-pairs/",
+    "topic": "Tries",
+    "subpattern": "Prefix trees",
+    "summary": "List ordered pairs of distinct unique words whose concatenation is palindromic.",
+    "decision": "Test splits with a palindromic leftover and look up the reversed other piece",
+    "trap": "Look only for complete reversed words",
+    "why": "Unequal lengths can work. In ab plus cba the unmatched center c is itself palindromic.",
+    "practiceDecision": true,
+    "preview": "Can unequal words form a palindrome?",
+    "follow": {
+      "question": "For n words of length at most L, what expected upper bound covers processing all splits with fresh linear-time palindrome checks and substring keys, excluding output?",
+      "correct": "O(nL²)",
+      "incorrect": "O(nL)",
+      "reason": "Each word has linearly many cuts. Rechecking or copying a long piece at each cut adds another length factor."
+    }
+  },
+  {
+    "id": 421,
+    "slug": "maximum-xor-of-two-numbers-in-an-array",
+    "title": "Maximum XOR of Two Numbers in an Array",
+    "difficulty": "Medium",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/maximum-xor-of-two-numbers-in-an-array/",
+    "topic": "Tries",
+    "subpattern": "Prefix trees",
+    "summary": "Maximize XOR of two nonnegative fixed-width integers from an array with at least two entries.",
+    "decision": "Query a bit trie from the highest bit preferring an opposite bit",
+    "trap": "Always pair the largest and smallest integers",
+    "why": "A differing high bit outweighs all lower bits together. Numeric distance does not determine which bits differ.",
+    "practiceDecision": true,
+    "preview": "Which differing bit matters most?",
+    "follow": {
+      "question": "Why should a maximum-XOR query prefer a differing bit at the highest possible position?",
+      "correct": "Its value exceeds the sum of every lower bit",
+      "incorrect": "It maximizes the count of differing positions",
+      "reason": "XOR is ranked numerically. One high differing bit can beat many smaller disagreements."
+    }
+  },
+  {
+    "id": 1268,
+    "slug": "search-suggestions-system",
+    "title": "Search Suggestions System",
+    "difficulty": "Medium",
+    "sources": [
+      "LeetCode 75"
+    ],
+    "url": "https://leetcode.com/problems/search-suggestions-system/",
+    "topic": "Tries",
+    "subpattern": "Prefix trees",
+    "summary": "After each typed prefix show up to three lexicographically smallest matching products.",
+    "decision": "Insert products in sorted order and store the first three reaching each prefix node",
+    "trap": "Keep only three globally smallest products and filter them as typing continues",
+    "why": "A rare prefix may match none of the global leaders. Each prefix needs its own candidates.",
+    "practiceDecision": true,
+    "preview": "Do global suggestions fit every prefix?",
+    "follow": {
+      "question": "For P products of length at most L, what is the worst extra number of cached product references if each prefix stores up to three?",
+      "correct": "O(PL)",
+      "incorrect": "O(P) independent of length",
+      "reason": "Distinct prefixes can require one node per character. Each stores a bounded list of references."
+    }
+  },
+  {
+    "id": 1707,
+    "slug": "maximum-xor-with-an-element-from-array",
+    "title": "Maximum XOR With an Element From Array",
+    "difficulty": "Hard",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/maximum-xor-with-an-element-from-array/",
+    "topic": "Tries",
+    "subpattern": "Prefix trees",
+    "summary": "For each query maximize XOR with an array value no larger than its supplied limit.",
+    "decision": "Sort by limit and incrementally insert eligible values into a bit trie",
+    "trap": "Query all values first and reject the result if above the limit",
+    "why": "The unconstrained winner can hide a valid runner-up. Restricting membership before searching preserves eligibility.",
+    "practiceDecision": true,
+    "preview": "Which numbers qualify before maximizing XOR?",
+    "follow": {
+      "question": "After sorting, for n values and q queries of w bits, what time does incremental insertion and querying take?",
+      "correct": "O((n + q)w)",
+      "incorrect": "O(n + q) independent of variable bit width",
+      "reason": "Each eligible number enters once. Each insertion or query still walks up to w levels."
+    }
+  }
+]

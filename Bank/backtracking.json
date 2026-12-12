@@ -1,0 +1,615 @@
+[
+  {
+    "id": 17,
+    "slug": "letter-combinations-of-a-phone-number",
+    "title": "Letter Combinations of a Phone Number",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Grind 169",
+      "LeetCode 75",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/letter-combinations-of-a-phone-number/",
+    "topic": "Backtracking",
+    "subpattern": "Constrained enumeration",
+    "summary": "Generate all strings represented by phone digits 2 through 9 with three or four letters per key.",
+    "decision": "Choose one letter per position and advance one digit",
+    "trap": "Mark a digit used after choosing from it",
+    "why": "Repeated keys represent independent positions. Two identical digits can even supply the same letter twice.",
+    "practiceDecision": true,
+    "preview": "Can repeated phone keys share letters?",
+    "follow": {
+      "question": "If n keys each offer four letters, what time is required to materialize all length-n strings?",
+      "correct": "Θ(n × 4ⁿ)",
+      "incorrect": "Θ(4ⁿ)",
+      "reason": "There are four independent choices per position. Each completed output requires n characters."
+    }
+  },
+  {
+    "id": 22,
+    "slug": "generate-parentheses",
+    "title": "Generate Parentheses",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Grind 169",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/generate-parentheses/",
+    "topic": "Backtracking",
+    "subpattern": "Constrained enumeration",
+    "summary": "Generate all balanced strings of n pairs of parentheses.",
+    "decision": "Add a close only when opens used exceed closes used",
+    "trap": "Allow a close whenever fewer than n closes have been used, accepting all full strings",
+    "why": "A prefix with excess closes cannot be repaired by a later open. Total counts alone allow )(.",
+    "practiceDecision": true,
+    "preview": "What makes a bracket prefix impossible?",
+    "code": "def solve(n):\n    out = []\n    def visit(s, opened, closed):\n        if closed == n:\n            out.append(s)\n            return\n        if opened < n: visit(s+'(', opened+1, closed)\n        if closed < opened: visit(s+')', opened, closed+1)\n    visit('',0,0)\n    return out",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(n):\n    out = []\n    def visit(s, opened, closed):\n        if closed == n:\n            out.append(s)\n            return\n        if ___: visit(s+'(', opened+1, closed)\n        if closed < opened: visit(s+')', opened, closed+1)\n    visit('',0,0)\n    return out",
+      "correct": "opened < n",
+      "incorrect": "opened - closed < n",
+      "reason": "A depth bound alone permits extra pairs after earlier pairs close. The budget limits total opens used."
+    },
+    "example": {
+      "input": [
+        2
+      ],
+      "expected": [
+        "(())",
+        "()()"
+      ]
+    },
+    "follow": {
+      "question": "If there are C valid strings with n pairs, how many characters must a materialized result store?",
+      "correct": "2nC",
+      "incorrect": "2C",
+      "reason": "Each valid string contains n opening and n closing symbols, independently of how efficiently it was discovered."
+    }
+  },
+  {
+    "id": 37,
+    "slug": "sudoku-solver",
+    "title": "Sudoku Solver",
+    "difficulty": "Hard",
+    "sources": [
+      "Grind 169",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/sudoku-solver/",
+    "topic": "Backtracking",
+    "subpattern": "Constrained enumeration",
+    "summary": "Complete a validly solvable partial Sudoku with digits 1 to 9.",
+    "decision": "Undo row, column and box reservations when a tentative digit fails",
+    "trap": "Keep failed digits globally forbidden for that cell",
+    "why": "A digit may fail only under one earlier assignment. Restoring every constraint lets sibling branches try it in a different context.",
+    "practiceDecision": true,
+    "preview": "What must a failed digit choice undo?",
+    "follow": {
+      "question": "With e empty cells and nine possible digits, what coarse leaf bound follows from assigning one cell per depth?",
+      "correct": "9ᵉ",
+      "incorrect": "9e",
+      "reason": "Each level can multiply the number of candidate assignments by nine. Constraint checks prune that tree."
+    }
+  },
+  {
+    "id": 39,
+    "slug": "combination-sum",
+    "title": "Combination Sum",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Blind 75",
+      "Grind 169",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/combination-sum/",
+    "topic": "Backtracking",
+    "subpattern": "Constrained enumeration",
+    "summary": "List unique multisets of distinct positive candidate values totaling a positive target. Reuse is unlimited.",
+    "decision": "Recurse from the chosen index and allow only nondecreasing choices",
+    "trap": "Recurse strictly after the chosen index",
+    "why": "Starting at the same index permits another copy. Advancing would lose combinations such as three twos for six.",
+    "practiceDecision": true,
+    "preview": "How do you reuse items without reordering?",
+    "code": "def solve(values, target):\n    out = []\n    def dfs(start, left, path):\n        if left == 0:\n            out.append(path)\n            return\n        for i in range(start,len(values)):\n            x = values[i]\n            if x <= left: dfs(i, left-x, path+[x])\n    dfs(0,target,[])\n    return out",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(values, target):\n    out = []\n    def dfs(start, left, path):\n        if left == 0:\n            out.append(path)\n            return\n        for i in range(start,len(values)):\n            x = values[i]\n            if x <= left: dfs(___, left-x, path+[x])\n    dfs(0,target,[])\n    return out",
+      "correct": "i",
+      "incorrect": "0",
+      "reason": "Restarting at zero permits different orders of the same combination. Reuse needs the same lower bound as the chosen index."
+    },
+    "example": {
+      "input": [
+        [
+          2,
+          3
+        ],
+        5
+      ],
+      "expected": [
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    "follow": {
+      "question": "With smallest positive candidate a and target T, what maximum depth in chosen values is possible?",
+      "correct": "floor(T/a)",
+      "incorrect": "Number of distinct candidates",
+      "reason": "Each choice consumes at least a, but the same candidate can be chosen repeatedly."
+    }
+  },
+  {
+    "id": 40,
+    "slug": "combination-sum-ii",
+    "title": "Combination Sum II",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/combination-sum-ii/",
+    "topic": "Backtracking",
+    "subpattern": "Constrained enumeration",
+    "summary": "Find distinct combinations of positive coupons totaling a target, using each physical coupon once.",
+    "decision": "Sort and skip equal alternatives at the same recursion depth",
+    "trap": "Remove duplicate values from the input",
+    "why": "Two separate twos may both be needed. Only sibling choices with the same value generate redundant branches.",
+    "practiceDecision": false,
+    "reviews": [
+      {
+        "id": "combination-sum-ii-siblings",
+        "level": 2,
+        "kind": "Construction",
+        "preview": "How do equal coupons avoid duplicate bundles?",
+        "prompt": "Sorted positive coupon amounts may repeat. List each distinct multiset totaling T once. Each physical coupon is usable once. A recursive call tries indices i from start onward and recurses from i + 1. When should an equal amount be skipped?",
+        "answers": [
+          "When i > start and it equals the preceding amount",
+          "Whenever i > 0 and it equals the preceding amount",
+          "Only when it equals the last chosen amount"
+        ],
+        "reasons": [
+          "Equal siblings generate redundant choices. A deeper call starts later and can still use a second copy, as needed for [2, 2] totaling 4.",
+          "This also suppresses the first available copy in a deeper call, losing valid repeated amounts.",
+          "That forbids repeated values within one bundle while allowing duplicate sibling branches."
+        ]
+      }
+    ],
+    "preview": "How can equal coupons stay usable?",
+    "code": "def solve(values, target):\n    a = sorted(values)\n    out = []\n    def dfs(start, left, path):\n        if left == 0: out.append(path)\n        for i in range(start,len(a)):\n            if a[i] > left: break\n            if i > start and a[i] == a[i-1]: continue\n            dfs(i+1, left-a[i], path+[a[i]])\n    dfs(0,target,[])\n    return out",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(values, target):\n    a = sorted(values)\n    out = []\n    def dfs(start, left, path):\n        if left == 0: out.append(path)\n        for i in range(start,len(a)):\n            if a[i] > left: break\n            if i > start and a[i] == a[i-1]: continue\n            dfs(___, left-a[i], path+[a[i]])\n    dfs(0,target,[])\n    return out",
+      "correct": "i+1",
+      "incorrect": "start+1",
+      "reason": "The next call must pass the actual chosen index. Moving only the old start can reuse a later coupon."
+    },
+    "example": {
+      "input": [
+        [
+          1,
+          2,
+          4
+        ],
+        4
+      ],
+      "expected": [
+        [
+          4
+        ]
+      ]
+    },
+    "follow": {
+      "question": "With sorted positive candidates, when can the loop stop considering later siblings?",
+      "correct": "The current amount exceeds the remaining target",
+      "incorrect": "The current partial sum is still below target",
+      "reason": "Later candidates are no smaller. Positive additions cannot repair an overshoot."
+    }
+  },
+  {
+    "id": 46,
+    "slug": "permutations",
+    "title": "Permutations",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Grind 169",
+      "Top Interview 150"
+    ],
+    "url": "https://leetcode.com/problems/permutations/",
+    "topic": "Backtracking",
+    "subpattern": "Constrained enumeration",
+    "summary": "Enumerate every ordering of distinct values.",
+    "decision": "Track unused positions and restore each choice after recursion",
+    "trap": "Only choose indices larger than the previous choice",
+    "why": "An ordering may place the first item last. Increasing indices generate combinations and lose rearrangements.",
+    "practiceDecision": true,
+    "preview": "Which choices remain after picking an item?",
+    "follow": {
+      "question": "Why copy a mutable permutation buffer at a completed leaf?",
+      "correct": "Later backtracking modifies the same object",
+      "incorrect": "Copying sorts the values into canonical order",
+      "reason": "Each recorded leaf must preserve its ordering independently. A shared reference would reflect later pops and swaps."
+    }
+  },
+  {
+    "id": 47,
+    "slug": "permutations-ii",
+    "title": "Permutations II",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250"
+    ],
+    "url": "https://leetcode.com/problems/permutations-ii/",
+    "topic": "Backtracking",
+    "subpattern": "Constrained enumeration",
+    "summary": "Generate each distinct permutation of a multiset.",
+    "decision": "Branch once per value with positive remaining frequency",
+    "trap": "Branch once per unused index and emit every leaf",
+    "why": "Equal positions yield identical outputs when exchanged. Counts preserve multiplicity without assigning identities.",
+    "practiceDecision": true,
+    "preview": "How do you avoid repeated arrangements?",
+    "follow": {
+      "question": "For n items with exactly two identical ones and all others distinct, how many distinct full permutations exist?",
+      "correct": "n! divided by two",
+      "incorrect": "n! minus two",
+      "reason": "Swapping the identical positions pairs every labeled ordering with exactly one equivalent ordering. The factor applies globally."
+    }
+  },
+  {
+    "id": 51,
+    "slug": "n-queens",
+    "title": "N-Queens",
+    "difficulty": "Hard",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Grind 169",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/n-queens/",
+    "topic": "Backtracking",
+    "subpattern": "Constrained enumeration",
+    "summary": "Place n mutually nonattacking queens on an n by n board and return all layouts.",
+    "decision": "Choose one column per row and reserve column, row minus column and row plus column",
+    "trap": "Reserve columns and only the absolute row-column difference",
+    "why": "Opposite diagonals use different signed keys. Absolute differences conflate separate lines and miss other attacks.",
+    "practiceDecision": true,
+    "preview": "Which diagonals threaten a queen?",
+    "follow": {
+      "question": "When placing exactly one queen in each row, what state can be omitted from attack checks?",
+      "correct": "A set of occupied rows",
+      "incorrect": "A set of occupied columns",
+      "reason": "Recursion advances rows once each. Different rows can still choose the same column."
+    }
+  },
+  {
+    "id": 52,
+    "slug": "n-queens-ii",
+    "title": "N-Queens II",
+    "difficulty": "Hard",
+    "sources": [
+      "NeetCode 250",
+      "Top Interview 150"
+    ],
+    "url": "https://leetcode.com/problems/n-queens-ii/",
+    "topic": "Backtracking",
+    "subpattern": "Constrained enumeration",
+    "summary": "Count nonattacking n-queen layouts using first-row mirror symmetry.",
+    "decision": "Double counts from the left half and handle an odd middle column separately",
+    "trap": "Double all counts through the middle column",
+    "why": "Reflection pairs left starts with right starts. A middle start maps back into the already explored middle branch.",
+    "practiceDecision": true,
+    "preview": "Can mirrored queen counts be doubled?",
+    "follow": {
+      "question": "If a search only counts complete queen layouts, what memory can be omitted compared with returning every board?",
+      "correct": "Copies of completed boards",
+      "incorrect": "Attack constraints for active placements",
+      "reason": "A leaf can contribute one to a counter. The current path still needs enough state to reject attacks."
+    }
+  },
+  {
+    "id": 77,
+    "slug": "combinations",
+    "title": "Combinations",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "Top Interview 150"
+    ],
+    "url": "https://leetcode.com/problems/combinations/",
+    "topic": "Backtracking",
+    "subpattern": "Constrained enumeration",
+    "summary": "Enumerate all size-k subsets of integers 1 through n.",
+    "decision": "Choose increasing values and prune when fewer candidates remain than slots",
+    "trap": "Choose any unused value per slot",
+    "why": "Different orders describe the same subset. Increasing order supplies exactly one representative.",
+    "practiceDecision": true,
+    "preview": "How many choices remain for open slots?",
+    "follow": {
+      "question": "If r more values must be chosen from integers through n inclusive, what is the latest possible next choice?",
+      "correct": "n − r + 1",
+      "incorrect": "n − r",
+      "reason": "The next choice itself occupies one slot. Starting at n − r + 1 leaves exactly r consecutive values available."
+    }
+  },
+  {
+    "id": 78,
+    "slug": "subsets",
+    "title": "Subsets",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Grind 169",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/subsets/",
+    "topic": "Backtracking",
+    "subpattern": "Constrained enumeration",
+    "summary": "Enumerate every subset of n distinct items including the empty set.",
+    "decision": "Make one include-or-skip decision per position",
+    "trap": "Emit only paths that use all items",
+    "why": "Each decision vector specifies one subset. Requiring every item loses all smaller selections.",
+    "practiceDecision": true,
+    "preview": "How do you generate the empty selection?",
+    "code": "def solve(a):\n    out = [[]]\n    for x in a:\n        out += [s+[x] for s in out]\n    return out",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(a):\n    out = [[]]\n    for x in a:\n        out += ___\n    return out",
+      "correct": "[s+[x] for s in out]",
+      "incorrect": "[[x] for s in out]",
+      "reason": "Each existing subset has a distinct partner including the new item. Dropping its old contents creates duplicates."
+    },
+    "example": {
+      "input": [
+        [
+          1,
+          2
+        ]
+      ],
+      "expected": [
+        [],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    "follow": {
+      "question": "With n distinct independent include-or-skip decisions, how many complete decision paths exist before pruning?",
+      "correct": "2ⁿ",
+      "incorrect": "n²",
+      "reason": "Each choice doubles the number of prefixes. The possible decision vectors correspond to subsets."
+    }
+  },
+  {
+    "id": 79,
+    "slug": "word-search",
+    "title": "Word Search",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Blind 75",
+      "Grind 169",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/word-search/",
+    "topic": "Backtracking",
+    "subpattern": "Constrained enumeration",
+    "summary": "Spell a nonempty word in a grid via orthogonal steps without reusing a cell on one path.",
+    "decision": "Undo visited marks when returning from a failed path",
+    "trap": "Keep visited cells blocked across all attempts",
+    "why": "A cell used unsuccessfully from one direction can be essential in a different path with different available neighbors.",
+    "practiceDecision": false,
+    "reviews": [
+      {
+        "id": "combination-sum-ii-restore",
+        "level": 1,
+        "kind": "Invariant",
+        "preview": "When can a search reuse a board cell?",
+        "prompt": "Find a word by walking orthogonally adjacent grid cells. A cell cannot repeat within one candidate path, but different candidates may overlap. A recursive search marks a cell on entry. When should a failed branch clear that mark?",
+        "answers": [
+          "When returning from that cell’s recursive call",
+          "Only after finishing all paths from the starting cell",
+          "As soon as the next matching neighbor is chosen"
+        ],
+        "reasons": [
+          "The marks describe exactly the current path. Backtracking frees the cell for a sibling without allowing a cycle in the active path.",
+          "Two paths from the same start can reach the same cell with different cells still available.",
+          "The next step could immediately return to this ancestor and illegally reuse it."
+        ]
+      },
+      {
+        "id": "combination-sum-ii-memo",
+        "level": 3,
+        "kind": "State",
+        "preview": "Can failed paths share a cache entry?",
+        "prompt": "A robot must spell a fixed word on a letter grid using orthogonal moves without reusing any cell. You want to cache failed partial searches. Which key is sufficient for correctness across all starting cells?",
+        "answers": [
+          "Current cell, word position and set of used cells",
+          "Current cell and word position only",
+          "Current cell, word position and previous cell"
+        ],
+        "reasons": [
+          "These determine both the remaining letters and legal moves. The order of earlier cells is irrelevant after fixing that state, though the cache can be exponential.",
+          "Two paths may arrive at the same letter after using different neighbors. Only one may still have access to the next required letter.",
+          "A required neighbor may have been visited several steps ago. Blocking the immediate predecessor alone misses longer loops."
+        ]
+      }
+    ],
+    "preview": "Can failed paths share visited cells?",
+    "follow": {
+      "question": "For a nonempty word of length L on a grid of N cells, what coarse bound covers orthogonal search from all starts?",
+      "correct": "O(N × 4ᴸ)",
+      "incorrect": "O(NL) without memoization",
+      "reason": "A path branches repeatedly. Preventing revisits on one path still permits exploring many alternate paths from a cell."
+    }
+  },
+  {
+    "id": 90,
+    "slug": "subsets-ii",
+    "title": "Subsets II",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/subsets-ii/",
+    "topic": "Backtracking",
+    "subpattern": "Constrained enumeration",
+    "summary": "Enumerate unique subsets of a multiset.",
+    "decision": "Sort and skip equal sibling choices",
+    "trap": "Never permit two equal items in a subset",
+    "why": "Two equal physical items can form a valid subset together. Duplicate branching arises only among alternatives at one depth.",
+    "practiceDecision": true,
+    "preview": "Can equal items coexist in a subset?",
+    "follow": {
+      "question": "If one value occurs c times, how many distinct multiplicities can a subset use for that value?",
+      "correct": "c + 1",
+      "incorrect": "2ᶜ distinct multiplicities",
+      "reason": "Occurrences are indistinguishable. Only counts from zero through c matter, regardless of which copies are selected."
+    }
+  },
+  {
+    "id": 131,
+    "slug": "palindrome-partitioning",
+    "title": "Palindrome Partitioning",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/palindrome-partitioning/",
+    "topic": "Backtracking",
+    "subpattern": "Constrained enumeration",
+    "summary": "List all splits of a string into contiguous palindromic pieces.",
+    "decision": "Try every palindromic prefix of the remaining suffix",
+    "trap": "Always take the longest palindromic prefix",
+    "why": "For aa both two singles and one pair work. Each possible first boundary starts a different partition.",
+    "practiceDecision": true,
+    "preview": "Must the first palindrome be longest?",
+    "follow": {
+      "question": "How many full palindrome partitions can a length-n string of identical symbols have for n positive?",
+      "correct": "2^(n − 1)",
+      "incorrect": "n",
+      "reason": "Every gap independently permits a cut because every piece is palindromic. This is why enumerating results may require exponential time."
+    }
+  },
+  {
+    "id": 216,
+    "slug": "combination-sum-iii",
+    "title": "Combination Sum III",
+    "difficulty": "Medium",
+    "sources": [
+      "LeetCode 75",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/combination-sum-iii/",
+    "topic": "Backtracking",
+    "subpattern": "Constrained enumeration",
+    "summary": "Choose k different digits from 1 through 9 totaling a target.",
+    "decision": "Prune if the smallest possible remaining digit sum exceeds the remaining target",
+    "trap": "Prune whenever the partial sum is below target",
+    "why": "Positive additions can bridge a deficit. The cheapest legal completion supplies a valid lower bound.",
+    "practiceDecision": true,
+    "preview": "Can remaining digits reach the target?",
+    "follow": {
+      "question": "What is the greatest possible sum of any k distinct digits chosen from 1 to 9 for 1 ≤ k ≤ 9?",
+      "correct": "The sum of the k largest digits",
+      "incorrect": "9k for every k",
+      "reason": "Nine cannot be repeated. Summing descending distinct digits gives a tighter upper bound for pruning."
+    }
+  },
+  {
+    "id": 282,
+    "slug": "expression-add-operators",
+    "title": "Expression Add Operators",
+    "difficulty": "Hard",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/expression-add-operators/",
+    "topic": "Backtracking",
+    "subpattern": "Constrained enumeration",
+    "summary": "Insert plus, minus or multiplication between digits to reach a target, allowing concatenation without leading zeros.",
+    "decision": "Remember the signed last term so multiplication can replace it in the total",
+    "trap": "Multiply the entire current total by the next operand",
+    "why": "Multiplication binds only to the final term. Subtract its old contribution before adding the product.",
+    "practiceDecision": true,
+    "preview": "How does multiplication revise a sum?",
+    "follow": {
+      "question": "For n nonzero digits with three possible operators or concatenation at each gap, how many candidate expressions exist before evaluation?",
+      "correct": "4^(n − 1)",
+      "incorrect": "3^(n − 1)",
+      "reason": "There are n − 1 gaps. Leaving a gap empty is a fourth independent choice."
+    }
+  },
+  {
+    "id": 473,
+    "slug": "matchsticks-to-square",
+    "title": "Matchsticks to Square",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250"
+    ],
+    "url": "https://leetcode.com/problems/matchsticks-to-square/",
+    "topic": "Backtracking",
+    "subpattern": "Constrained enumeration",
+    "summary": "Use every positive stick once to form four equal sides without cutting.",
+    "decision": "Try fitting each stick into distinct current side loads, pruning equal loads",
+    "trap": "Commit each stick to the least loaded side",
+    "why": "Equal loads are interchangeable, but different loads can leave different gaps. Greedy balancing need not find an exact partition.",
+    "practiceDecision": true,
+    "preview": "When are two partial sides interchangeable?",
+    "follow": {
+      "question": "Before assigning sticks, which quick rejection follows even if the total is divisible by four?",
+      "correct": "One stick is longer than a quarter of the total",
+      "incorrect": "The number of sticks is not divisible by four",
+      "reason": "A stick cannot be cut. Different sides may use different numbers of pieces while matching the same length."
+    }
+  },
+  {
+    "id": 698,
+    "slug": "partition-to-k-equal-sum-subsets",
+    "title": "Partition to K Equal Sum Subsets",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250"
+    ],
+    "url": "https://leetcode.com/problems/partition-to-k-equal-sum-subsets/",
+    "topic": "Backtracking",
+    "subpattern": "Constrained enumeration",
+    "summary": "Partition positive numbers into k nonempty groups with equal sums and divisible total.",
+    "decision": "Try each item in each distinct feasible current group load",
+    "trap": "Finish one arbitrary target-sum group permanently before solving the remainder",
+    "why": "Several subsets may hit the target while only one leaves a partitionable remainder. Earlier choices must remain reversible.",
+    "practiceDecision": true,
+    "preview": "Can one exact group spoil the remaining ones?",
+    "follow": {
+      "question": "For n labeled items assigned to k labeled groups, how many raw placements exist before symmetry pruning?",
+      "correct": "kⁿ",
+      "incorrect": "nᵏ",
+      "reason": "Each item chooses one group independently. Reversing the exponent would choose one item per group instead."
+    }
+  }
+]

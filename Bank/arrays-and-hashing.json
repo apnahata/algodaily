@@ -1,0 +1,1324 @@
+[
+  {
+    "id": 1,
+    "slug": "two-sum",
+    "title": "Two Sum",
+    "difficulty": "Easy",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Blind 75",
+      "Grind 169",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/two-sum/",
+    "topic": "Arrays and hashing",
+    "subpattern": "Frequency maps",
+    "summary": "Find two distinct indices whose integer values sum to a target.",
+    "decision": "Look up the complement before inserting",
+    "trap": "Insert first and allow any hit",
+    "why": "A lone half-target would match itself. Earlier indices are always distinct.",
+    "practiceDecision": false,
+    "reviews": [
+      {
+        "id": "two-sum-1",
+        "level": 1,
+        "kind": "Strategy",
+        "preview": "Two parcels must fill a crate exactly",
+        "prompt": "A depot scans positive integer parcel weights in arrival order. Two different parcels must exactly fill a crate of capacity C. You can keep earlier weights but cannot reread the stream. Which check detects a match as soon as the second parcel arrives with weight w?",
+        "answers": [
+          "Look up C − w among earlier weights",
+          "Compare w with the largest weight that fits alone",
+          "Keep only the closest earlier weight to C/2"
+        ],
+        "reasons": [
+          "The earlier parcel must supply exactly the unused capacity. A hash set gives expected constant time per scan.",
+          "With capacity 10 and earlier weights 4 and 7, a new 6 needs the smaller parcel.",
+          "A balanced split is unnecessary. A 1 may be the only match for a 9."
+        ]
+      },
+      {
+        "id": "two-sum-2",
+        "level": 2,
+        "kind": "Edge",
+        "preview": "When can a parcel pair with itself?",
+        "prompt": "A shop accepts two distinct vouchers totaling exactly T cents. A checker inserts each value v into a set and then tests whether T − v is present. Equal values on different vouchers are legal. Which change prevents false matches without missing valid pairs?",
+        "answers": [
+          "Check before inserting v",
+          "Reject matches whenever 2v = T",
+          "Remove v from the set just before testing"
+        ],
+        "reasons": [
+          "The set then represents only earlier vouchers. The second half-price voucher sees the first, while the first cannot see itself.",
+          "Two separate vouchers worth half the total are valid.",
+          "A set collapses duplicates. Removing v also erases evidence of an earlier equal voucher."
+        ]
+      },
+      {
+        "id": "two-sum-3",
+        "level": 2,
+        "kind": "Counting",
+        "preview": "How many distinct ticket pairs qualify?",
+        "prompt": "Each ticket has an integer credit. Count unordered pairs of different ticket IDs whose credits sum to T. Credits can repeat. In one pass, what should a new credit x contribute before you record it?",
+        "answers": [
+          "The number of earlier tickets worth T − x",
+          "One if T − x has ever appeared",
+          "The frequency of T − x across the entire batch"
+        ],
+        "reasons": [
+          "Every pair has a unique later ticket. Counting all earlier complements now handles duplicates without double counting.",
+          "Three earlier matching IDs create three pairs with this ticket.",
+          "Each pair would be counted from both ends. A half-target ticket would also count itself."
+        ]
+      },
+      {
+        "id": "two-sum-expiry",
+        "level": 3,
+        "kind": "Invariant",
+        "preview": "Which pairs expire with an old ticket?",
+        "prompt": "Maintain the number of pairs summing to T among the last k bids, for positive k. Bids may repeat. You have a queue and value frequencies. Before adding the next bid, evict the oldest value x. How should you update the pair count?",
+        "answers": [
+          "Decrement x’s frequency, then subtract the remaining frequency of T − x",
+          "Subtract the frequency of T − x before removing x",
+          "Subtract one if a complement remains"
+        ],
+        "reasons": [
+          "Only pairs touching the evicted occurrence disappear. Removing it first excludes self-pairs even when x equals its complement.",
+          "For two 5s and target 10 this removes two pairs when only one existed.",
+          "One departing 3 may have paired with several different 7s."
+        ]
+      }
+    ],
+    "preview": "Can one entry supply both addends?",
+    "follow": {
+      "question": "When returning any one pair, must the table retain every earlier index for each value?",
+      "correct": "One index per value suffices",
+      "incorrect": "Every index is required",
+      "reason": "Any earlier complement completes a valid pair. Frequencies matter only when counting all pairs."
+    },
+    "code": "def solve(nums, target):\n    seen = {}\n    for i, x in enumerate(nums):\n        j = seen.get(target - x)\n        if j is not None:\n            return [j, i]\n        seen[x] = i",
+    "implementation": {
+      "question": "Return zero-based positions. Which replacement for ___ preserves the algorithm?\n\ndef solve(nums, target):\n    seen = {}\n    for i, x in enumerate(nums):\n        j = seen.get(target - x)\n        if ___:\n            return [j, i]\n        seen[x] = i",
+      "correct": "j is not None",
+      "incorrect": "j is not None and j > 0",
+      "reason": "Position zero is a valid partner. A missing complement must be distinguished from every valid index."
+    },
+    "example": {
+      "input": [
+        [
+          3,
+          2,
+          4
+        ],
+        5
+      ],
+      "expected": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "id": 6,
+    "slug": "zigzag-conversion",
+    "title": "Zigzag Conversion",
+    "difficulty": "Medium",
+    "sources": [
+      "Top Interview 150"
+    ],
+    "url": "https://leetcode.com/problems/zigzag-conversion/",
+    "topic": "Arrays and hashing",
+    "subpattern": "Simulation",
+    "summary": "Read characters row by row after writing diagonally up and vertically down across multiple rows.",
+    "decision": "Reverse travel at each endpoint without repeating it",
+    "trap": "Write each endpoint twice when turning",
+    "why": "Each character occupies one step. A full cycle over r rows has 2r − 2 steps.",
+    "practiceDecision": true,
+    "preview": "How does a zigzag turn at its ends?",
+    "follow": {
+      "question": "A one-row input makes the usual row cycle length zero. What should the converter do?",
+      "correct": "Return the input unchanged",
+      "incorrect": "Reverse every second character",
+      "reason": "No vertical move is possible. Emission order stays identical to arrival order."
+    }
+  },
+  {
+    "id": 14,
+    "slug": "longest-common-prefix",
+    "title": "Longest Common Prefix",
+    "difficulty": "Easy",
+    "sources": [
+      "NeetCode 250",
+      "Grind 169",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/longest-common-prefix/",
+    "topic": "Arrays and hashing",
+    "subpattern": "Sequential scan",
+    "summary": "Find the longest prefix shared by every string in a nonempty collection.",
+    "decision": "Compare columns until a mismatch or any string ends",
+    "trap": "Compare only the first and last input strings",
+    "why": "Interior words can diverge earlier unless sorted. Every surviving column must agree across the collection.",
+    "practiceDecision": true,
+    "preview": "Which words limit a common prefix?",
+    "follow": {
+      "question": "If strings are already sorted lexicographically, which comparison determines the common prefix?",
+      "correct": "First against last",
+      "incorrect": "The two shortest strings",
+      "reason": "Every word between matching extremes must share that prefix. Short words alone can agree longer than another word."
+    }
+  },
+  {
+    "id": 28,
+    "slug": "find-the-index-of-the-first-occurrence-in-a-string",
+    "title": "Find the Index of the First Occurrence in a String",
+    "difficulty": "Easy",
+    "sources": [
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/",
+    "topic": "Arrays and hashing",
+    "subpattern": "Prefix function",
+    "summary": "Find the first occurrence of a nonempty pattern in a text in linear time.",
+    "decision": "On mismatch, reuse the longest matched proper suffix that is a pattern prefix",
+    "trap": "Discard every matched character and advance beyond the mismatch",
+    "why": "Overlaps matter. In aaab searching for aab, the second a starts a match. A prefix table preserves that candidate.",
+    "practiceDecision": true,
+    "preview": "How do overlapping matches survive?",
+    "follow": {
+      "question": "After a partial match fails, why can repeated fallback still give linear search time?",
+      "correct": "Each fallback reduces a matched length previously built by successful comparisons",
+      "incorrect": "Every text position is compared exactly once",
+      "reason": "A mismatching character can be reconsidered. Across the scan the matched length cannot fall more than its total increases."
+    }
+  },
+  {
+    "id": 36,
+    "slug": "valid-sudoku",
+    "title": "Valid Sudoku",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Grind 169",
+      "Top Interview 150"
+    ],
+    "url": "https://leetcode.com/problems/valid-sudoku/",
+    "topic": "Arrays and hashing",
+    "subpattern": "Frequency maps",
+    "summary": "Validate filled cells of a partial 9 by 9 Sudoku without solving it.",
+    "decision": "Track digit use independently per row, column and 3 by 3 box",
+    "trap": "Validate rows and columns alone",
+    "why": "Two equal digits on a small box diagonal share neither row nor column. Their box is still invalid.",
+    "practiceDecision": true,
+    "preview": "Can a valid row still violate a box?",
+    "follow": {
+      "question": "For zero-based row r and column c, which key identifies one of nine boxes?",
+      "correct": "3 × floor(r/3) + floor(c/3)",
+      "incorrect": "3 × (r mod 3) + (c mod 3)",
+      "reason": "Quotients locate the box. Remainders locate a cell within its box and conflate different boxes."
+    }
+  },
+  {
+    "id": 38,
+    "slug": "count-and-say",
+    "title": "Count and Say",
+    "difficulty": "Medium",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/count-and-say/",
+    "topic": "Arrays and hashing",
+    "subpattern": "Simulation",
+    "summary": "Starting with the digit 1, repeatedly describe successive groups by their length and digit.",
+    "decision": "Emit each maximal consecutive run separately",
+    "trap": "Emit the total frequency of each digit in first-appearance order",
+    "why": "In 121 the two ones describe separate runs. Merging them destroys positional information.",
+    "practiceDecision": true,
+    "preview": "Can separate digit runs be merged?",
+    "follow": {
+      "question": "For a single generation from n existing digits, what time does run-length encoding require?",
+      "correct": "Θ(n)",
+      "incorrect": "Θ(n²)",
+      "reason": "Run lengths partition the input. Even the digits emitted for a count fit within its run length."
+    }
+  },
+  {
+    "id": 41,
+    "slug": "first-missing-positive",
+    "title": "First Missing Positive",
+    "difficulty": "Hard",
+    "sources": [
+      "NeetCode 250",
+      "Grind 169"
+    ],
+    "url": "https://leetcode.com/problems/first-missing-positive/",
+    "topic": "Arrays and hashing",
+    "subpattern": "Index placement",
+    "summary": "Find the smallest missing positive in an unsorted array of length n in linear time and constant auxiliary space.",
+    "decision": "Place each value v from 1 through n at index v − 1 unless that slot already contains v",
+    "trap": "Swap every misplaced in-range value until its index is correct, even on equal values",
+    "why": "Equal duplicates can swap forever. Each productive swap instead fills a permanent home, and the first unfilled home gives the answer.",
+    "practiceDecision": true,
+    "preview": "Where should the first missing value fit?",
+    "follow": {
+      "question": "What upper bound restricts useful positive candidates for n array entries?",
+      "correct": "n + 1",
+      "incorrect": "Largest input value",
+      "reason": "Among n + 1 candidates at least one is absent. A consecutive sequence from one can miss a value above the input maximum."
+    },
+    "code": "def solve(a):\n    n = len(a)\n    for i in range(n):\n        while 1 <= a[i] <= n and a[a[i]-1] != a[i]:\n            j = a[i]-1\n            a[i],a[j] = a[j],a[i]\n    for i,x in enumerate(a):\n        if x != i+1: return i+1\n    return n+1",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(a):\n    n = len(a)\n    for i in range(n):\n        while 1 <= a[i] <= n and a[a[i]-1] != a[i]:\n            j = a[i]-1\n            a[i],a[j] = a[j],a[i]\n    for i,x in enumerate(a):\n        if x != i+1: return ___\n    return n+1",
+      "correct": "i+1",
+      "incorrect": "x",
+      "reason": "A misplaced entry signals the absence of the value assigned to that slot. The stored value itself is present."
+    },
+    "example": {
+      "input": [
+        [
+          3,
+          4,
+          -1,
+          1
+        ]
+      ],
+      "expected": 2
+    }
+  },
+  {
+    "id": 48,
+    "slug": "rotate-image",
+    "title": "Rotate Image",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Blind 75",
+      "Top Interview 150",
+      "Striver A2Z",
+      "Grind 169"
+    ],
+    "url": "https://leetcode.com/problems/rotate-image/",
+    "topic": "Arrays and hashing",
+    "subpattern": "Matrix operations",
+    "summary": "Rotate a square matrix clockwise by a quarter turn in place.",
+    "decision": "Transpose and then reverse each row",
+    "trap": "Transpose and then reverse each column",
+    "why": "Transposing exchanges coordinates. Reversing columns vertically sends the top-left entry to the bottom-left instead of top-right.",
+    "practiceDecision": true,
+    "preview": "Which way should a square turn?",
+    "follow": {
+      "question": "When transposing through pair swaps, which positions should initiate swaps?",
+      "correct": "Only positions strictly above the diagonal",
+      "incorrect": "Every off-diagonal position",
+      "reason": "Each mirror pair occurs twice in the full grid. Swapping both times restores the original orientation."
+    }
+  },
+  {
+    "id": 49,
+    "slug": "group-anagrams",
+    "title": "Group Anagrams",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Blind 75",
+      "Grind 169",
+      "Top Interview 150"
+    ],
+    "url": "https://leetcode.com/problems/group-anagrams/",
+    "topic": "Arrays and hashing",
+    "subpattern": "Frequency maps",
+    "summary": "Group lowercase English words that can be rearranged into each other.",
+    "decision": "Key each group by its 26 letter counts",
+    "trap": "Use the set of letters and word length",
+    "why": "aab and abb share a set and length but different multiplicities. Counts completely specify a permutation class.",
+    "practiceDecision": true,
+    "preview": "What identifies rearranged words?",
+    "code": "def solve(words):\n    from collections import Counter\n    groups = {}\n    for w in words:\n        counts = Counter(w)\n        key = tuple(sorted(counts.items()))\n        groups.setdefault(key,[]).append(w)\n    return list(groups.values())",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(words):\n    from collections import Counter\n    groups = {}\n    for w in words:\n        counts = Counter(w)\n        key = ___\n        groups.setdefault(key,[]).append(w)\n    return list(groups.values())",
+      "correct": "tuple(sorted(counts.items()))",
+      "incorrect": "tuple(counts.items())",
+      "reason": "Equal frequencies may appear in different insertion orders. Sorting the pairs gives one canonical signature."
+    },
+    "example": {
+      "input": [
+        [
+          "eat",
+          "tea",
+          "tan"
+        ]
+      ],
+      "expected": [
+        [
+          "eat",
+          "tea"
+        ],
+        [
+          "tan"
+        ]
+      ]
+    },
+    "follow": {
+      "question": "For n lowercase words of length at most L, how does counting letters compare with sorting each word?",
+      "correct": "O(n(L + 26)) expected versus O(nL log(L + 1)) comparison sorting",
+      "incorrect": "Both require sorting all L symbols",
+      "reason": "A fixed count vector takes one pass and a bounded key. A sorted signature pays for ordering the characters."
+    }
+  },
+  {
+    "id": 54,
+    "slug": "spiral-matrix",
+    "title": "Spiral Matrix",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Blind 75",
+      "Grind 169",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/spiral-matrix/",
+    "topic": "Arrays and hashing",
+    "subpattern": "Matrix operations",
+    "summary": "Read every entry of a rectangular matrix in clockwise spiral order from the top left.",
+    "decision": "Recheck remaining bounds before traversing the bottom and left sides",
+    "trap": "Always visit four sides on every layer",
+    "why": "A final single row or column may already be exhausted. Updated bounds prevent revisiting it.",
+    "practiceDecision": true,
+    "preview": "What happens on the last spiral row?",
+    "follow": {
+      "question": "How much extra storage does a four-boundary spiral require when output is excluded?",
+      "correct": "Constant",
+      "incorrect": "One visited flag per cell is necessary",
+      "reason": "After a perimeter is consumed, the remaining cells form a rectangle represented by four indices."
+    }
+  },
+  {
+    "id": 58,
+    "slug": "length-of-last-word",
+    "title": "Length of Last Word",
+    "difficulty": "Easy",
+    "sources": [
+      "Top Interview 150"
+    ],
+    "url": "https://leetcode.com/problems/length-of-last-word/",
+    "topic": "Arrays and hashing",
+    "subpattern": "Sequential scan",
+    "summary": "Find the final word length in a space-separated string with possible trailing spaces and at least one word.",
+    "decision": "Skip trailing spaces before counting backward to a separator",
+    "trap": "Count characters after the final space unconditionally",
+    "why": "Trailing padding makes that suffix empty. The last nonspace character anchors the actual word.",
+    "practiceDecision": true,
+    "preview": "Where does a padded final word end?",
+    "follow": {
+      "question": "With random access and t trailing spaces followed backward by a word of length w, what work does the backward scan need?",
+      "correct": "O(t + w + 1)",
+      "incorrect": "A full pass is mandatory",
+      "reason": "Once a separator precedes the final word, nothing earlier affects its length."
+    }
+  },
+  {
+    "id": 73,
+    "slug": "set-matrix-zeroes",
+    "title": "Set Matrix Zeroes",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Blind 75",
+      "Grind 169",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/set-matrix-zeroes/",
+    "topic": "Arrays and hashing",
+    "subpattern": "Matrix operations",
+    "summary": "Zero every row and column containing an original zero in place with constant extra storage.",
+    "decision": "Use the first row and column as flags, remembering their own status separately",
+    "trap": "Zero each row and column immediately when scanning a zero",
+    "why": "Written zeros would trigger unrelated changes. Markers isolate original evidence from output writes.",
+    "practiceDecision": true,
+    "preview": "How do you avoid spreading new zeros?",
+    "follow": {
+      "question": "Why can one shared top-left marker be insufficient for the first row and first column?",
+      "correct": "They may independently require clearing",
+      "incorrect": "They must always be cleared together",
+      "reason": "A zero at the top right can require clearing the first row but leave the first column otherwise unchanged."
+    }
+  },
+  {
+    "id": 128,
+    "slug": "longest-consecutive-sequence",
+    "title": "Longest Consecutive Sequence",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Blind 75",
+      "Grind 169",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/longest-consecutive-sequence/",
+    "topic": "Arrays and hashing",
+    "subpattern": "Frequency maps",
+    "summary": "Find the longest run of consecutive integer values in unsorted data in expected linear time.",
+    "decision": "Scan forward only from distinct values with no predecessor",
+    "trap": "Scan forward from every distinct value",
+    "why": "A long run would be rescanned from each interior point. Only its minimum needs to launch a scan.",
+    "practiceDecision": true,
+    "preview": "Which numbers begin consecutive runs?",
+    "follow": {
+      "question": "If a million copies of the minimum start a long consecutive run, what should launch scans?",
+      "correct": "Iterate unique keys",
+      "incorrect": "Iterate every original position lacking a predecessor",
+      "reason": "Every minimum copy passes the predecessor test. Iterating a set avoids scanning the same run repeatedly."
+    },
+    "code": "def solve(nums):\n    seen = set(nums)\n    best = 0\n    for x in seen:\n        if x-1 in seen: continue\n        y = x\n        while y in seen: y += 1\n        best = max(best,y-x)\n    return best",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(nums):\n    seen = set(nums)\n    best = 0\n    for x in seen:\n        if ___: continue\n        y = x\n        while y in seen: y += 1\n        best = max(best,y-x)\n    return best",
+      "correct": "x-1 in seen",
+      "incorrect": "x+1 in seen",
+      "reason": "A forward scan needs the first value of each run. Skipping values with successors leaves only the last item."
+    },
+    "example": {
+      "input": [
+        [
+          5,
+          4,
+          6,
+          8
+        ]
+      ],
+      "expected": 3
+    }
+  },
+  {
+    "id": 169,
+    "slug": "majority-element",
+    "title": "Majority Element",
+    "difficulty": "Easy",
+    "sources": [
+      "NeetCode 250",
+      "Grind 169",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/majority-element/",
+    "topic": "Arrays and hashing",
+    "subpattern": "Majority cancellation",
+    "summary": "An integer occurs strictly more than half the time. Find it in one pass and constant space.",
+    "decision": "Cancel pairs of unequal values",
+    "trap": "Reset the candidate on every mismatch regardless of its accumulated count",
+    "why": "Removing two unlike values cannot erase a strict majority. A single mismatch cancels just one supporting occurrence.",
+    "practiceDecision": true,
+    "preview": "What survives canceling unlike votes?",
+    "follow": {
+      "question": "If the majority guarantee disappears, how do you verify the cancellation result?",
+      "correct": "Recount the survivor in a second pass",
+      "incorrect": "Accept any positive final counter",
+      "reason": "The counter measures uncanceled surplus under one pairing order. A plurality can survive without exceeding half."
+    },
+    "code": "def solve(a):\n    votes = 0\n    for x in a:\n        if votes == 0: candidate = x\n        votes += 1 if x == candidate else -1\n    return candidate",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(a):\n    votes = 0\n    for x in a:\n        if votes == 0: candidate = x\n        votes += ___\n    return candidate",
+      "correct": "1 if x == candidate else -1",
+      "incorrect": "1 if x == candidate else 0",
+      "reason": "Each different value cancels one unmatched candidate. Ignoring opposing votes permanently favors the first value."
+    },
+    "example": {
+      "input": [
+        [
+          2,
+          1,
+          1
+        ]
+      ],
+      "expected": 1
+    }
+  },
+  {
+    "id": 205,
+    "slug": "isomorphic-strings",
+    "title": "Isomorphic Strings",
+    "difficulty": "Easy",
+    "sources": [
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/isomorphic-strings/",
+    "topic": "Arrays and hashing",
+    "subpattern": "Frequency maps",
+    "summary": "Determine whether one equal-length string can be renamed into another using a bijection of symbols.",
+    "decision": "Check consistency in both mapping directions",
+    "trap": "Check only that each source always has the same image",
+    "why": "Distinct letters in ab could otherwise both map to c. A reverse mapping enforces uniqueness.",
+    "practiceDecision": true,
+    "preview": "Can two characters share a replacement?",
+    "follow": {
+      "question": "What abstract property must the two sequences share regardless of the actual characters?",
+      "correct": "Identical equality relationships between positions",
+      "incorrect": "Equal sorted frequency lists alone",
+      "reason": "aabb and abab have equal frequency lists but different repeated positions. Renaming cannot move a repeat."
+    }
+  },
+  {
+    "id": 214,
+    "slug": "shortest-palindrome",
+    "title": "Shortest Palindrome",
+    "difficulty": "Hard",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/shortest-palindrome/",
+    "topic": "Arrays and hashing",
+    "subpattern": "Prefix function",
+    "summary": "Prepend as few characters as possible to make a palindrome.",
+    "decision": "Find the longest palindromic prefix and prepend the reversed remainder",
+    "trap": "Use the longest palindrome anywhere in the string",
+    "why": "Unpaired original characters must be at the end because additions occur only at the front. An interior match cannot anchor the result.",
+    "practiceDecision": true,
+    "preview": "Which palindrome needs the fewest additions?",
+    "follow": {
+      "question": "When joining a word and its reversal for a prefix-function computation, why insert a fresh separator?",
+      "correct": "Prevent matches crossing the join",
+      "incorrect": "Prevent valid overlaps inside the original word",
+      "reason": "A unique separator bounds a matching proper prefix to one side. Internal overlap remains legitimate."
+    }
+  },
+  {
+    "id": 217,
+    "slug": "contains-duplicate",
+    "title": "Contains Duplicate",
+    "difficulty": "Easy",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Blind 75",
+      "Grind 169"
+    ],
+    "url": "https://leetcode.com/problems/contains-duplicate/",
+    "topic": "Arrays and hashing",
+    "subpattern": "Frequency maps",
+    "summary": "Determine whether any integer repeats in an unsorted stream.",
+    "decision": "Test membership in a set of earlier values",
+    "trap": "Compare only consecutive values",
+    "why": "Separated duplicates need not be neighbors. The set summarizes all earlier positions.",
+    "practiceDecision": true,
+    "preview": "When can a duplicate scan stop?",
+    "follow": {
+      "question": "Does early termination on a duplicate improve the worst-case number of observations?",
+      "correct": "No, all distinct input requires every item",
+      "incorrect": "Yes, half the items always suffice",
+      "reason": "The last unseen item could be new or a repeat. Early termination improves only some cases."
+    }
+  },
+  {
+    "id": 219,
+    "slug": "contains-duplicate-ii",
+    "title": "Contains Duplicate II",
+    "difficulty": "Easy",
+    "sources": [
+      "NeetCode 250",
+      "Top Interview 150"
+    ],
+    "url": "https://leetcode.com/problems/contains-duplicate-ii/",
+    "topic": "Arrays and hashing",
+    "subpattern": "Frequency maps",
+    "summary": "Find whether equal entries occur at distinct indices at most k apart.",
+    "decision": "Keep the most recent index for each value",
+    "trap": "Keep only the first index for each value",
+    "why": "A close later pair may both be far from the first. The latest occurrence minimizes the gap.",
+    "practiceDecision": true,
+    "preview": "Which previous occurrence is closest?",
+    "follow": {
+      "question": "If a set holds the prior k entries before checking index i, when should index i − k expire?",
+      "correct": "After the current check",
+      "incorrect": "Before the current check",
+      "reason": "The distance bound is inclusive. Removing a boundary match early misses an allowed pair."
+    },
+    "code": "def solve(a, k):\n    last = {}\n    for i,x in enumerate(a):\n        if x in last and i-last[x] <= k: return True\n        last[x] = i\n    return False",
+    "implementation": {
+      "question": "Which replacement for ___ preserves the algorithm?\n\ndef solve(a, k):\n    last = {}\n    for i,x in enumerate(a):\n        if x in last and ___: return True\n        last[x] = i\n    return False",
+      "correct": "i-last[x] <= k",
+      "incorrect": "i-last[x] < k",
+      "reason": "A gap of exactly k meets the inclusive limit. Strict comparison loses the boundary case."
+    },
+    "example": {
+      "input": [
+        [
+          7,
+          1,
+          7
+        ],
+        2
+      ],
+      "expected": true
+    }
+  },
+  {
+    "id": 228,
+    "slug": "summary-ranges",
+    "title": "Summary Ranges",
+    "difficulty": "Easy",
+    "sources": [
+      "Top Interview 150"
+    ],
+    "url": "https://leetcode.com/problems/summary-ranges/",
+    "topic": "Arrays and hashing",
+    "subpattern": "Sequential scan",
+    "summary": "Summarize a strictly increasing integer array as maximal consecutive ranges.",
+    "decision": "End a range at a gap or the final item",
+    "trap": "Emit a range only when a later gap appears",
+    "why": "The last run has no following separator. Flushing at the end also handles a singleton.",
+    "practiceDecision": true,
+    "preview": "How is the final range emitted?",
+    "follow": {
+      "question": "How can fixed-width code safely test consecutive values near the largest integer?",
+      "correct": "Widen before adding one",
+      "incorrect": "Add one in the original width then widen",
+      "reason": "Overflow occurs at the addition itself. A later conversion cannot repair it."
+    }
+  },
+  {
+    "id": 229,
+    "slug": "majority-element-ii",
+    "title": "Majority Element II",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/majority-element-ii/",
+    "topic": "Arrays and hashing",
+    "subpattern": "Majority cancellation",
+    "summary": "Find all values occurring more than one third of the time.",
+    "decision": "Cancel triples of distinct values and verify the two surviving candidates",
+    "trap": "Return both surviving candidates without recounting",
+    "why": "At most two can qualify. Cancellation preserves heavy hitters but can leave infrequent values too.",
+    "practiceDecision": true,
+    "preview": "Why verify surviving candidates?",
+    "follow": {
+      "question": "Why are two candidate slots sufficient?",
+      "correct": "Three frequencies strictly above a third exceed the input size",
+      "incorrect": "Any two distinct values must include the most frequent",
+      "reason": "The threshold bounds how many can qualify. Arbitrary candidates can still miss the winner."
+    }
+  },
+  {
+    "id": 242,
+    "slug": "valid-anagram",
+    "title": "Valid Anagram",
+    "difficulty": "Easy",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150",
+      "Blind 75",
+      "Grind 169",
+      "Top Interview 150",
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/valid-anagram/",
+    "topic": "Arrays and hashing",
+    "subpattern": "Frequency maps",
+    "summary": "Can two lowercase strings be rearranged into one another?",
+    "decision": "Compare all letter frequencies",
+    "trap": "Compare length and distinct-letter sets",
+    "why": "abb and aab pass both weaker tests. Rearrangement conserves multiplicity.",
+    "practiceDecision": true,
+    "preview": "Are matching letter sets enough?",
+    "follow": {
+      "question": "If letters become unrestricted Unicode scalars, how does a frequency map’s peak entry count change?",
+      "correct": "It depends on distinct symbols encountered",
+      "incorrect": "It remains bounded by 26",
+      "reason": "The fixed English alphabet supplied the original bound. A sparse map needs one entry per represented symbol."
+    }
+  },
+  {
+    "id": 289,
+    "slug": "game-of-life",
+    "title": "Game of Life",
+    "difficulty": "Medium",
+    "sources": [
+      "Top Interview 150"
+    ],
+    "url": "https://leetcode.com/problems/game-of-life/",
+    "topic": "Arrays and hashing",
+    "subpattern": "Matrix operations",
+    "summary": "Update every binary cell simultaneously using the previous generation’s eight-neighbor counts in place.",
+    "decision": "Store old and new states in separate bits until the scan ends",
+    "trap": "Immediately overwrite each cell with its new state",
+    "why": "Later neighbors need the old generation. Reading only the original bit prevents order-dependent evolution.",
+    "practiceDecision": true,
+    "preview": "Can old and new cell states coexist?",
+    "follow": {
+      "question": "Which original cells must still be readable after a partial sweep?",
+      "correct": "Already visited neighbors of unprocessed cells",
+      "incorrect": "Only unprocessed cells",
+      "reason": "The next cell may depend on a neighbor to its left or above. Old-state bits preserve those contributions."
+    }
+  },
+  {
+    "id": 290,
+    "slug": "word-pattern",
+    "title": "Word Pattern",
+    "difficulty": "Easy",
+    "sources": [
+      "Top Interview 150"
+    ],
+    "url": "https://leetcode.com/problems/word-pattern/",
+    "topic": "Arrays and hashing",
+    "subpattern": "Frequency maps",
+    "summary": "Match one pattern character per word using a bijection between characters and words.",
+    "decision": "Validate equal token counts and enforce both directions",
+    "trap": "Require only that each character always maps to the same word",
+    "why": "Different characters could otherwise share a word. A reverse map prevents collisions.",
+    "practiceDecision": true,
+    "preview": "Must a word mapping work both ways?",
+    "follow": {
+      "question": "Can a correct bijection be verified by checking only the pairs produced by zipping the two inputs?",
+      "correct": "Only after checking equal lengths",
+      "incorrect": "Yes, unmatched suffixes are irrelevant",
+      "reason": "Zip truncates. Extra words or symbols violate one-to-one positional matching."
+    }
+  },
+  {
+    "id": 383,
+    "slug": "ransom-note",
+    "title": "Ransom Note",
+    "difficulty": "Easy",
+    "sources": [
+      "Grind 169",
+      "Top Interview 150"
+    ],
+    "url": "https://leetcode.com/problems/ransom-note/",
+    "topic": "Arrays and hashing",
+    "subpattern": "Frequency maps",
+    "summary": "Can a note be assembled from available letters, each usable once?",
+    "decision": "Consume one frequency per requested letter",
+    "trap": "Check that every requested letter appears somewhere",
+    "why": "Repeated requests can exhaust supply. A negative remaining count witnesses failure.",
+    "practiceDecision": true,
+    "preview": "Can repeated letters exhaust a supply?",
+    "follow": {
+      "question": "If the source magazine is an unbounded stream and the required note is fixed, when can you declare success?",
+      "correct": "When the total unmet letter count reaches zero",
+      "incorrect": "Only when every available letter is consumed",
+      "reason": "Additional supply cannot invalidate an already assembled note. Count only arrivals that fill unmet demand."
+    }
+  },
+  {
+    "id": 409,
+    "slug": "longest-palindrome",
+    "title": "Longest Palindrome",
+    "difficulty": "Easy",
+    "sources": [
+      "Grind 169"
+    ],
+    "url": "https://leetcode.com/problems/longest-palindrome/",
+    "topic": "Arrays and hashing",
+    "subpattern": "Frequency maps",
+    "summary": "Find the maximum palindrome length constructible by rearranging a multiset of letters.",
+    "decision": "Use every available pair and at most one additional odd occurrence",
+    "trap": "Discard every letter whose count is odd",
+    "why": "An odd frequency still supplies pairs and possibly the unique center. Only unmatched extras compete.",
+    "practiceDecision": true,
+    "preview": "How many odd letters can supply pairs?",
+    "follow": {
+      "question": "When can the constructed palindrome have odd length?",
+      "correct": "Whenever any symbol has an odd count",
+      "incorrect": "Only when exactly one count is odd",
+      "reason": "Use one leftover as center and discard other unmatched singles. The task allows using a subset."
+    }
+  },
+  {
+    "id": 463,
+    "slug": "island-perimeter",
+    "title": "Island Perimeter",
+    "difficulty": "Easy",
+    "sources": [
+      "NeetCode 250"
+    ],
+    "url": "https://leetcode.com/problems/island-perimeter/",
+    "topic": "Arrays and hashing",
+    "subpattern": "Matrix operations",
+    "summary": "Measure perimeter of land squares on a rectangular grid with orthogonal adjacency.",
+    "decision": "Count four per land cell and subtract two per shared side counted once",
+    "trap": "Subtract one per shared side counted once",
+    "why": "Both neighboring cells contributed the interior edge. Neither side belongs to the perimeter.",
+    "practiceDecision": true,
+    "preview": "How many sides vanish at a shared edge?",
+    "follow": {
+      "question": "If a single land square touches no others, how much perimeter does it contribute?",
+      "correct": "Four units",
+      "incorrect": "One unit",
+      "reason": "Perimeter counts exposed sides. An isolated square exposes all four sides."
+    }
+  },
+  {
+    "id": 485,
+    "slug": "max-consecutive-ones",
+    "title": "Max Consecutive Ones",
+    "difficulty": "Easy",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/max-consecutive-ones/",
+    "topic": "Arrays and hashing",
+    "subpattern": "Sequential scan",
+    "summary": "Find the longest uninterrupted run of ones in a binary stream.",
+    "decision": "Reset the current run at every zero while retaining the best",
+    "trap": "Subtract one from the current run at each zero",
+    "why": "Any zero breaks continuity entirely. Earlier ones cannot extend a later consecutive run.",
+    "practiceDecision": true,
+    "preview": "Does a final run need a closing zero?",
+    "follow": {
+      "question": "Where should a scan finalize its maximum if it records runs only when they end?",
+      "correct": "Also at end of input",
+      "incorrect": "Only at zeros",
+      "reason": "A maximal suffix may contain no terminating zero. It still competes with completed runs."
+    }
+  },
+  {
+    "id": 649,
+    "slug": "dota2-senate",
+    "title": "Dota2 Senate",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "LeetCode 75"
+    ],
+    "url": "https://leetcode.com/problems/dota2-senate/",
+    "topic": "Arrays and hashing",
+    "subpattern": "Simulation",
+    "summary": "Two factions take turns in circular order. Each active voter bans one opponent. Determine the winning faction under optimal play.",
+    "decision": "Compare earliest pending indices and reschedule the winner one cycle later",
+    "trap": "Always declare the initially larger faction the winner",
+    "why": "Earlier actions can silence opponents before their turns. Removing the earliest threat delays retaliation most.",
+    "practiceDecision": true,
+    "preview": "Can a smaller faction win the vote?",
+    "follow": {
+      "question": "Why add the original voter count to a winning senator’s position?",
+      "correct": "Place the next turn after every remaining turn this round",
+      "incorrect": "Increase that senator’s voting strength",
+      "reason": "The index encodes time. One full period preserves cyclic order even when other voters disappear."
+    }
+  },
+  {
+    "id": 686,
+    "slug": "repeated-string-match",
+    "title": "Repeated String Match",
+    "difficulty": "Medium",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/repeated-string-match/",
+    "topic": "Arrays and hashing",
+    "subpattern": "Prefix function",
+    "summary": "Find the fewest copies of a nonempty string whose repetition contains a target substring.",
+    "decision": "Test enough copies to cover the target length and one extra copy",
+    "trap": "Stop as soon as combined length reaches target length",
+    "why": "A match can start partway through the first copy. One extra period covers every possible offset.",
+    "practiceDecision": true,
+    "preview": "How many copies cover a shifted match?",
+    "follow": {
+      "question": "If a repeated base has length b and the target length t, how many copies must any successful match use at minimum?",
+      "correct": "Ceiling of t divided by b",
+      "incorrect": "Floor of t divided by b even when unequal",
+      "reason": "The combined string must contain at least t positions. A partial extra period still requires a full copy."
+    }
+  },
+  {
+    "id": 705,
+    "slug": "design-hashset",
+    "title": "Design HashSet",
+    "difficulty": "Easy",
+    "sources": [
+      "NeetCode 250"
+    ],
+    "url": "https://leetcode.com/problems/design-hashset/",
+    "topic": "Arrays and hashing",
+    "subpattern": "Frequency maps",
+    "summary": "Design membership, insertion and deletion for keys in a small fixed nonnegative integer universe.",
+    "decision": "Use one presence bit per possible key",
+    "trap": "Use one bit per key remainder in a smaller table without collision handling",
+    "why": "Different keys may share a remainder. Direct addressing provides an independent presence flag for every allowed key.",
+    "practiceDecision": true,
+    "preview": "Can two different keys share a bit?",
+    "follow": {
+      "question": "What is the space cost of a direct Boolean table for all keys from zero through U when only k keys are present?",
+      "correct": "Θ(U + 1) bits with packed flags",
+      "incorrect": "Θ(k) bits independently of U",
+      "reason": "Slots are reserved for absent keys too. Constant-time direct addressing trades memory for lookup speed."
+    }
+  },
+  {
+    "id": 706,
+    "slug": "design-hashmap",
+    "title": "Design HashMap",
+    "difficulty": "Easy",
+    "sources": [
+      "NeetCode 250"
+    ],
+    "url": "https://leetcode.com/problems/design-hashmap/",
+    "topic": "Arrays and hashing",
+    "subpattern": "Frequency maps",
+    "summary": "Store integer values including zero for keys in a bounded integer range. Distinguish absence from every legal value.",
+    "decision": "Use direct slots with an independent occupied flag",
+    "trap": "Use zero as the missing sentinel",
+    "why": "A stored zero is valid. Presence must be representable independently of the value.",
+    "practiceDecision": true,
+    "preview": "How should a map represent missing values?",
+    "follow": {
+      "question": "Why must deleting a key clear the occupancy flag even if the previous value remains in its slot?",
+      "correct": "Lookups must stop reporting that key",
+      "incorrect": "The value alone always indicates whether it exists",
+      "reason": "A stale slot can hold any prior legal value. Presence is represented by the flag."
+    }
+  },
+  {
+    "id": 796,
+    "slug": "rotate-string",
+    "title": "Rotate String",
+    "difficulty": "Easy",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/rotate-string/",
+    "topic": "Arrays and hashing",
+    "subpattern": "Prefix function",
+    "summary": "Can one nonempty string become another using repeated cyclic left shifts?",
+    "decision": "Require equal lengths and search the doubled first string for the second",
+    "trap": "Compare only character frequencies",
+    "why": "Rotations preserve circular order. Length-sized windows in two copies represent exactly those rotations.",
+    "practiceDecision": true,
+    "preview": "Can one string rotate into another?",
+    "follow": {
+      "question": "For length n, how many start offsets need checking in the doubled string?",
+      "correct": "n",
+      "incorrect": "2n distinct offsets",
+      "reason": "Offset n repeats offset zero. Each later start either repeats a rotation or lacks enough characters."
+    }
+  },
+  {
+    "id": 867,
+    "slug": "transpose-matrix",
+    "title": "Transpose Matrix",
+    "difficulty": "Easy",
+    "sources": [
+      "NeetCode 250"
+    ],
+    "url": "https://leetcode.com/problems/transpose-matrix/",
+    "topic": "Arrays and hashing",
+    "subpattern": "Matrix operations",
+    "summary": "Transpose a rectangular matrix with possibly unequal dimensions.",
+    "decision": "Allocate the swapped dimensions and map row i column j to row j column i",
+    "trap": "Swap symmetric positions within the existing rectangular shape",
+    "why": "An off-diagonal counterpart may lie outside the old shape. Transposition exchanges dimension lengths.",
+    "practiceDecision": true,
+    "preview": "Which dimension becomes the row count?",
+    "follow": {
+      "question": "For an R by C rectangular matrix, how many entries are written into its full transpose?",
+      "correct": "RC",
+      "incorrect": "R + C",
+      "reason": "Swapping axes changes shape but preserves the total number of elements. Every input coordinate has one image."
+    }
+  },
+  {
+    "id": 1207,
+    "slug": "unique-number-of-occurrences",
+    "title": "Unique Number of Occurrences",
+    "difficulty": "Easy",
+    "sources": [
+      "LeetCode 75"
+    ],
+    "url": "https://leetcode.com/problems/unique-number-of-occurrences/",
+    "topic": "Arrays and hashing",
+    "subpattern": "Frequency maps",
+    "summary": "Determine whether distinct integer values all occur different numbers of times.",
+    "decision": "Count each value then test frequency uniqueness",
+    "trap": "Test whether the input values themselves are unique",
+    "why": "Two unique values both have frequency one. The second check concerns counts rather than identities.",
+    "practiceDecision": true,
+    "preview": "Can different counts tie temporarily?",
+    "follow": {
+      "question": "When does seeing two equal partial frequencies prove failure?",
+      "correct": "Only once those counts are final",
+      "incorrect": "As soon as a tie appears",
+      "reason": "Later appearances can break a transient tie. For example a,b,a finishes with different counts."
+    }
+  },
+  {
+    "id": 1392,
+    "slug": "longest-happy-prefix",
+    "title": "Longest Happy Prefix",
+    "difficulty": "Hard",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/longest-happy-prefix/",
+    "topic": "Arrays and hashing",
+    "subpattern": "Prefix function",
+    "summary": "Find the longest nonempty proper prefix also appearing as a suffix, allowing overlap.",
+    "decision": "Compute the prefix-function value at the final character",
+    "trap": "Limit the candidate length to half the string",
+    "why": "In aaaa the prefix aaa also ends the string. Overlap is legal, only the whole string is forbidden.",
+    "practiceDecision": true,
+    "preview": "Can a prefix overlap its matching suffix?",
+    "follow": {
+      "question": "After a mismatch in a candidate border, what shorter length can be tried without rescanning?",
+      "correct": "The candidate’s longest proper border",
+      "incorrect": "Always exactly one character shorter",
+      "reason": "A shorter valid overlap must itself be a border of the current matched prefix. Many shorter lengths are impossible."
+    }
+  },
+  {
+    "id": 1431,
+    "slug": "kids-with-the-greatest-number-of-candies",
+    "title": "Kids With the Greatest Number of Candies",
+    "difficulty": "Easy",
+    "sources": [
+      "LeetCode 75"
+    ],
+    "url": "https://leetcode.com/problems/kids-with-the-greatest-number-of-candies/",
+    "topic": "Arrays and hashing",
+    "subpattern": "Sequential scan",
+    "summary": "For each child independently test whether receiving all extra candies could tie or exceed every other count.",
+    "decision": "Compare the child’s increased amount to the original maximum using equality as success",
+    "trap": "Update the maximum after each hypothetical gift",
+    "why": "Each scenario starts from the original distribution. Earlier hypothetical gifts must not affect later children.",
+    "practiceDecision": true,
+    "preview": "Can tied leaders share the maximum?",
+    "follow": {
+      "question": "If several children start tied for the most candies and the extra amount is zero, who qualifies?",
+      "correct": "Every tied leader",
+      "incorrect": "Only the first leader",
+      "reason": "Each scenario asks whether that child reaches the maximum. Ties satisfy the condition independently."
+    }
+  },
+  {
+    "id": 1657,
+    "slug": "determine-if-two-strings-are-close",
+    "title": "Determine if Two Strings Are Close",
+    "difficulty": "Medium",
+    "sources": [
+      "LeetCode 75"
+    ],
+    "url": "https://leetcode.com/problems/determine-if-two-strings-are-close/",
+    "topic": "Arrays and hashing",
+    "subpattern": "Frequency maps",
+    "summary": "Can two strings match using position swaps and global swaps of two existing letter labels?",
+    "decision": "Compare both symbol sets and the multisets of their frequencies",
+    "trap": "Compare only the sorted frequency lists",
+    "why": "Relabeling cannot introduce an absent symbol. Within a common alphabet, counts can be permuted and positions rearranged.",
+    "practiceDecision": true,
+    "preview": "Can labels create a missing character?",
+    "follow": {
+      "question": "If an existing letter appears ten times, can one global exchange change its count to a frequency absent from the input?",
+      "correct": "No, exchanges permute whole counts",
+      "incorrect": "Yes, exchanges can split occurrences",
+      "reason": "Every occurrence changes together. Position swaps also preserve the frequency multiset."
+    }
+  },
+  {
+    "id": 1679,
+    "slug": "max-number-of-k-sum-pairs",
+    "title": "Max Number of K-Sum Pairs",
+    "difficulty": "Medium",
+    "sources": [
+      "LeetCode 75"
+    ],
+    "url": "https://leetcode.com/problems/max-number-of-k-sum-pairs/",
+    "topic": "Arrays and hashing",
+    "subpattern": "Frequency maps",
+    "summary": "Maximize disjoint pairs totaling a target in an integer array.",
+    "decision": "Consume one available complement on a match, otherwise record the value",
+    "trap": "Count every previous matching occurrence for each new value",
+    "why": "Each index can be used only once. Matching a complement immediately loses no alternatives since equal values are interchangeable.",
+    "practiceDecision": true,
+    "preview": "How many pairs can share one value?",
+    "follow": {
+      "question": "If a value is exactly half the target and appears c times, how many disjoint pairs does its group supply?",
+      "correct": "floor(c/2)",
+      "incorrect": "c(c − 1)/2",
+      "reason": "Each chosen pair consumes two occurrences. Counting every possible pairing reuses indices."
+    }
+  },
+  {
+    "id": 1752,
+    "slug": "check-if-array-is-sorted-and-rotated",
+    "title": "Check if Array Is Sorted and Rotated",
+    "difficulty": "Easy",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/check-if-array-is-sorted-and-rotated/",
+    "topic": "Arrays and hashing",
+    "subpattern": "Sequential scan",
+    "summary": "Can a nonempty array with ties be obtained by rotating a nondecreasing array?",
+    "decision": "Count strict descents including the wraparound and allow at most one",
+    "trap": "Count descents only between ordinary adjacent entries",
+    "why": "In 2,1,3 the wrap to 2 adds a second drop. Cutting a sorted circle can hide only one descent.",
+    "practiceDecision": true,
+    "preview": "Does the final wrap introduce another drop?",
+    "follow": {
+      "question": "Which comparison handles an array of all equal values?",
+      "correct": "Count only strict drops",
+      "incorrect": "Count equality as a drop",
+      "reason": "Equal neighbors are allowed in nondecreasing order. An unchanged constant array is a valid rotation."
+    }
+  },
+  {
+    "id": 1768,
+    "slug": "merge-strings-alternately",
+    "title": "Merge Strings Alternately",
+    "difficulty": "Easy",
+    "sources": [
+      "NeetCode 250",
+      "LeetCode 75"
+    ],
+    "url": "https://leetcode.com/problems/merge-strings-alternately/",
+    "topic": "Arrays and hashing",
+    "subpattern": "Simulation",
+    "summary": "Interleave two strings alternately starting with the first and keep unused characters in order.",
+    "decision": "Append the leftover suffix when one input ends",
+    "trap": "Stop when either string ends",
+    "why": "Unequal lengths leave unmatched characters. Alternation applies only while both have characters.",
+    "practiceDecision": true,
+    "preview": "What if one text runs out first?",
+    "follow": {
+      "question": "How many output slots are needed for inputs of lengths a and b?",
+      "correct": "a + b",
+      "incorrect": "Twice the shorter length",
+      "reason": "Every input symbol appears exactly once. The longer remainder also occupies output space."
+    }
+  },
+  {
+    "id": 1781,
+    "slug": "sum-of-beauty-of-all-substrings",
+    "title": "Sum of Beauty of All Substrings",
+    "difficulty": "Medium",
+    "sources": [
+      "Striver A2Z"
+    ],
+    "url": "https://leetcode.com/problems/sum-of-beauty-of-all-substrings/",
+    "topic": "Arrays and hashing",
+    "subpattern": "Frequency maps",
+    "summary": "Sum over all lowercase English substrings the largest minus smallest positive letter frequency.",
+    "decision": "For each start extend the end and inspect only nonzero counts",
+    "trap": "Use the minimum among all 26 counts including absent letters",
+    "why": "Absent letters cannot supply the least frequent present symbol. Fixed alphabet size bounds the scan per substring.",
+    "practiceDecision": true,
+    "preview": "Should absent letters count as rare?",
+    "follow": {
+      "question": "With a 26-letter alphabet, how much time does scanning all frequencies after every substring extension take over n letters?",
+      "correct": "Θ(n²)",
+      "incorrect": "Θ(n³)",
+      "reason": "Only a constant number of counters are checked for each of n(n + 1)/2 substrings. Rescanning their full contents would cost more."
+    }
+  },
+  {
+    "id": 1929,
+    "slug": "concatenation-of-array",
+    "title": "Concatenation of Array",
+    "difficulty": "Easy",
+    "sources": [
+      "NeetCode 250"
+    ],
+    "url": "https://leetcode.com/problems/concatenation-of-array/",
+    "topic": "Arrays and hashing",
+    "subpattern": "Simulation",
+    "summary": "Return a new array consisting of two consecutive copies of a length-n array.",
+    "decision": "Write each element at its index and that index plus n",
+    "trap": "Write each element into two adjacent slots",
+    "why": "Adjacent duplication interleaves the copies. Equal offsets preserve the full order twice.",
+    "practiceDecision": true,
+    "preview": "How far apart are matching copies?",
+    "follow": {
+      "question": "What is the auxiliary space of direct indexed writes when the returned array is excluded?",
+      "correct": "Constant",
+      "incorrect": "Linear in the input length",
+      "reason": "The only additional state is an index and the input length. The result itself still occupies twice the input length."
+    }
+  },
+  {
+    "id": 2013,
+    "slug": "detect-squares",
+    "title": "Detect Squares",
+    "difficulty": "Medium",
+    "sources": [
+      "NeetCode 250",
+      "NeetCode 150"
+    ],
+    "url": "https://leetcode.com/problems/detect-squares/",
+    "topic": "Arrays and hashing",
+    "subpattern": "Frequency maps",
+    "summary": "Count axis-aligned positive-area squares completed by a query point and three stored points, with duplicate occurrences distinct.",
+    "decision": "For every distinct diagonal corner with equal nonzero offsets multiply all three stored multiplicities",
+    "trap": "Count each matching coordinate triple once",
+    "why": "Each physical occurrence contributes an independent choice. The diagonal uniquely fixes the two remaining coordinates.",
+    "practiceDecision": true,
+    "preview": "Can duplicate corners multiply squares?",
+    "follow": {
+      "question": "Must the query point itself have been inserted previously?",
+      "correct": "No, it supplies one corner directly",
+      "incorrect": "Yes, its stored count multiplies every answer",
+      "reason": "The query contributes one fixed corner. Only the other three are drawn from stored points."
+    }
+  },
+  {
+    "id": 2215,
+    "slug": "find-the-difference-of-two-arrays",
+    "title": "Find the Difference of Two Arrays",
+    "difficulty": "Easy",
+    "sources": [
+      "LeetCode 75"
+    ],
+    "url": "https://leetcode.com/problems/find-the-difference-of-two-arrays/",
+    "topic": "Arrays and hashing",
+    "subpattern": "Frequency maps",
+    "summary": "Return distinct elements unique to each of two arrays separately.",
+    "decision": "Compute both directed set differences",
+    "trap": "Take the union and discard items appearing more than once overall",
+    "why": "Repeated occurrences within one input do not imply presence in the other. Membership is per array.",
+    "practiceDecision": true,
+    "preview": "Do repeated values change set differences?",
+    "follow": {
+      "question": "When membership sets are already available, what determines the total number of returned values?",
+      "correct": "Size of the union minus size of the intersection",
+      "incorrect": "Sum of both set sizes minus one intersection size",
+      "reason": "Shared values appear in neither result. Starting from the two sizes requires subtracting the common size twice."
+    }
+  },
+  {
+    "id": 2352,
+    "slug": "equal-row-and-column-pairs",
+    "title": "Equal Row and Column Pairs",
+    "difficulty": "Medium",
+    "sources": [
+      "LeetCode 75"
+    ],
+    "url": "https://leetcode.com/problems/equal-row-and-column-pairs/",
+    "topic": "Arrays and hashing",
+    "subpattern": "Frequency maps",
+    "summary": "Count equal row-column pairs in a square integer matrix including duplicate rows.",
+    "decision": "Count row tuples with multiplicity and look up each ordered column tuple",
+    "trap": "Use a set of distinct row tuples",
+    "why": "Two identical rows matching one column contribute two pairs. A set would count just one.",
+    "practiceDecision": true,
+    "preview": "Can one column match several rows?",
+    "follow": {
+      "question": "In an n by n grid of one repeated value, how many ordered row-column matches exist?",
+      "correct": "n²",
+      "incorrect": "n",
+      "reason": "Each of the n rows matches each of the n columns. Equal contents do not collapse index pairs."
+    }
+  }
+]
